@@ -6,9 +6,9 @@ part of 'sherpa_model_catalog.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$SherpaModelCatalogResponseImpl _$$SherpaModelCatalogResponseImplFromJson(
+_SherpaModelCatalogResponse _$SherpaModelCatalogResponseFromJson(
   Map<String, dynamic> json,
-) => _$SherpaModelCatalogResponseImpl(
+) => _SherpaModelCatalogResponse(
   schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 1,
   models:
       (json['models'] as List<dynamic>?)
@@ -19,16 +19,16 @@ _$SherpaModelCatalogResponseImpl _$$SherpaModelCatalogResponseImplFromJson(
       const [],
 );
 
-Map<String, dynamic> _$$SherpaModelCatalogResponseImplToJson(
-  _$SherpaModelCatalogResponseImpl instance,
+Map<String, dynamic> _$SherpaModelCatalogResponseToJson(
+  _SherpaModelCatalogResponse instance,
 ) => <String, dynamic>{
   'schemaVersion': instance.schemaVersion,
   'models': instance.models,
 };
 
-_$SherpaModelCatalogEntryImpl _$$SherpaModelCatalogEntryImplFromJson(
+_SherpaModelCatalogEntry _$SherpaModelCatalogEntryFromJson(
   Map<String, dynamic> json,
-) => _$SherpaModelCatalogEntryImpl(
+) => _SherpaModelCatalogEntry(
   modelId: json['modelId'] as String,
   displayName: json['displayName'] as String,
   primaryLocaleId: json['primaryLocaleId'] as String,
@@ -37,8 +37,8 @@ _$SherpaModelCatalogEntryImpl _$$SherpaModelCatalogEntryImplFromJson(
   sha256Checksum: json['sha256Checksum'] as String,
 );
 
-Map<String, dynamic> _$$SherpaModelCatalogEntryImplToJson(
-  _$SherpaModelCatalogEntryImpl instance,
+Map<String, dynamic> _$SherpaModelCatalogEntryToJson(
+  _SherpaModelCatalogEntry instance,
 ) => <String, dynamic>{
   'modelId': instance.modelId,
   'displayName': instance.displayName,

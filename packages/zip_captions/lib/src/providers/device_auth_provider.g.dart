@@ -6,7 +6,18 @@ part of 'device_auth_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$deviceSecuredHash() => r'786dc6293ef696f50dba3896940a6ac147124469';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Returns true if the device has any authentication configured
+/// (PIN, pattern, password, or biometrics).
+///
+/// Transcript saving is blocked when this returns false — a device with no
+/// lock screen cannot protect locally stored transcript data.
+///
+/// Always returns false on web and Linux (unsupported platforms).
+
+@ProviderFor(deviceSecured)
+final deviceSecuredProvider = DeviceSecuredProvider._();
 
 /// Returns true if the device has any authentication configured
 /// (PIN, pattern, password, or biometrics).
@@ -15,21 +26,40 @@ String _$deviceSecuredHash() => r'786dc6293ef696f50dba3896940a6ac147124469';
 /// lock screen cannot protect locally stored transcript data.
 ///
 /// Always returns false on web and Linux (unsupported platforms).
-///
-/// Copied from [deviceSecured].
-@ProviderFor(deviceSecured)
-final deviceSecuredProvider = FutureProvider<bool>.internal(
-  deviceSecured,
-  name: r'deviceSecuredProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$deviceSecuredHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef DeviceSecuredRef = FutureProviderRef<bool>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class DeviceSecuredProvider
+    extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
+    with $FutureModifier<bool>, $FutureProvider<bool> {
+  /// Returns true if the device has any authentication configured
+  /// (PIN, pattern, password, or biometrics).
+  ///
+  /// Transcript saving is blocked when this returns false — a device with no
+  /// lock screen cannot protect locally stored transcript data.
+  ///
+  /// Always returns false on web and Linux (unsupported platforms).
+  DeviceSecuredProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'deviceSecuredProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$deviceSecuredHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<bool> create(Ref ref) {
+    return deviceSecured(ref);
+  }
+}
+
+String _$deviceSecuredHash() => r'786dc6293ef696f50dba3896940a6ac147124469';

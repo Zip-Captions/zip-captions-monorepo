@@ -6,29 +6,64 @@ part of 'caption_output_target_registry_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$captionOutputTargetRegistryHash() =>
-    r'd15d3d9a8394ac264ed2065956490b85a4df3297';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Singleton [CaptionOutputTargetRegistry] for the app lifetime.
+///
+/// Depends on [captionBusProvider] for the bus reference.
+
+@ProviderFor(captionOutputTargetRegistry)
+final captionOutputTargetRegistryProvider =
+    CaptionOutputTargetRegistryProvider._();
 
 /// Singleton [CaptionOutputTargetRegistry] for the app lifetime.
 ///
 /// Depends on [captionBusProvider] for the bus reference.
-///
-/// Copied from [captionOutputTargetRegistry].
-@ProviderFor(captionOutputTargetRegistry)
-final captionOutputTargetRegistryProvider =
-    Provider<CaptionOutputTargetRegistry>.internal(
-      captionOutputTargetRegistry,
-      name: r'captionOutputTargetRegistryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$captionOutputTargetRegistryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef CaptionOutputTargetRegistryRef =
-    ProviderRef<CaptionOutputTargetRegistry>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class CaptionOutputTargetRegistryProvider
+    extends
+        $FunctionalProvider<
+          CaptionOutputTargetRegistry,
+          CaptionOutputTargetRegistry,
+          CaptionOutputTargetRegistry
+        >
+    with $Provider<CaptionOutputTargetRegistry> {
+  /// Singleton [CaptionOutputTargetRegistry] for the app lifetime.
+  ///
+  /// Depends on [captionBusProvider] for the bus reference.
+  CaptionOutputTargetRegistryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'captionOutputTargetRegistryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$captionOutputTargetRegistryHash();
+
+  @$internal
+  @override
+  $ProviderElement<CaptionOutputTargetRegistry> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CaptionOutputTargetRegistry create(Ref ref) {
+    return captionOutputTargetRegistry(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CaptionOutputTargetRegistry value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CaptionOutputTargetRegistry>(value),
+    );
+  }
+}
+
+String _$captionOutputTargetRegistryHash() =>
+    r'd15d3d9a8394ac264ed2065956490b85a4df3297';

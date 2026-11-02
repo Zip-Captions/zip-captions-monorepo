@@ -56,6 +56,7 @@ void main(List<String> args) async {
 
   runApp(
     ProviderScope(
+      retry: noProviderRetry,
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         supabaseClientProvider.overrideWithValue(Supabase.instance.client),

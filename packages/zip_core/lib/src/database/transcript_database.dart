@@ -137,7 +137,7 @@ class TranscriptDatabase extends _$TranscriptDatabase {
         final result = checkDb.select('PRAGMA integrity_check');
         final ok = result.first.values.first == 'ok';
         if (!ok) {
-          checkDb.dispose();
+          checkDb.close();
           final corruptPath = '$dbPath.corrupt';
           await file.rename(corruptPath);
           return TranscriptDatabase._openFresh(
@@ -146,7 +146,7 @@ class TranscriptDatabase extends _$TranscriptDatabase {
           );
         }
       } finally {
-        checkDb.dispose();
+        checkDb.close();
       }
     }
     return TranscriptDatabase._openFresh(dbPath);

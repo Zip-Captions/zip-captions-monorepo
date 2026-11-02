@@ -11,7 +11,7 @@ import 'package:zip_core/src/providers/caption_output_target_registry_provider.d
 /// The stream emits on every 50ms debounce tick from the target.
 ///
 /// Consumers that need a synchronous `List<CaptionDisplayEntry>` should use
-/// `.valueOrNull ?? const []` on the [AsyncValue].
+/// `.value ?? const []` on the [AsyncValue].
 final onScreenCaptionTargetProvider =
     StreamProvider<List<CaptionDisplayEntry>>((ref) {
   final registry = ref.read(captionOutputTargetRegistryProvider);

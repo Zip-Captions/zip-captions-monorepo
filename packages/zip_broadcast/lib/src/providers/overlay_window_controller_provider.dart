@@ -1,4 +1,3 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:zip_core/overlay.dart';
 import 'package:zip_core/zip_core.dart' show overlayWindowHostProvider;

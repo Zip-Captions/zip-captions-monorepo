@@ -44,7 +44,7 @@ class HomeScreen extends ConsumerWidget {
             OutlinedButton(
               onPressed: () => context.go('/join'),
               child: Text(
-                ref.watch(zcStringsProvider).valueOrNull?.joinBroadcastTitle ??
+                ref.watch(zcStringsProvider).value?.joinBroadcastTitle ??
                     '',
               ),
             ),

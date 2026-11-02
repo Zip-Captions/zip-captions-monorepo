@@ -21,14 +21,14 @@ class ExternalDisplayControls extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final status = ref.watch(externalDisplayStatusProvider).valueOrNull;
+    final status = ref.watch(externalDisplayStatusProvider).value;
     // The capability gate comes first: nothing is offered at all when the
     // platform cannot host a second window (BR-U8-11).
     if (status == null || status is Unsupported) {
       return const SizedBox.shrink();
     }
 
-    final displays = ref.watch(displayListProvider).valueOrNull ?? const [];
+    final displays = ref.watch(displayListProvider).value ?? const [];
     final settings = ref.watch(outputTargetSettingsNotifierProvider);
 
     return Padding(
@@ -243,7 +243,7 @@ class _WaitingBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = ZipBroadcastLocalizations.of(context)!;
-    final displays = ref.watch(displayListProvider).valueOrNull ?? const [];
+    final displays = ref.watch(displayListProvider).value ?? const [];
     // The display that disconnected is by definition absent from the connected
     // list, so the name comes from the controller's capture at loss time, with
     // the list as a fallback for the brief window before the removal lands.

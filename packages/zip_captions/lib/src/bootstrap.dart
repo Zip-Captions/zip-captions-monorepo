@@ -84,6 +84,7 @@ Future<void> runZipCaptions(
   final audioDeviceService = MobileAudioDeviceService(prefs);
 
   final container = ProviderContainer(
+    retry: noProviderRetry,
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       supabaseClientProvider.overrideWithValue(Supabase.instance.client),

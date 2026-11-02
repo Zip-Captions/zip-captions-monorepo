@@ -6,16 +6,16 @@ part of 'sherpa_model_download_progress.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$SherpaModelDownloadProgressImpl _$$SherpaModelDownloadProgressImplFromJson(
+_SherpaModelDownloadProgress _$SherpaModelDownloadProgressFromJson(
   Map<String, dynamic> json,
-) => _$SherpaModelDownloadProgressImpl(
+) => _SherpaModelDownloadProgress(
   modelId: json['modelId'] as String,
   downloadedBytes: (json['downloadedBytes'] as num).toInt(),
   totalBytes: (json['totalBytes'] as num).toInt(),
 );
 
-Map<String, dynamic> _$$SherpaModelDownloadProgressImplToJson(
-  _$SherpaModelDownloadProgressImpl instance,
+Map<String, dynamic> _$SherpaModelDownloadProgressToJson(
+  _SherpaModelDownloadProgress instance,
 ) => <String, dynamic>{
   'modelId': instance.modelId,
   'downloadedBytes': instance.downloadedBytes,

@@ -2,7 +2,6 @@ import 'dart:collection';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'zc_strings.g.dart';
@@ -347,6 +346,16 @@ class ZcStrings {
   }) => _value('stopErrorWithSaveOutcomeNotice')
       .replaceAll('{errorTitle}', errorTitle)
       .replaceAll('{saveOutcomeNotice}', saveOutcomeNotice);
+
+  /// Settings section header for app information (NFR-U11-PRV-01).
+  String get settingsAboutSection => _value('settingsAboutSection');
+
+  /// Settings row that opens the public privacy policy.
+  String get settingsPrivacyPolicy => _value('settingsPrivacyPolicy');
+
+  /// Shown when the browser could not be opened for the privacy policy.
+  String get settingsPrivacyPolicyOpenFailed =>
+      _value('settingsPrivacyPolicyOpenFailed');
 
   /// Fills `{minutes}` in a sentence written in the plural, reading the
   /// singular as "1 minute".

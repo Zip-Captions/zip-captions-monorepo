@@ -1,4 +1,3 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:zip_core/src/models/speech_locale.dart';
 import 'package:zip_core/src/providers/active_locale_id_provider.dart';
@@ -42,7 +41,7 @@ String resolvedLocaleId(Ref ref) {
   final localeInfoAsync = ref.watch(localeInfoProvider);
   final deviceLocales = ref.watch(deviceLocalesProvider);
   final supportedLocales =
-      localeInfoAsync.valueOrNull ?? const <SpeechLocale>[];
+      localeInfoAsync.value ?? const <SpeechLocale>[];
 
   if (activeLocaleId != null) {
     // Step 1: exact, then language-only, else pass it through as today.

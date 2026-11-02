@@ -9,6 +9,7 @@ import 'package:zip_core/src/output/overlay/overlay_window_bridge.dart';
 import 'package:zip_core/src/output/overlay/overlay_window_bridge_io.dart'
     if (dart.library.html) 'package:zip_core/src/output/overlay/overlay_window_bridge_stub.dart';
 import 'package:zip_core/src/output/overlay/window_configurator.dart';
+import 'package:zip_core/src/providers/no_provider_retry.dart';
 import 'package:zip_core/src/widgets/overlay_window_app.dart';
 
 final Logger _log = Logger('zip_core.OverlayWindowEntry');
@@ -69,9 +70,9 @@ Future<void> overlayWindowMain(
     bridge: bridge ?? DesktopMultiWindowBridge(),
   );
   if (pump != null) {
-    await pump(ProviderScope(child: entry));
+    await pump(ProviderScope(retry: noProviderRetry, child: entry));
   } else {
-    runApp(ProviderScope(child: entry));
+    runApp(ProviderScope(retry: noProviderRetry, child: entry));
   }
 }
 

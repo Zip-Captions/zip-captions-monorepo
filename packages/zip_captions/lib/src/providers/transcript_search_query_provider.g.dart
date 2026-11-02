@@ -6,28 +6,79 @@ part of 'transcript_search_query_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$transcriptSearchQueryHash() =>
-    r'ccca50e2f866820640018fd8fae367c539a3c552';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Holds the current search query typed into HistoryScreen's search bar.
+///
+/// Empty string means no active search (shows all sessions).
+/// Updated with a 300ms debounce in HistoryScreen to avoid per-keystroke
+/// FTS5 queries (NFR-DQ1=B).
+
+@ProviderFor(TranscriptSearchQuery)
+final transcriptSearchQueryProvider = TranscriptSearchQueryProvider._();
 
 /// Holds the current search query typed into HistoryScreen's search bar.
 ///
 /// Empty string means no active search (shows all sessions).
 /// Updated with a 300ms debounce in HistoryScreen to avoid per-keystroke
 /// FTS5 queries (NFR-DQ1=B).
-///
-/// Copied from [TranscriptSearchQuery].
-@ProviderFor(TranscriptSearchQuery)
-final transcriptSearchQueryProvider =
-    NotifierProvider<TranscriptSearchQuery, String>.internal(
-      TranscriptSearchQuery.new,
-      name: r'transcriptSearchQueryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$transcriptSearchQueryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class TranscriptSearchQueryProvider
+    extends $NotifierProvider<TranscriptSearchQuery, String> {
+  /// Holds the current search query typed into HistoryScreen's search bar.
+  ///
+  /// Empty string means no active search (shows all sessions).
+  /// Updated with a 300ms debounce in HistoryScreen to avoid per-keystroke
+  /// FTS5 queries (NFR-DQ1=B).
+  TranscriptSearchQueryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'transcriptSearchQueryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$TranscriptSearchQuery = Notifier<String>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$transcriptSearchQueryHash();
+
+  @$internal
+  @override
+  TranscriptSearchQuery create() => TranscriptSearchQuery();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(String value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<String>(value),
+    );
+  }
+}
+
+String _$transcriptSearchQueryHash() =>
+    r'0004c9f3efb096fc6e0da8f704d51269a6f515f4';
+
+/// Holds the current search query typed into HistoryScreen's search bar.
+///
+/// Empty string means no active search (shows all sessions).
+/// Updated with a 300ms debounce in HistoryScreen to avoid per-keystroke
+/// FTS5 queries (NFR-DQ1=B).
+
+abstract class _$TranscriptSearchQuery extends $Notifier<String> {
+  String build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<String, String>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<String, String>,
+              String,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

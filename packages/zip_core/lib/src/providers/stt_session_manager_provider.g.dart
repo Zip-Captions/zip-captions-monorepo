@@ -6,24 +6,56 @@ part of 'stt_session_manager_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$sttSessionManagerHash() => r'45b1fa5448308ed31da3cbd72153ea9e963e30c2';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Provides the singleton [SttSessionManager].
+
+@ProviderFor(sttSessionManager)
+final sttSessionManagerProvider = SttSessionManagerProvider._();
 
 /// Provides the singleton [SttSessionManager].
-///
-/// Copied from [sttSessionManager].
-@ProviderFor(sttSessionManager)
-final sttSessionManagerProvider = Provider<SttSessionManager>.internal(
-  sttSessionManager,
-  name: r'sttSessionManagerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$sttSessionManagerHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef SttSessionManagerRef = ProviderRef<SttSessionManager>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class SttSessionManagerProvider
+    extends
+        $FunctionalProvider<
+          SttSessionManager,
+          SttSessionManager,
+          SttSessionManager
+        >
+    with $Provider<SttSessionManager> {
+  /// Provides the singleton [SttSessionManager].
+  SttSessionManagerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sttSessionManagerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sttSessionManagerHash();
+
+  @$internal
+  @override
+  $ProviderElement<SttSessionManager> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SttSessionManager create(Ref ref) {
+    return sttSessionManager(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SttSessionManager value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SttSessionManager>(value),
+    );
+  }
+}
+
+String _$sttSessionManagerHash() => r'45b1fa5448308ed31da3cbd72153ea9e963e30c2';

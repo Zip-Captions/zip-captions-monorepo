@@ -96,7 +96,7 @@ class CaptionOutputTargetRegistry {
     for (final target in _targets.toList()) {
       try {
         target.onCaptionEvent(event);
-      } on Object catch (e, _) {
+      } on Object catch (e) {
         // SECURITY-03: Log targetId and error type only, never event content.
         // Do not pass the error object or stack trace — they may contain
         // transcript text.

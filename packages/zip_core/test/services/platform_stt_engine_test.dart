@@ -99,7 +99,6 @@ void main() {
         when(
           () => mockStt.listen(
             onResult: any(named: 'onResult'),
-            localeId: any(named: 'localeId'),
             listenOptions: any(named: 'listenOptions'),
           ),
         ).thenAnswer((_) async {});

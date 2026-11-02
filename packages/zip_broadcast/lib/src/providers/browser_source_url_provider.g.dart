@@ -6,27 +6,59 @@ part of 'browser_source_url_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$browserSourceUrlHash() => r'd24ba091819628d127b80613a51dfcc9ae1d5a14';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Derives the browser source URL from the output target settings browser
+/// source port.
+///
+/// Returns an empty string when browser source is disabled.
+
+@ProviderFor(browserSourceUrl)
+final browserSourceUrlProvider = BrowserSourceUrlProvider._();
 
 /// Derives the browser source URL from the output target settings browser
 /// source port.
 ///
 /// Returns an empty string when browser source is disabled.
-///
-/// Copied from [browserSourceUrl].
-@ProviderFor(browserSourceUrl)
-final browserSourceUrlProvider = AutoDisposeProvider<String>.internal(
-  browserSourceUrl,
-  name: r'browserSourceUrlProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$browserSourceUrlHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef BrowserSourceUrlRef = AutoDisposeProviderRef<String>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class BrowserSourceUrlProvider
+    extends $FunctionalProvider<String, String, String>
+    with $Provider<String> {
+  /// Derives the browser source URL from the output target settings browser
+  /// source port.
+  ///
+  /// Returns an empty string when browser source is disabled.
+  BrowserSourceUrlProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'browserSourceUrlProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$browserSourceUrlHash();
+
+  @$internal
+  @override
+  $ProviderElement<String> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  String create(Ref ref) {
+    return browserSourceUrl(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(String value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<String>(value),
+    );
+  }
+}
+
+String _$browserSourceUrlHash() => r'd24ba091819628d127b80613a51dfcc9ae1d5a14';

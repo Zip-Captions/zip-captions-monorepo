@@ -94,6 +94,14 @@ void main() {
       final strings = ZcStrings.fromMap(map.cast<String, String>());
 
       expect(strings.joinBroadcastSubmit, 'Join');
+      // Unit 11, NFR-U11-PRV-01: the Settings "About" section.
+      expect(strings.settingsAboutSection, 'About');
+      expect(strings.settingsPrivacyPolicy, 'Privacy policy');
+      expect(
+        strings.settingsPrivacyPolicyOpenFailed,
+        "Couldn't open the privacy policy. You can read it at "
+        'zipsolutions.org/privacy.',
+      );
       expect(strings.viewerLeave, 'Leave');
       expect(strings.confirmLeaveCancel, 'Stay');
       expect(

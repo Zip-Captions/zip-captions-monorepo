@@ -1,4 +1,3 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:zip_core/src/providers/supabase_client_provider.dart';
 import 'package:zip_core/src/services/signaling/signaling_service.dart';
