@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'wake_lock_settings.dart';
@@ -9,194 +9,284 @@ part of 'wake_lock_settings.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-WakeLockSettings _$WakeLockSettingsFromJson(Map<String, dynamic> json) {
-  return _WakeLockSettings.fromJson(json);
-}
 
 /// @nodoc
 mixin _$WakeLockSettings {
-  /// Whether the screen should stay on during captioning.
-  bool get enabled => throw _privateConstructorUsedError;
 
-  /// Whether to release the wake lock when the session is paused.
-  bool get releaseOnPause => throw _privateConstructorUsedError;
+/// Whether the screen should stay on during captioning.
+ bool get enabled;/// Whether to release the wake lock when the session is paused.
+ bool get releaseOnPause;
+/// Create a copy of WakeLockSettings
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$WakeLockSettingsCopyWith<WakeLockSettings> get copyWith => _$WakeLockSettingsCopyWithImpl<WakeLockSettings>(this as WakeLockSettings, _$identity);
 
   /// Serializes this WakeLockSettings to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of WakeLockSettings
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $WakeLockSettingsCopyWith<WakeLockSettings> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as WakeLockSettings;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WakeLockSettings&&(identical(other.enabled, _this.enabled) || other.enabled == _this.enabled)&&(identical(other.releaseOnPause, _this.releaseOnPause) || other.releaseOnPause == _this.releaseOnPause));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as WakeLockSettings;
+  return Object.hash(runtimeType,_this.enabled,_this.releaseOnPause);
+}
+
+@override
+String toString() {
+  final _this = this as WakeLockSettings;
+  return 'WakeLockSettings(enabled: ${_this.enabled}, releaseOnPause: ${_this.releaseOnPause})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $WakeLockSettingsCopyWith<$Res> {
-  factory $WakeLockSettingsCopyWith(
-    WakeLockSettings value,
-    $Res Function(WakeLockSettings) then,
-  ) = _$WakeLockSettingsCopyWithImpl<$Res, WakeLockSettings>;
-  @useResult
-  $Res call({bool enabled, bool releaseOnPause});
-}
+abstract mixin class $WakeLockSettingsCopyWith<$Res>  {
+  factory $WakeLockSettingsCopyWith(WakeLockSettings value, $Res Function(WakeLockSettings) _then) = _$WakeLockSettingsCopyWithImpl;
+@useResult
+$Res call({
+ bool enabled, bool releaseOnPause
+});
 
+
+
+
+}
 /// @nodoc
-class _$WakeLockSettingsCopyWithImpl<$Res, $Val extends WakeLockSettings>
+class _$WakeLockSettingsCopyWithImpl<$Res>
     implements $WakeLockSettingsCopyWith<$Res> {
-  _$WakeLockSettingsCopyWithImpl(this._value, this._then);
+  _$WakeLockSettingsCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final WakeLockSettings _self;
+  final $Res Function(WakeLockSettings) _then;
 
-  /// Create a copy of WakeLockSettings
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? enabled = null, Object? releaseOnPause = null}) {
-    return _then(
-      _value.copyWith(
-            enabled: null == enabled
-                ? _value.enabled
-                : enabled // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            releaseOnPause: null == releaseOnPause
-                ? _value.releaseOnPause
-                : releaseOnPause // ignore: cast_nullable_to_non_nullable
-                      as bool,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of WakeLockSettings
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? enabled = null,Object? releaseOnPause = null,}) {
+  return _then(WakeLockSettings(
+enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
+as bool,releaseOnPause: null == releaseOnPause ? _self.releaseOnPause : releaseOnPause // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
 }
 
-/// @nodoc
-abstract class _$$WakeLockSettingsImplCopyWith<$Res>
-    implements $WakeLockSettingsCopyWith<$Res> {
-  factory _$$WakeLockSettingsImplCopyWith(
-    _$WakeLockSettingsImpl value,
-    $Res Function(_$WakeLockSettingsImpl) then,
-  ) = __$$WakeLockSettingsImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({bool enabled, bool releaseOnPause});
 }
 
-/// @nodoc
-class __$$WakeLockSettingsImplCopyWithImpl<$Res>
-    extends _$WakeLockSettingsCopyWithImpl<$Res, _$WakeLockSettingsImpl>
-    implements _$$WakeLockSettingsImplCopyWith<$Res> {
-  __$$WakeLockSettingsImplCopyWithImpl(
-    _$WakeLockSettingsImpl _value,
-    $Res Function(_$WakeLockSettingsImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of WakeLockSettings
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? enabled = null, Object? releaseOnPause = null}) {
-    return _then(
-      _$WakeLockSettingsImpl(
-        enabled: null == enabled
-            ? _value.enabled
-            : enabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        releaseOnPause: null == releaseOnPause
-            ? _value.releaseOnPause
-            : releaseOnPause // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [WakeLockSettings].
+extension WakeLockSettingsPatterns on WakeLockSettings {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _WakeLockSettings value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _WakeLockSettings() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _WakeLockSettings value)  $default,){
+final _that = this;
+switch (_that) {
+case _WakeLockSettings():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _WakeLockSettings value)?  $default,){
+final _that = this;
+switch (_that) {
+case _WakeLockSettings() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool enabled,  bool releaseOnPause)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _WakeLockSettings() when $default != null:
+return $default(_that.enabled,_that.releaseOnPause);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool enabled,  bool releaseOnPause)  $default,) {final _that = this;
+switch (_that) {
+case _WakeLockSettings():
+return $default(_that.enabled,_that.releaseOnPause);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool enabled,  bool releaseOnPause)?  $default,) {final _that = this;
+switch (_that) {
+case _WakeLockSettings() when $default != null:
+return $default(_that.enabled,_that.releaseOnPause);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$WakeLockSettingsImpl implements _WakeLockSettings {
-  const _$WakeLockSettingsImpl({
-    this.enabled = true,
-    this.releaseOnPause = true,
-  });
 
-  factory _$WakeLockSettingsImpl.fromJson(Map<String, dynamic> json) =>
-      _$$WakeLockSettingsImplFromJson(json);
+class _WakeLockSettings implements WakeLockSettings {
+  const _WakeLockSettings({this.enabled = true, this.releaseOnPause = true});
+  factory _WakeLockSettings.fromJson(Map<String, dynamic> json) => _$WakeLockSettingsFromJson(json);
 
-  /// Whether the screen should stay on during captioning.
-  @override
-  @JsonKey()
-  final bool enabled;
+/// Whether the screen should stay on during captioning.
+@override@JsonKey() final  bool enabled;
+/// Whether to release the wake lock when the session is paused.
+@override@JsonKey() final  bool releaseOnPause;
 
-  /// Whether to release the wake lock when the session is paused.
-  @override
-  @JsonKey()
-  final bool releaseOnPause;
+/// Create a copy of WakeLockSettings
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$WakeLockSettingsCopyWith<_WakeLockSettings> get copyWith => __$WakeLockSettingsCopyWithImpl<_WakeLockSettings>(this, _$identity);
 
-  @override
-  String toString() {
+@override
+Map<String, dynamic> toJson() {
+  return _$WakeLockSettingsToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WakeLockSettings&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.releaseOnPause, releaseOnPause) || other.releaseOnPause == releaseOnPause));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,enabled,releaseOnPause);
+}
+
+@override
+String toString() {
     return 'WakeLockSettings(enabled: $enabled, releaseOnPause: $releaseOnPause)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$WakeLockSettingsImpl &&
-            (identical(other.enabled, enabled) || other.enabled == enabled) &&
-            (identical(other.releaseOnPause, releaseOnPause) ||
-                other.releaseOnPause == releaseOnPause));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, enabled, releaseOnPause);
-
-  /// Create a copy of WakeLockSettings
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$WakeLockSettingsImplCopyWith<_$WakeLockSettingsImpl> get copyWith =>
-      __$$WakeLockSettingsImplCopyWithImpl<_$WakeLockSettingsImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$WakeLockSettingsImplToJson(this);
-  }
 }
 
-abstract class _WakeLockSettings implements WakeLockSettings {
-  const factory _WakeLockSettings({
-    final bool enabled,
-    final bool releaseOnPause,
-  }) = _$WakeLockSettingsImpl;
 
-  factory _WakeLockSettings.fromJson(Map<String, dynamic> json) =
-      _$WakeLockSettingsImpl.fromJson;
-
-  /// Whether the screen should stay on during captioning.
-  @override
-  bool get enabled;
-
-  /// Whether to release the wake lock when the session is paused.
-  @override
-  bool get releaseOnPause;
-
-  /// Create a copy of WakeLockSettings
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$WakeLockSettingsImplCopyWith<_$WakeLockSettingsImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$WakeLockSettingsCopyWith<$Res> implements $WakeLockSettingsCopyWith<$Res> {
+  factory _$WakeLockSettingsCopyWith(_WakeLockSettings value, $Res Function(_WakeLockSettings) _then) = __$WakeLockSettingsCopyWithImpl;
+@override @useResult
+$Res call({
+ bool enabled, bool releaseOnPause
+});
+
+
+
+
+}
+/// @nodoc
+class __$WakeLockSettingsCopyWithImpl<$Res>
+    implements _$WakeLockSettingsCopyWith<$Res> {
+  __$WakeLockSettingsCopyWithImpl(this._self, this._then);
+
+  final _WakeLockSettings _self;
+  final $Res Function(_WakeLockSettings) _then;
+
+/// Create a copy of WakeLockSettings
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? enabled = null,Object? releaseOnPause = null,}) {
+  return _then(_WakeLockSettings(
+enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
+as bool,releaseOnPause: null == releaseOnPause ? _self.releaseOnPause : releaseOnPause // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+// dart format on

@@ -229,7 +229,7 @@ Generator<List<DisplayInfo>> arbitraryDisplayListContaining(String id) =>
       final target = random.nextInt(displays.length);
       return [
         for (var i = 0; i < displays.length; i++)
-          i == target ? displays[i].copyWith(id: id) : displays[i],
+          if (i == target) displays[i].copyWith(id: id) else displays[i],
       ];
     };
 

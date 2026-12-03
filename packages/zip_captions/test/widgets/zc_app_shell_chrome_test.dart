@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zip_captions/src/l10n/zc_strings.dart';
 import 'package:zip_captions/src/providers/pop_out_providers.dart';
@@ -64,6 +65,13 @@ Future<void> _pump(
   Size physicalSize = const Size(375, 812),
   List<Override> overrides = const [],
 }) async {
+  // Riverpod 3 rejects the same provider twice in one container. A caller's
+  // [overrides] wins over the defaults below (an override list is last-wins,
+  // but a duplicate is an error), so drop the default [zcStringsProvider]
+  // entry when the caller supplies its own.
+  final callerOverridesStrings = overrides.any(
+    (o) => o is $ProviderOverride && o.origin == zcStringsProvider,
+  );
   tester.view.physicalSize = physicalSize;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.resetPhysicalSize);
@@ -79,12 +87,13 @@ Future<void> _pump(
         // The shell only builds its chrome once the copy has loaded, exactly
         // as it does in the app; without this the ARB would be read through
         // `rootBundle` and the shell would render the bare child.
-        zcStringsProvider.overrideWith(
-          (ref) async => const ZcStrings.fromMap({
-            'navJoinBroadcast': 'Join Broadcast',
-            'joinBroadcastSubmit': 'Join',
-          }),
-        ),
+        if (!callerOverridesStrings)
+          zcStringsProvider.overrideWith(
+            (ref) async => const ZcStrings.fromMap({
+              'navJoinBroadcast': 'Join Broadcast',
+              'joinBroadcastSubmit': 'Join',
+            }),
+          ),
         // The shell now owns a pop-out target. The controller runs over fakes
         // so no platform channel or display observer is opened per test.
         popOutWindowControllerProvider.overrideWithValue(

@@ -26,6 +26,9 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<!-- Export compliance answer per NFR-U11-IOS-04 and owner decision 2 of .agent/u11-completion-run-config.md (2026-12-03): every linked crypto-family dependency is exempt (Dart crypto = hashes only, flutter_secure_storage = OS Keychain, Supabase/gotrue/HTTP = TLS plus auth-only standard JWT signature verification, WebRTC = IETF-standard DTLS-SRTP). -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

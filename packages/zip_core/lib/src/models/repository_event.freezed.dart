@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'repository_event.dart';
@@ -9,227 +9,271 @@ part of 'repository_event.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
 /// @nodoc
 mixin _$RepositoryEvent {
-  String get corruptFilePath => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(String corruptFilePath) corruption,
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String corruptFilePath)? corruption,
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String corruptFilePath)? corruption,
-    required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(CorruptionEvent value) corruption,
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(CorruptionEvent value)? corruption,
-  }) => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(CorruptionEvent value)? corruption,
-    required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
 
-  /// Create a copy of RepositoryEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $RepositoryEventCopyWith<RepositoryEvent> get copyWith =>
-      throw _privateConstructorUsedError;
+ String get corruptFilePath;
+/// Create a copy of RepositoryEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$RepositoryEventCopyWith<RepositoryEvent> get copyWith => _$RepositoryEventCopyWithImpl<RepositoryEvent>(this as RepositoryEvent, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as RepositoryEvent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RepositoryEvent&&(identical(other.corruptFilePath, _this.corruptFilePath) || other.corruptFilePath == _this.corruptFilePath));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as RepositoryEvent;
+  return Object.hash(runtimeType,_this.corruptFilePath);
+}
+
+@override
+String toString() {
+  final _this = this as RepositoryEvent;
+  return 'RepositoryEvent(corruptFilePath: ${_this.corruptFilePath})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $RepositoryEventCopyWith<$Res> {
-  factory $RepositoryEventCopyWith(
-    RepositoryEvent value,
-    $Res Function(RepositoryEvent) then,
-  ) = _$RepositoryEventCopyWithImpl<$Res, RepositoryEvent>;
-  @useResult
-  $Res call({String corruptFilePath});
-}
+abstract mixin class $RepositoryEventCopyWith<$Res>  {
+  factory $RepositoryEventCopyWith(RepositoryEvent value, $Res Function(RepositoryEvent) _then) = _$RepositoryEventCopyWithImpl;
+@useResult
+$Res call({
+ String corruptFilePath
+});
 
+
+
+
+}
 /// @nodoc
-class _$RepositoryEventCopyWithImpl<$Res, $Val extends RepositoryEvent>
+class _$RepositoryEventCopyWithImpl<$Res>
     implements $RepositoryEventCopyWith<$Res> {
-  _$RepositoryEventCopyWithImpl(this._value, this._then);
+  _$RepositoryEventCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final RepositoryEvent _self;
+  final $Res Function(RepositoryEvent) _then;
 
-  /// Create a copy of RepositoryEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? corruptFilePath = null}) {
-    return _then(
-      _value.copyWith(
-            corruptFilePath: null == corruptFilePath
-                ? _value.corruptFilePath
-                : corruptFilePath // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of RepositoryEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? corruptFilePath = null,}) {
+  return _then(RepositoryEvent.corruption(
+corruptFilePath: null == corruptFilePath ? _self.corruptFilePath : corruptFilePath // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [RepositoryEvent].
+extension RepositoryEventPatterns on RepositoryEvent {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( CorruptionEvent value)?  corruption,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case CorruptionEvent() when corruption != null:
+return corruption(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( CorruptionEvent value)  corruption,}){
+final _that = this;
+switch (_that) {
+case CorruptionEvent():
+return corruption(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( CorruptionEvent value)?  corruption,}){
+final _that = this;
+switch (_that) {
+case CorruptionEvent() when corruption != null:
+return corruption(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String corruptFilePath)?  corruption,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case CorruptionEvent() when corruption != null:
+return corruption(_that.corruptFilePath);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String corruptFilePath)  corruption,}) {final _that = this;
+switch (_that) {
+case CorruptionEvent():
+return corruption(_that.corruptFilePath);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String corruptFilePath)?  corruption,}) {final _that = this;
+switch (_that) {
+case CorruptionEvent() when corruption != null:
+return corruption(_that.corruptFilePath);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$CorruptionEventImplCopyWith<$Res>
-    implements $RepositoryEventCopyWith<$Res> {
-  factory _$$CorruptionEventImplCopyWith(
-    _$CorruptionEventImpl value,
-    $Res Function(_$CorruptionEventImpl) then,
-  ) = __$$CorruptionEventImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String corruptFilePath});
+
+
+class CorruptionEvent implements RepositoryEvent {
+  const CorruptionEvent({required this.corruptFilePath});
+  
+
+@override final  String corruptFilePath;
+
+/// Create a copy of RepositoryEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CorruptionEventCopyWith<CorruptionEvent> get copyWith => _$CorruptionEventCopyWithImpl<CorruptionEvent>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CorruptionEvent&&(identical(other.corruptFilePath, corruptFilePath) || other.corruptFilePath == corruptFilePath));
 }
 
-/// @nodoc
-class __$$CorruptionEventImplCopyWithImpl<$Res>
-    extends _$RepositoryEventCopyWithImpl<$Res, _$CorruptionEventImpl>
-    implements _$$CorruptionEventImplCopyWith<$Res> {
-  __$$CorruptionEventImplCopyWithImpl(
-    _$CorruptionEventImpl _value,
-    $Res Function(_$CorruptionEventImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of RepositoryEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? corruptFilePath = null}) {
-    return _then(
-      _$CorruptionEventImpl(
-        corruptFilePath: null == corruptFilePath
-            ? _value.corruptFilePath
-            : corruptFilePath // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+@override
+int get hashCode {
+    return Object.hash(runtimeType,corruptFilePath);
 }
 
-/// @nodoc
-
-class _$CorruptionEventImpl implements CorruptionEvent {
-  const _$CorruptionEventImpl({required this.corruptFilePath});
-
-  @override
-  final String corruptFilePath;
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'RepositoryEvent.corruption(corruptFilePath: $corruptFilePath)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CorruptionEventImpl &&
-            (identical(other.corruptFilePath, corruptFilePath) ||
-                other.corruptFilePath == corruptFilePath));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, corruptFilePath);
-
-  /// Create a copy of RepositoryEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CorruptionEventImplCopyWith<_$CorruptionEventImpl> get copyWith =>
-      __$$CorruptionEventImplCopyWithImpl<_$CorruptionEventImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(String corruptFilePath) corruption,
-  }) {
-    return corruption(corruptFilePath);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String corruptFilePath)? corruption,
-  }) {
-    return corruption?.call(corruptFilePath);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String corruptFilePath)? corruption,
-    required TResult orElse(),
-  }) {
-    if (corruption != null) {
-      return corruption(corruptFilePath);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(CorruptionEvent value) corruption,
-  }) {
-    return corruption(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(CorruptionEvent value)? corruption,
-  }) {
-    return corruption?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(CorruptionEvent value)? corruption,
-    required TResult orElse(),
-  }) {
-    if (corruption != null) {
-      return corruption(this);
-    }
-    return orElse();
-  }
 }
 
-abstract class CorruptionEvent implements RepositoryEvent {
-  const factory CorruptionEvent({required final String corruptFilePath}) =
-      _$CorruptionEventImpl;
 
-  @override
-  String get corruptFilePath;
-
-  /// Create a copy of RepositoryEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CorruptionEventImplCopyWith<_$CorruptionEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class $CorruptionEventCopyWith<$Res> implements $RepositoryEventCopyWith<$Res> {
+  factory $CorruptionEventCopyWith(CorruptionEvent value, $Res Function(CorruptionEvent) _then) = _$CorruptionEventCopyWithImpl;
+@override @useResult
+$Res call({
+ String corruptFilePath
+});
+
+
+
+
+}
+/// @nodoc
+class _$CorruptionEventCopyWithImpl<$Res>
+    implements $CorruptionEventCopyWith<$Res> {
+  _$CorruptionEventCopyWithImpl(this._self, this._then);
+
+  final CorruptionEvent _self;
+  final $Res Function(CorruptionEvent) _then;
+
+/// Create a copy of RepositoryEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? corruptFilePath = null,}) {
+  return _then(CorruptionEvent(
+corruptFilePath: null == corruptFilePath ? _self.corruptFilePath : corruptFilePath // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+// dart format on

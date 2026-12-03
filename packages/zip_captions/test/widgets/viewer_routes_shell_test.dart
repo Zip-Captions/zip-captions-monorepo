@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zip_captions/src/l10n/zc_strings.dart';
 import 'package:zip_captions/src/providers/viewer_announcer_provider.dart';
@@ -24,10 +25,17 @@ Future<void> _pump(
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
 
+  // Riverpod 3 rejects the same provider twice in one container. A caller's
+  // [overrides] wins over the harness default (a duplicate is an error), so
+  // drop the default strings sentinel when the caller supplies its own.
+  final callerOverridesStrings = overrides.any(
+    (o) => o is $ProviderOverride && o.origin == zcStringsProvider,
+  );
+
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        sentinelStringsOverride(),
+        if (!callerOverridesStrings) sentinelStringsOverride(),
         sharedPreferencesProvider.overrideWithValue(prefs),
         transcriptWriterTargetProvider.overrideWith((_) {}),
         broadcastResolverProvider.overrideWithValue(

@@ -6,28 +6,59 @@ part of 'locale_info_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$localeInfoHash() => r'9a54500405095b7b87b551978daf772cfefd3581';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Exposes the list of locales available for speech recognition.
+///
+/// Queries the active `SttEngine`'s `supportedLocales()`. Returns an empty
+/// list when no engine is available.
+
+@ProviderFor(localeInfo)
+final localeInfoProvider = LocaleInfoProvider._();
 
 /// Exposes the list of locales available for speech recognition.
 ///
 /// Queries the active `SttEngine`'s `supportedLocales()`. Returns an empty
 /// list when no engine is available.
-///
-/// Copied from [localeInfo].
-@ProviderFor(localeInfo)
-final localeInfoProvider =
-    AutoDisposeFutureProvider<List<SpeechLocale>>.internal(
-      localeInfo,
-      name: r'localeInfoProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$localeInfoHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef LocaleInfoRef = AutoDisposeFutureProviderRef<List<SpeechLocale>>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class LocaleInfoProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<SpeechLocale>>,
+          List<SpeechLocale>,
+          FutureOr<List<SpeechLocale>>
+        >
+    with
+        $FutureModifier<List<SpeechLocale>>,
+        $FutureProvider<List<SpeechLocale>> {
+  /// Exposes the list of locales available for speech recognition.
+  ///
+  /// Queries the active `SttEngine`'s `supportedLocales()`. Returns an empty
+  /// list when no engine is available.
+  LocaleInfoProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'localeInfoProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$localeInfoHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<SpeechLocale>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<SpeechLocale>> create(Ref ref) {
+    return localeInfo(ref);
+  }
+}
+
+String _$localeInfoHash() => r'9a54500405095b7b87b551978daf772cfefd3581';

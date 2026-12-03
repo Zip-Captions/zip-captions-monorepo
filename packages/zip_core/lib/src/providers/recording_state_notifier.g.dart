@@ -6,8 +6,23 @@ part of 'recording_state_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$recordingStateNotifierHash() =>
-    r'05f519c2a2698f367d8daab31147e3d89ad9cf37';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Recording state machine (BR-01, BR-02, BR-03).
+///
+/// Integrates [SttSessionManager] for engine lifecycle and [WakeLockService]
+/// to keep the screen on during captioning. Handles the one-attempt
+/// auto-restart recovery flow (REL-U2.1) via the `reconnecting` state.
+///
+/// Invalid transitions are silently ignored (no exception, no error).
+/// This prevents UI race conditions (e.g., user double-taps a button).
+///
+/// **Security (SR-01)**: No method may log, emit, or surface any text
+/// content from speech recognition results. State transitions may be
+/// logged at debug level; segment text may not appear in any log output.
+
+@ProviderFor(RecordingStateNotifier)
+final recordingStateNotifierProvider = RecordingStateNotifierProvider._();
 
 /// Recording state machine (BR-01, BR-02, BR-03).
 ///
@@ -21,20 +36,77 @@ String _$recordingStateNotifierHash() =>
 /// **Security (SR-01)**: No method may log, emit, or surface any text
 /// content from speech recognition results. State transitions may be
 /// logged at debug level; segment text may not appear in any log output.
-///
-/// Copied from [RecordingStateNotifier].
-@ProviderFor(RecordingStateNotifier)
-final recordingStateNotifierProvider =
-    NotifierProvider<RecordingStateNotifier, RecordingState>.internal(
-      RecordingStateNotifier.new,
-      name: r'recordingStateNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$recordingStateNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class RecordingStateNotifierProvider
+    extends $NotifierProvider<RecordingStateNotifier, RecordingState> {
+  /// Recording state machine (BR-01, BR-02, BR-03).
+  ///
+  /// Integrates [SttSessionManager] for engine lifecycle and [WakeLockService]
+  /// to keep the screen on during captioning. Handles the one-attempt
+  /// auto-restart recovery flow (REL-U2.1) via the `reconnecting` state.
+  ///
+  /// Invalid transitions are silently ignored (no exception, no error).
+  /// This prevents UI race conditions (e.g., user double-taps a button).
+  ///
+  /// **Security (SR-01)**: No method may log, emit, or surface any text
+  /// content from speech recognition results. State transitions may be
+  /// logged at debug level; segment text may not appear in any log output.
+  RecordingStateNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'recordingStateNotifierProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$RecordingStateNotifier = Notifier<RecordingState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$recordingStateNotifierHash();
+
+  @$internal
+  @override
+  RecordingStateNotifier create() => RecordingStateNotifier();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(RecordingState value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<RecordingState>(value),
+    );
+  }
+}
+
+String _$recordingStateNotifierHash() =>
+    r'7774fd09a30753b487a72dd443482081a9341243';
+
+/// Recording state machine (BR-01, BR-02, BR-03).
+///
+/// Integrates [SttSessionManager] for engine lifecycle and [WakeLockService]
+/// to keep the screen on during captioning. Handles the one-attempt
+/// auto-restart recovery flow (REL-U2.1) via the `reconnecting` state.
+///
+/// Invalid transitions are silently ignored (no exception, no error).
+/// This prevents UI race conditions (e.g., user double-taps a button).
+///
+/// **Security (SR-01)**: No method may log, emit, or surface any text
+/// content from speech recognition results. State transitions may be
+/// logged at debug level; segment text may not appear in any log output.
+
+abstract class _$RecordingStateNotifier extends $Notifier<RecordingState> {
+  RecordingState build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<RecordingState, RecordingState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<RecordingState, RecordingState>,
+              RecordingState,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

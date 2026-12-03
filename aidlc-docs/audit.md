@@ -4471,6 +4471,227 @@ Start by reading the files above. Then tell me in a few lines what Unit 9 must p
 
 ---
 
+## CONSTRUCTION - Phase 2 Unit 10 merge record, roadmap order, and Unit 11 start
+**Timestamp**: 2026-10-31
+**User Input** (James Petersen, verbatim):
+- Roadmap: "Roadmap, my decision on 2026-10-31:
+  1. First, the units that lead to the Zip Captions alpha on iOS and Android: Unit 11, which stays mobile-only.
+  2. Then, the rest of the work for a Zip Broadcast alpha on macOS. That needs a new unit, or units, for zip_broadcast's desktop speech engine (G10, in the Backlog) and macOS distribution (Developer ID signing and notarization), plus Unit 12 (staging backend, SR-05). Unit 13 (phone viewers, Alpha 2) follows, because it needs a working desktop broadcaster.
+  Don't define the Mac units now. I'll assign their numbers later."
+- Branch: "stash the patrol session changes, or put them on their own dedicated branch if they're documentation only and they're complete."
+- Human prerequisites (Step 1): "I will have access to the apple developer account and the google developer account associated with the app listings"
+- Later the same session: "because this is a V2 build of an existing platform, we already have a privacy policy and TOS published, and we have an oauth registration for an app for V1 for google"
+- And: "It's possible that we already have app store listings for the packaged PWA of V1, and if so, the accounts I will use to access the developer dashboard will be the owner"
+
+**AI Response** (Opus):
+- **Unit 10 merge recorded** in `aidlc-state.md`: PR #44 squash-merged to `develop` as `008fd8a` on 2026-10-31 at 02:05Z (confirmed with `gh pr view 44`), after CodeRabbit approved. Unit 10 and its Code Generation Part 2 are ticked; the stale "in Code Generation Part 2" and "before merge" status lines are corrected; the Current Stage lines point at Unit 11; G1 stays open for a physical iPhone (`unit10-summary.md` section 9).
+- **Roadmap order recorded** in `aidlc-state.md` (Mobile Alpha section, Current Stage, and the G10 Backlog entry): Unit 11 first; then the Zip Broadcast macOS alpha. The G10 desktop speech engine and macOS distribution are marked as having no unit yet. They are not defined, and their numbers are left to James Petersen.
+- **Branch**: the main checkout was on `feature/mobile-device-test-suite` with the Unit 14 proposal uncommitted. It was documentation only (three `aidlc-docs/` records plus the runbook copy) and complete (Stage 1 stopped for approval), so it was committed on its own branch as `70d8852`, not pushed. `opencode.json` (session-local) was left uncommitted and carried across. `feature/internal-alpha-distribution` was created from `origin/develop` at `008fd8a`.
+- **Unit 11 started** at NFR Requirements. Prerequisites: James Petersen will have access to the Apple Developer and Google Play developer accounts associated with the app listings, as owner. Whether the App Store Connect record, the Play Console app and the upload key already exist for `app.zipcaptions.captions` is open (plan Question 2). V1's published privacy policy and terms of service exist. V1 PWA store listings may exist; whether V2 ships into them or into new listings is plan Question 1 (it bears on Unit 10's Q4 ID decision). V1 has a Google OAuth registration; `zip_captions/lib` has no sign-in code (plan Question 12).
+- **Plan written**: `aidlc-docs/construction/plans/internal-alpha-distribution-nfr-requirements-plan.md`, with platform facts checked through docs-mcp `fetch_url` against the official pages (none of the store platforms is indexed in docs-mcp).
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`. Records uncommitted until the PR.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: NFR Requirements answers and clarifications
+**Timestamp**: 2026-10-31
+**User Input** (James Petersen, verbatim):
+- "answers are filled out"
+- "PR 46 merged"
+- "check if signed builds being publicly available is a security problem or if it violates app store TOS."
+- The answers, as written in `internal-alpha-distribution-nfr-requirements-plan.md`: Q1 "A"; Q2 "none as far as I'm aware"; Q3 "A"; Q4 "A"; Q5 "B"; Q6 "A"; Q7 "A"; Q8 "A"; Q9 "A"; Q10 "A, privacy policy url is https://www.zipsolutions.org/privacy and terms and conditions is https://zipcaptions.app/terms"; Q11 "A, and we must ensure that our build process follows the requirements of each target platform."; Q12 "A"; Q13 "A"; Q14 "A, but I do not have the device yet"; Q15 "A - we don't have to worry about obfuscation since the repo is public and the project is FOSS"; Q16 "A".
+
+**AI Response** (Opus):
+- **Q10:** the privacy policy page was read. It names Zip Captions and its mobile app, so it serves the store fields for Alpha 1. Several V1-specific statements are listed for the release privacy gate, in the clarification file.
+- **Q5 B, checked against the documents, 2026-10-31:**
+  - GitHub: anyone signed in can download a public repository's workflow artifacts. They are kept for 90 days by default, and `retention-days` can be set from 1 to 90.
+  - Apple: the Developer Program License Agreement, section 7.6, says "You agree not to distribute Your Application for iOS ... to third parties via other distribution methods or to enable or permit others to do so". So a public signed `.ipa` artifact breaches it.
+  - Google Play: the Developer Distribution Agreement has no equivalent clause.
+  - Neither file carries a private key.
+  - The iOS half of Q5 is reopened as Clarification 1.
+- **Three follow-ups** in `internal-alpha-distribution-nfr-requirements-clarification-questions.md`: Clarification 1 (the iOS upload path and the Android artifact retention), Clarification 2 (the terms link in Settings), and Clarification 3 (when Unit 11 closes without an iPhone).
+- **Recorded as binding** (Q11): every release-lane step is checked against that platform's current documentation, with the source cited, at Infrastructure Design and Code Generation.
+- **PR #46** (the Unit 14 proposal) merged to `develop`. Its edits to `aidlc-state.md` and `audit.md` get merged into this branch before the Unit 11 PR.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`. NFR Requirements artifacts not yet generated; waiting for the clarifications.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: clarifications answered, NFR Requirements generated
+**Timestamp**: 2026-10-31
+**User Input** (James Petersen, verbatim):
+- "I want the signed artifact handling to be consistent, so let's treat the android package as private as well, and use the ci upload approach for both, if possible. If we do not need a terms URL, let's keep just the privacy policy there. proceed with the unit 11 android work, and let's defer the ios work for the end of the unit. if i haven't obtained a device by then, we can record the ios session as pending. I intend to be a tester on an iphone, yes."
+- "I would like to do the actual build in a deepseek opencode session, so give me a prompt that i can copy and paste to execute that when you've completed the planning"
+
+**AI Response** (Opus):
+- **Feasibility of a CI upload for both stores, checked:**
+  - iOS: `altool` with an API key. "Upload builds" lists the Developer role as sufficient.
+  - Android: the Play Developer API (`edits.bundles.upload`) over REST, so no new dependency. But "you will have to upload at least one APK through the Play Console before you can use this API" (Edits overview), so the first bundle is uploaded by hand, once (NFR-U11-REL-03, to confirm at approval).
+- **Terms URL:** neither store requires one. Apple applies its standard EULA ("Provide a custom license agreement"), and Play's App content list asks only for a privacy policy. So Settings gets the privacy link alone.
+- **Found during the stage:**
+  - The repository has no dependency vulnerability scanning and no SBOM (SECURITY-10). Dependabot supports `pub` and `github-actions`, and the dependency graph exports SPDX SBOMs, both without a new dependency (NFR-U11-REL-08).
+  - App Store Connect requires iOS apps built with Xcode 26 or later.
+  - CI pins Flutter `3.38.7` (`build-verify.yml:27`), but development and the Unit 10 device passes used `3.41.7`. The release lane pins `3.41.7` (NFR-U11-REL-05).
+- **Generated:** `construction/internal-alpha-distribution/nfr-requirements/` with `nfr-requirements.md`, `tech-stack-decisions.md` and `handoff-summary.md`. Security Baseline: no blocking findings, one documented exception (REL-09, a one-maintainer project).
+- **Builder:** Code Generation Part 2 is to run in a DeepSeek opencode session, with James Petersen relaying a copy-paste prompt (his decision for this unit, as for Unit 10). The prompt is written after the Code Generation plan is approved.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`. NFR Requirements awaiting approval.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: NFR Requirements APPROVED
+**Timestamp**: 2026-10-31
+**User Input** (James Petersen, verbatim): "approved"
+
+**AI Response** (Opus): NFR Requirements approved as written. That includes NFR-U11-REL-03, which was marked "to confirm at approval": the first Android bundle is built on James Petersen's Mac with his upload keystore and uploaded by him in Play Console, once, and every later upload goes through the release lane. NFR Requirements is ticked in `aidlc-state.md`. Infrastructure Design starts.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Infrastructure Design answers, NFR Amendment 1, artifacts generated
+**Timestamp**: 2026-10-31
+**User Input** (James Petersen, verbatim): "If Google have their own github action that accommodates this requirement, then that's likely to be the most trustworthy and secure approach, especially compared to a raw curl request. Additional dependencies are acceptable to suggest when they're going to offer such an advantage. You can add url_launcher too. Update the existing CI, we can set up dependabot, add a test gate into the release workflow when we have seen our tests actually working, and then we can get the rest of the system configured. For initial alpha, I would actually be fine with an entirely local build and package process, so that we can get an alpha release out as soon as is feasible, then implement the CI/CD once we've got actual users."
+
+**AI Response** (Opus):
+- **Answers mapped:**
+  - Q1 B for the later CI lane: `google-github-actions/auth` through a service account. Its README states it is "not an officially supported Google product".
+  - Q2 A: `url_launcher` 6.3.2 approved as a direct dependency.
+  - Q3 A: CI moves to the pin and explicit labels.
+  - Q4 A: Dependabot.
+  - Q5 and Q6 deferred with the release workflow.
+  - Q7 deferred to the iOS step.
+  - Q8 A by default.
+- **NFR Amendment 1:** Alpha 1 is built, signed and uploaded by hand on James Petersen's Mac.
+  - The upload key and its properties file live outside the working tree. Their path comes from `ZIP_CAPTIONS_UPLOAD_KEY_PROPERTIES`. No AI session reads them.
+  - Fail-closed signing and manifest guards are in Gradle.
+  - Build numbers are one hand-incremented sequence in `release-log.md`.
+  - The advisory check is documented in the runbook (SECURITY-10).
+  - REL-01, REL-02, REL-07 and REL-09 move to a Backlog item, "Release CI/CD".
+- **Docs checked:**
+  - Flutter's Android and iOS release guides;
+  - Play internal testing (answer 9845334);
+  - the `google-github-actions/auth` README;
+  - GitHub's runner labels (`windows-2025` confirmed);
+  - Dependabot for actions (`target-branch` to re-check at Code Generation).
+- **New finding I10:** security advisory GHSA-frr6-h895-5pxp (High). Flutter before 3.47.8 trusts compromised eMudhra intermediate CAs for `dart:io` TLS on Android, Windows and Linux. The pinned 3.41.7 is affected. The recommendation is to keep 3.41.7 for Alpha 1, because the `zip_captions` Android release has no `INTERNET` permission (enforced by the manifest guard) and iOS is not affected, and to add a blocking Backlog item for every networked Android, Windows or Linux build. This goes to the approval gate.
+- **Dependabot security updates:** recommended off, because their PRs always target `main` (gitflow). Alerts stay on.
+- **Generated in `construction/internal-alpha-distribution/infrastructure-design/`:** `infrastructure-design.md`, `deployment-architecture.md`, `release-setup-checklist.md` (one-time setup, the Android and iOS runbooks and the tester script, with no values), an empty `release-log.md`, and `handoff-summary.md`. `nfr-requirements.md` gains Amendment 1, and `tech-stack-decisions.md` is amended to match.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`. Infrastructure Design awaiting approval.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Flutter pin decision, GitHub security settings, reference indexing
+**Timestamp**: 2026-10-31
+**User Input** (James Petersen, verbatim):
+- "B, we have to include the security patch. how do i turn on dependabot and dependency graph in the github webui?"
+- "use the docs mcp server to get reference materials so we have them for future sessions"
+- "i looks like it's enabled in the security and quality tab of the repo"
+- He also pasted the repository's Security overview. It showed Dependabot alerts Enabled, Security advisories Enabled, Secret scanning alerts Disabled, Private vulnerability reporting Disabled, Security policy Disabled, and Code scanning "Needs setup".
+
+**AI Response** (Opus):
+- **I10 decided B.** The pin moves to Flutter `3.47.9`, the newest `3.47.x` tag (it comes after the patched 3.47.8), for the whole monorepo and CI.
+  - The upgrade is the first Code Generation step group.
+  - The Unit 10 Android device passes are repeated on 3.47.9 before the first Play upload.
+  - `infrastructure-design.md` section 6, `handoff-summary.md` and NFR Amendment 1 (REL-05, compliance line) are updated.
+- **GitHub web UI path,** from GitHub's docs: Settings > Security and quality > Advanced Security, then Dependency Graph Enable and Dependabot alerts Enable.
+  - Dependabot alerts were already on: the REST check returns 204, and James Petersen confirmed it.
+  - Checklist 1A is ticked.
+  - Secret Protection with push protection is added to the checklist as a recommendation (P-03).
+- **Indexed in docs-mcp:** 14 libraries, listed in `infrastructure-design/handoff-summary.md`. The three GitHub libraries were re-crawled from `/en/code-security`, because the old paths redirect.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`. Infrastructure Design awaiting approval.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Infrastructure Design APPROVED
+**Timestamp**: 2026-10-31
+**User Input** (James Petersen, verbatim): "approved, made changes to the security settings. proceed"
+
+**AI Response** (Opus):
+- Infrastructure Design approved; it is ticked in `aidlc-state.md`.
+- The REST check confirms that `secret_scanning` and `secret_scanning_push_protection` are now enabled, and `dependabot_security_updates` stays disabled. Checklist 1A is updated.
+- The Backlog item "Release CI/CD" is added to `aidlc-state.md`.
+- Code Generation Part 1, the plan, starts.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Code Generation plan presented for approval
+**Timestamp**: 2026-10-31
+**AI Response** (Opus):
+- **The plan:** `aidlc-docs/construction/plans/internal-alpha-distribution-code-generation-plan.md`, with 26 steps in Groups A to E, plus A0 for James Petersen. Group F (iOS) waits for the end of the unit.
+  - **Group A** upgrades to Flutter 3.47.9 first:
+    - the breaking-change review;
+    - the `flutter: '>=3.47.8'` floor in both app pubspecs;
+    - lock-file changes limited to what the SDK forces;
+    - the macOS 12 and iOS minimum targets, if confirmed;
+    - the Swift Package Manager migrations kept, with no signing changes;
+    - the analyzer and test fixes, and the gates.
+  - **Group B:** the CI pin and runner labels, and `dependabot.yml`.
+  - **Group C:**
+    - `minSdk 33`;
+    - fail-closed release signing from `ZIP_CAPTIONS_UPLOAD_KEY_PROPERTIES`, with no debug fallback;
+    - a `checkReleaseManifestPermissions` task on the AGP variant API;
+    - proof of the guards without a real key.
+  - **Group D:** `url_launcher` `^6.3.2` (lock `6.3.2`), an `externalLinkOpener` provider seam, three ARB keys and getters, the Settings "About" and "Privacy policy" row, and four widget tests.
+  - **Group E:** the summary and the SECURITY-10 note.
+- **Facts used in the plan:**
+  - the 3.47 release notes (the macOS minimum of 12; "Bump flutter version from 13.0 to 15.0", to confirm; stricter semantics matchers);
+  - the 3.44 notes (SwiftPM on by default);
+  - the built-in Kotlin guide (AGP 9 only; the repo is on AGP 8.11.1);
+  - `git grep` showing none of the APIs removed in 3.44 and 3.47 are used.
+- **Awaiting approval.**
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Code Generation plan APPROVED
+**Timestamp**: 2026-10-31
+**User Input** (James Petersen, verbatim): "approved"
+
+**AI Response** (Opus):
+- The Code Generation plan is approved as written, covering all 26 steps in Groups A to E. Group F (iOS) waits for the end of the unit.
+- Code Generation Part 1 is ticked in `aidlc-state.md`.
+- Part 2 runs in a DeepSeek opencode session, from a copy-paste prompt given inline to James Petersen. James Petersen runs Step A0 (switching the local Flutter SDK to 3.47.9) before it starts.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Code Generation Part 2 stopped at A7; speech_to_text 7.5.0 approved
+**Timestamp**: 2026-10-31
+**User Input** (James Petersen, verbatim):
+- After the session's first stop at A1 (the SDK was 3.41.7), James Petersen switched the SDK: "done, what's the next prompt for deepseek?"
+- Approval of the dependency change: "approved".
+
+**AI Response** (Opus):
+- **Step A0 verified:** Flutter 3.47.9, revision `c197ca5199`, Dart 3.13.7.
+- **The second run stopped at A7.** A1 to A6 were done.
+  - `flutter build ios --no-codesign` passed.
+  - `flutter build macos` failed in both apps: `'SFTranscription' is only available in macOS 10.15 or newer`.
+  - The cause, verified: speech_to_text 7.3.0's `darwin/speech_to_text/Package.swift` declares `.macOS("10.14")`. Its podspec says `11.00`, which hid the problem under CocoaPods. 7.5.0 (stable, 2026-09-14; publisher csdcorp.com) declares `.macOS("10.15")`.
+  - Disabling SwiftPM was rejected: Flutter's guide says the CocoaPods registry becomes read-only on 2026-12-02, and disabling "won't be allowed in the future".
+- **The session's changes, checked:**
+  - Deployment targets: macOS 12.0 in both apps, iOS 15.0. The iOS minimum comes from 3.47's PR 188187.
+  - No signing or bundle-ID lines changed.
+  - The `analysis_options.yaml` excludes are Flutter 3.47's own migration (PR 187940).
+  - The lock file moved five SDK-pinned packages.
+  - A5 and A6 are now ticked; the session had done them but not ticked them.
+- **Plan amended:** a new Step A7a.
+  - `zip_core` moves to `speech_to_text: ^7.5.0`, with a targeted `flutter pub upgrade speech_to_text`.
+  - The Android debug build runs first, as the check of 7.5.0's built-in Kotlin migration against AGP 8.11.1.
+  - The CHANGELOG is reviewed (`pauseFor` isn't used), and a SECURITY-10 note is recorded.
+- **NFR record:** `nfr-requirements.md` records that this replaces Unit 10's "stay on 7.3.0" decision.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`. Code Generation Part 2 resumes at A7a.
+
+---
+
 ## CONSTRUCTION - Phase 2 Unit 14 (proposed): PR #46, review and fixes
 **Timestamp**: 2026-10-31
 **User Input** (James Petersen, verbatim):
@@ -4498,3 +4719,231 @@ Start by reading the files above. Then tell me in a few lines what Unit 9 must p
 - **Not changed:** the 2026-10-30 audit entries above stay as written, because they record what was true then; this entry records the corrections. The local `/private/tmp` paths inside the verbatim brief quote stay too, because they are part of the quote.
 
 **Context**: PR #46, branch `feature/mobile-device-test-suite`. The Patrol session has finished. The unit definition is still a proposal awaiting James Petersen's approval.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Code Generation Part 2 stopped at D3; code-generation migration chosen
+**Timestamp**: 2026-11-01
+**User Input** (James Petersen, verbatim):
+- The build session's report, pasted: A7a to C4, D1 and D2 done; "D3 stopped"; "the riverpod generator does not run on Dart 3.13.7".
+- Answer to "How should Unit 11 proceed?": "Migrate inside Unit 11".
+
+**AI Response** (Opus):
+- **The run's work, reviewed:**
+  - The signing guard in `build.gradle.kts` reads the properties path only from `ZIP_CAPTIONS_UPLOAD_KEY_PROPERTIES`, applies only to release packaging tasks, and its four messages name the variable or the missing keys, never a value.
+  - The manifest guard reads `SingleArtifact.MERGED_MANIFEST` with a namespace-aware parser and covers `uses-permission` and `uses-permission-sdk-23`. The INTERNET proof was reverted, and `git diff` on the manifest is empty.
+  - CI moved from Flutter 3.38.7 to 3.47.9, with fixed runner labels. `dependabot.yml` matches the plan.
+  - The A8 fixes change no behaviour. The locale still reaches the plugin through `SpeechListenOptions.localeId`.
+  - Gates: analyze is clean, and the tests equal the Unit 10 baseline (1326 passed and 5 skipped, 443, 195). The debug APK, both macOS builds and the iOS no-codesign build pass.
+- **The D3 blocker, corrected:** the session called it pre-existing. Unit 10 generated eight `.g.dart` files on 2026-10-30 with the same analyzer 7.6.0 on Flutter 3.41.7, so the failure comes from this unit's SDK move.
+- **Research (pub.dev, 2026-11-01):**
+  - `riverpod_generator` 2.6.5 and `riverpod_analyzer_utils` 0.5.10 are the last 2.x releases, capped at analyzer 7.
+  - analyzer 14 needs `freezed` 4 and `drift_dev` 2.34.6 or later. Every `drift_dev` release on analyzer 10 or later needs `drift` 2.30 or later and `sqlite3` 3.
+  - `riverpod_generator` 4.0.9 caps `build` below 5, so `build_runner` resolves to 2.17.0.
+  - `drift_flutter` is declared but not imported.
+- **Options presented:** defer with the URL opener as a constructor parameter (recommended); defer with a hand-written provider; migrate inside Unit 11. The decision: migrate.
+- **Plan amended:**
+  - New Group R (R1 to R7), run before D3, with the target-version table, two removals and four behaviour decisions (B-R1 retry off, B-R2 pausing audited, B-R3 names kept, B-R4 no pre-emptive `updateShouldNotify`).
+  - Rule 4 now allows Group R's dependency changes.
+  - D3, D5, D7 and D1's evidence check updated. Build and Test gains the Group R device checks and a macOS smoke run.
+- **NFR record:** Amendment 2 in `nfr-requirements.md`, and two rows in `tech-stack-decisions.md`.
+- **docs-mcp:** `drift` 2.35.3 and `sqlite3` 3.8.0 indexing started.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`. Group R and the plan amendment await James Petersen's approval. Code Generation Part 2 then resumes at R1.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Group R approved
+**Timestamp**: 2026-11-01
+**User Input** (James Petersen, verbatim): "approved"
+
+**AI Response** (Opus): Group R (R1 to R7), the dependency changes and removals in its table, behaviour decisions B-R1 to B-R4, and NFR Amendment 2 are approved. The build-session prompt was given inline. Code Generation Part 2 resumes at R1, then D3 to D7, C5 and E.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Group R stopped at R2; build_runner pin corrected, run rules added
+**Timestamp**: 2026-11-01
+**User Input** (James Petersen, verbatim): "Let's get the next deepseek builder to run longer." With the session's report: "R2 stopped: build_runner 2.17.0 is retracted on pub.dev; 2.17.1 needs build 5, riverpod_generator 4.0.9 caps build <5".
+
+**AI Response** (Opus):
+- **Verified on pub.dev:** `build_runner` 2.17.0 and `build` 4.1.0 are retracted. `build_runner` 2.16.2 needs `build ^4.0.9` and analyzer `>=14.3.0 <15.0.0`, which fits `riverpod_generator` 4.0.9. The plan's table missed the retraction, which was the orchestrator's error.
+- **Plan amended:**
+  - the `build_runner` row is now `^2.16.2`;
+  - B-R1 covers root `ProviderContainer`s too, with the four sites the run found, and asks the session to confirm whether nested scopes inherit `retry`;
+  - B-R2 and B-R4 failures are now recorded rather than stopping the run;
+  - new "Run rules for Group R onward": the session fixes, records and continues for resolution within a table package's major line, migration fixes covered by R4, up to three `build_runner` attempts, and per-command `JAVA_HOME`. It stops only on the listed red lines, and checkpoints after each step.
+- **The session's other results:** R1, C5, E2 and the summary updates are done. The C5 permissions equal the six-entry allow-list, so `url_launcher` adds none. The lock file and pubspecs are unchanged from before the run.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`. The run resumes at R2.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Code Generation Part 2 complete (Groups A to E, R); Opus review
+**Timestamp**: 2026-11-01
+**User Input** (James Petersen): pasted the build session's final report: Groups A to E and R done; Group F untouched; nothing committed. It flagged that `objective_c` moved outside the table.
+
+**AI Response** (Opus), verified independently:
+- **Gates, re-run by Opus:**
+  - `dart analyze --fatal-infos` is clean in `zip_core`, `zip_captions` and `zip_broadcast`.
+  - `flutter test`: zip_core 1326 passed and 5 skipped; zip_captions 447 (443 plus the four D6 tests); zip_broadcast 195.
+  - The debug APK, macOS, iOS no-codesign and guard results come from the session's report; Opus did not rebuild.
+- **Lock file:** the table's packages moved as approved (`build_runner` 2.16.2, `build` 4.0.11, analyzer 14.7.0), along with build tooling, the hook packages (`hooks` 2.2.0, `code_assets` 2.1.0, `native_toolchain_c` 0.19.5, `record_use` 1.1.1) and the A4 SDK pins. The removals are `sqlite3_flutter_libs`, `drift_flutter`, `pedantic` and the old custom_lint and build tooling. New transitive packages:
+  - `listen` 1.0.1, from `riverpod` 3.4.3 (publisher flutter.dev);
+  - `mockito` 5.8.1, dev only, from `riverpod_generator` 4.0.9.
+- **`objective_c` 9.3.0 to 9.6.2, ratified as forced:** 9.3.0 needs `hooks ^1.0.0`; `sqlite3` 3.8.0 brings `hooks` 2. It is a runtime transitive dependency only through `path_provider_foundation` on Apple platforms. Publisher dart.dev. The stop list technically covered it; the move follows directly from the approved `sqlite3` change.
+- **Code review:**
+  - `noProviderRetry` is on the four roots. Nested inheritance is quoted from `provider_container.dart` (`retry ?? parent?.retry`).
+  - `build.yaml` sets `provider_name_strip_pattern: '(?!)'`, and the generated names are unchanged (`recordingStateNotifierProvider`).
+  - `TranscriptDatabase` changes only `dispose()` to `close()`.
+  - `ViewerSessionNotifier`:
+    - `_setState` returns when `!ref.mounted`, because `leave()` runs as `onDispose`;
+    - `leave()` lost its idle early return. A repeated idle write is equal and filtered by `==`, so nothing visible changes.
+  - Every `.future` read in `lib/` targets a `keepAlive` provider (`transcriptRepository`, `deviceSecured`).
+  - Test changes are migrations: `ProviderException` unwrapping, duplicate-override guards in two harnesses, and one listener added before a `.future` read. No assertion was weakened.
+  - The privacy link matches D3 to D6 and reads the opener before the `await`.
+  - No generated file was deleted. 101 were regenerated, and one is new (`external_link_provider.g.dart`).
+  - No tracked file still names `sqlite3_flutter_libs`.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`. Code Generation awaits James Petersen's approval, then Build and Test (plan section 4).
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Code Generation approved
+**Timestamp**: 2026-11-01
+**User Input** (James Petersen, verbatim): "approved"
+
+**AI Response** (Opus): Code Generation for Groups A to E and R is approved, including the ratified `objective_c` 9.6.2 move. Group F (iOS) stays planned for the end of the unit. Next is Build and Test (plan section 4), run by James Petersen:
+1. checklist 1B and 1C;
+2. commit;
+3. build number 1;
+4. the Pixel 6 passes with the Group R checks;
+5. the macOS smoke run;
+6. merge `develop` and open the PR.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Build and Test, Android device pass delegated
+**Timestamp**: 2026-11-01
+**User Input** (James Petersen, verbatim): "I want you to delegate the QA run to a sonnet agent, use the pixel 6 attached to the host"
+
+**AI Response** (Opus):
+- A Sonnet QA agent was started on the Pixel 6 (`25071FDF600953`, confirmed attached with `adb devices -l`).
+- **Build:** a debug build of the uncommitted Unit 11 tree, through `flutter run`. No release build: the upload key stays away from AI sessions. The Play-installed Alpha 1 gate stays with James Petersen after the upload.
+- **Scope:**
+  - the Unit 10 Android pass (B0 to B11, the empty session, airplane mode, AC-2 and grant, Amendment 08);
+  - the Unit 11 checks: R-1 drift, sqlite3 and FTS5, including transcripts saved before the upgrade; R-2 pausing (B-R2); R-3 retry off (B-R1); R-4 the privacy link; R-5 permission prompts; R-6 Riverpod errors in the log;
+  - log hygiene against the spoken text.
+- **Limits:** the app's own flows only, as accepted in Unit 10. No uninstall and no data clear. Sound checks are marked for James Petersen. Screenshots stay in the scratchpad. The evidence goes to `construction/internal-alpha-distribution/evidence/android-device-pass.md`.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Android device pass (debug build) results
+**Timestamp**: 2026-11-01
+**User Input**: none. This records the Sonnet QA agent's report, checked by Opus.
+
+**AI Response** (Opus):
+- **Result:** no FAIL. Evidence: `construction/internal-alpha-distribution/evidence/android-device-pass.md`.
+- **PASS, Unit 10 passes:** B0 (granted path), B1, B2, B4, B6, B7, B8, B9 (renewal at 303.4 s; 110 of 110 sentences saved), B10, the empty session, airplane mode, AC-2 and grant, Amendment 08.
+- **PASS, Unit 11 checks:**
+  - R-1: History search through FTS5 found both a pre-upgrade session from 2026-10-30 and a new one.
+  - R-2: captions continued while Settings was open.
+  - R-3: one permission request and one recogniser creation, with no automatic retry.
+  - R-4: the privacy link opened in Chrome.
+  - R-5: no new prompts.
+  - R-6: no Riverpod errors.
+- **Log hygiene:** no spoken word in logcat or the Dart log. The two hits came from the agent's own `adb input text` lines.
+- **Open:**
+  - B3, B5 and the B9 chime need James Petersen to listen.
+  - B11's silent case (one combined notice, no row) was not run, because room speech was captioned in all three attempts. It needs a quiet room and a screen recording.
+- **Checked by Opus:** the phone is restored (screen timeout 1800000, airplane mode off). The only new repository file is the evidence file.
+- **Noted for the Play build:** the debug build requests INTERNET and ACCESS_LOCAL_NETWORK, which the release manifest guard (C5) does not allow. The "Nearby devices" observation (AND-05) repeats on the Play-installed build.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Build and Test, Play setup and build 1 uploaded
+**Timestamp**: 2026-11-01
+**User Input** (James Petersen, verbatim, in order):
+- "let's work through the upload key and play setup first"
+- "You have to slow down and go step by step because you get things wrong so often, your final steps are never reachable."
+- After each step: "done". For the commit: "confirmed". For the upload review: "done, no warnings". Then: "release is available to internal testers and i can get it from the play store".
+
+**AI Response** (Opus):
+- **Method changed** at James Petersen's request: one step at a time, and wait for each result.
+- **1B, done by James Petersen:**
+  - A JKS upload keystore and its properties file, in a folder outside the repository. Both files are `-rw-------`, and there is an offline backup.
+  - keytool's "migrate to PKCS12" warning is advisory and was not acted on.
+  - No secret, no file content and no keytool output beyond the type line entered the session.
+  - **Correction:** the earlier advice to put `ZIP_CAPTIONS_UPLOAD_KEY_PROPERTIES` in `~/.zshrc` was withdrawn, because AI sessions start their shells from the profile. The variable is set only in the Terminal window used for the build. The profiles were checked clean.
+- **1C, done:** the Play app was created, the tester list includes the Pixel 6 account, and the privacy policy URL was set. Play App Signing used the Google-generated key at the first upload.
+- **Commit:** `1c4d596` on the feature branch, not pushed. `opencode.json` and `packages/zip_broadcast/android/` were excluded. Runbook step 1 now names the `opencode.json` exception.
+- **Runbook, done by Opus:**
+  - toolchain 3.47.9;
+  - no open Dependabot alerts;
+  - advisories: only GHSA-frr6-h895-5pxp, which is fixed;
+  - gates on `1c4d596`: analyze clean ×3; tests 1326 passed and 5 skipped, 447, 195.
+- **Build 1, done by James Petersen in his own Terminal:** `app-release.aab`, 120.2 MB. Uploaded to Internal testing, the review showed no warnings, rolled out, and it is available from Play on the Pixel 6.
+- **Recorded:** the `release-log.md` row; checklist ticks for 1B and 1C; a Backlog item for the Gradle, AGP and Kotlin upgrade, after the build's deprecation warnings.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`. Next: the Play-installed device checks (AND-05 "Nearby devices", the sound checks, B11's silent case, then the Alpha 1 gate session).
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Play propagation wait; product platforms corrected; CI macOS matrix fixed
+**Timestamp**: 2026-11-01
+**User Input** (James Petersen, verbatim):
+- "accounts matched, I suspect publishing latency in propagation"
+- "what the fuck are you talking about? There's only android and ios builds of zip captions, the macos build is for zip broadcast."
+- "fix the ci that builds that incorrect folder"
+
+**AI Response** (Opus):
+- **Play:** the opt-in link shows "Item not found" in the Play Store. The tester list is attached and the accounts match, so the cause is propagation, which Google says can take several hours after the first internal release. Retry later.
+- **Correction:** Zip Captions ships on iOS and Android only; Zip Broadcast is the macOS app. The plan's Build and Test item 6 and NFR Amendment 2 wrongly said "both macOS apps". Both now say Zip Broadcast only.
+- **CI:** `build-verify.yml`'s macOS job now builds `zip_broadcast` only, and its header comment says why. No required status checks exist on `develop` (rules API), so no ruleset change is needed. `ci.yml` has no macOS build. The Linux and Windows jobs still build `zip_captions`; James Petersen was asked about them.
+- **Follow-up**, James Petersen: "yes, make that fix as well". The Linux and Windows jobs now build `zip_broadcast` only too. `zip_captions` is built in CI for Android (debug APK) and iOS (no codesign) only. Its desktop pop-out code (Unit 8.1) is still compiled and covered by the unit tests.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`. Uncommitted after `1c4d596`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Play install of build 1 confirmed on the Pixel 6
+**Timestamp**: 2026-11-01
+**User Input** (James Petersen, verbatim):
+- "I uninstalled the dev build. I've connected the pixel 6 now ... You can try installing it"
+- "ok, android publishing is confirmed and it worked"
+
+**AI Response** (Opus):
+- **First Install tap:** Play returned "Something went wrong on our end. Please try again." No app was installed, so this was not a signature conflict. It matches the first release still propagating.
+- **Second tap**, through the Play Store UI only: installed.
+- **`dumpsys package` on the installed app:**
+  - `installerPackageName=com.android.vending`;
+  - `versionName=0.1.0`, `versionCode=1`;
+  - `minSdk=33`, `targetSdk=36`;
+  - first install at 2026-11-01 20:58:01.
+- The app was not opened, so the first-launch checks (AND-05, the microphone prompt) remain for a fresh install.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: resume point written
+**Timestamp**: 2026-11-02
+**User Input** (James Petersen, verbatim): "let's write the current state to the repo so that we can resume in a fresh session later on"
+
+**AI Response** (Opus):
+- `aidlc-state.md` **Current Stage** now holds a "Unit 11 resume point":
+  - the git state: `1c4d596`, not pushed, plus what is uncommitted;
+  - what Build and Test has done;
+  - the six next steps, in order;
+  - the rules carried forward.
+- The stale lines that put Unit 11 at NFR Requirements were corrected.
+- Nothing was committed.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`.

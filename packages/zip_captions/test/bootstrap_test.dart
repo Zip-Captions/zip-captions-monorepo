@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zip_captions/src/bootstrap.dart';
@@ -313,10 +314,28 @@ void main() {
       final container = ProviderContainer();
       addTearDown(container.dispose);
 
+      // Riverpod 3 rethrows a provider failure as a [ProviderException]; a
+      // failure during another provider's build is wrapped once per hop
+      // (3.0 migration guide), so unwrap to the original error.
       expect(
         () => container.read(audioDeviceServiceProvider),
-        throwsA(isA<UnimplementedError>()),
+        throwsA(
+          isA<Object>().having(
+            _unwrapProviderException,
+            'exception',
+            isA<UnimplementedError>(),
+          ),
+        ),
       );
     });
   });
+}
+
+/// Unwraps nested [ProviderException]s to the original error.
+Object _unwrapProviderException(Object error) {
+  var current = error;
+  while (current is ProviderException) {
+    current = current.exception;
+  }
+  return current;
 }

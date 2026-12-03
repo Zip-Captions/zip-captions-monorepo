@@ -50,7 +50,7 @@ class _JoinBroadcastScreenState extends ConsumerState<JoinBroadcastScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final strings = ref.watch(zcStringsProvider).valueOrNull;
+    final strings = ref.watch(zcStringsProvider).value;
     if (strings == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }

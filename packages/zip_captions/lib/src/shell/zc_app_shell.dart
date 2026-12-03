@@ -192,7 +192,7 @@ class _ZcAppShellState extends ConsumerState<ZcAppShell> {
 
     final location = GoRouterState.of(context).matchedLocation;
     final width = MediaQuery.of(context).size.width;
-    final strings = ref.watch(zcStringsProvider).valueOrNull;
+    final strings = ref.watch(zcStringsProvider).value;
     final recording = ref.watch(recordingStateNotifierProvider);
     // Owner direction (fix round 6): a session that ends closes the pop-out
     // and resets the control, exactly as a stop does when nothing is popped
@@ -203,7 +203,7 @@ class _ZcAppShellState extends ConsumerState<ZcAppShell> {
     // Watched, not read: the controller's status changes after build (a
     // failed display probe leaves it `Unsupported`) and the chrome must
     // follow (review round 3, finding 3).
-    final popOutStatus = ref.watch(popOutStatusProvider).valueOrNull ??
+    final popOutStatus = ref.watch(popOutStatusProvider).value ??
         ref.watch(popOutWindowControllerProvider).status;
     final engineAvailable = ref.watch(captionsEngineAvailableProvider);
 

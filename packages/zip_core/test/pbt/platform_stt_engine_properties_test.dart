@@ -438,8 +438,9 @@ void main() {
                 model.errorOnly(cmd.code);
               case _Kind.endQuiet:
                 run.endWith(tickMs: 2500);
-                model.tick(2500);
-                model.done();
+                model
+                  ..tick(2500)
+                  ..done();
               case _Kind.endSilence:
                 run.endWith(code: cmd.code);
                 model

@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart'
     show Locale, WidgetsBinding, WidgetsBindingObserver;
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'device_locales_provider.g.dart';

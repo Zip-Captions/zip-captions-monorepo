@@ -145,7 +145,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
 
     ref.listen<RecordingState>(recordingStateNotifierProvider, (prev, next) {
       if (next is StoppedState && context.mounted) {
-        final strings = ref.read(zcStringsProvider).valueOrNull;
+        final strings = ref.read(zcStringsProvider).value;
         // Amendment 07 (BR-U10-65/66): one notice per stop, built from the
         // stop's cause and its save outcome, instead of two queued SnackBars.
         //
@@ -214,10 +214,10 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
       }
     });
 
-    final entries = entriesAsync.valueOrNull ?? const [];
+    final entries = entriesAsync.value ?? const [];
     final popOut = PopOutScope.of(context);
 
-    final strings = ref.watch(zcStringsProvider).valueOrNull;
+    final strings = ref.watch(zcStringsProvider).value;
     final failure = _startFailure;
 
     // The gate stays mounted whatever happens, because it owns the start

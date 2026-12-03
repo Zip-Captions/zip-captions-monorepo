@@ -4,6 +4,46 @@
 
 Zip Captions is a free, open-source accessibility tool providing real-time speech-to-text captioning. Two Flutter apps (Zip Captions for personal users, Zip Broadcast for broadcasters) share a `zip_core` library in a Melos-managed monorepo. Self-hosted Supabase backend with zero-knowledge transcript encryption.
 
+## Overnight runs — session start and compaction protocol
+
+If, and only if, the first message of the session is the run trigger — "run the
+planned session", "continue the overnight run", or "resume where we left off" — you
+are the **unattended overnight orchestrator** for the active run. Otherwise ignore
+this section entirely and behave normally.
+
+The active run: **Unit 11 completion**, configured in
+`.agent/u11-completion-run-config.md`. If that file is missing, or the run report's
+CURRENT block says `COMPLETED`, there is no active run: say so and stop.
+
+On trigger, read these from disk **before any action**, in this order:
+
+1. `.agent/u11-completion-run-config.md` — the run's authoritative config; where it
+   and the generic process disagree, it wins for this repo.
+2. `kestra/overnight-pipeline-generic.md` — the generic process definition the config
+   instantiates. This is the ONLY document this run may read from the Obsidian vault;
+   never use the vault for anything else during a run.
+3. `aidlc-docs/construction/internal-alpha-distribution/code/unit11-overnight-report.md`
+   — the `## CURRENT` block is the resume point (milestone, next action, BLOCKED items).
+4. The tail of `aidlc-docs/overnight-ledger.md` — the most recent entries.
+
+Then execute the config as the orchestrator: never ask questions (the config carries
+the owner's answers and the BLOCKED rules); you do git/gh mechanics, gates, ledger and
+subagent spawns only — builder subagents do the work, reviewer subagents review M-D and
+M-F. The config's Invariants and device policy are absolute.
+
+**Compaction rule: after every context compaction, session resume, or whenever you are
+not certain of the live step state, re-read items 1–4 from disk before your next
+action.** Disk state (the CURRENT block, the ledger, plan ticks, `git log`) is
+canonical; conversation memory is not. After re-reading, cheaply re-verify the world:
+`adb devices` (must show `25071FDF600953` if a device milestone is in play),
+`flutter --version` (3.47.9), `git status --short` (against the config's precondition
+list), and the un-ticked steps of the current milestone.
+
+**Before any stop, park, blocked hand-off, or session end: rewrite the report's
+CURRENT block** (milestone, remaining steps in order, BLOCKED items verbatim,
+timestamp) **and append the ledger entry.** A fresh session started with the trigger
+phrase alone must be enough to resume the run exactly where it left off.
+
 ## Architecture
 
 Read these docs before making changes to any component:
@@ -125,23 +165,20 @@ The following areas require human review of the **approach** BEFORE implementati
 
 ## Current Scope
 
-**Phase 0 — Foundation.** See `docs/03-roadmap.md` Phase 0 for full deliverables.
+**Phase 2 — Broadcasting and Transport, in construction.** See `docs/03-roadmap.md` for the phased plan. Phase 0 (Foundation) and Phase 1 (Core Captioning) are complete and merged; authoritative per-unit state is in `aidlc-docs/aidlc-state.md`.
 
-In scope:
-- Monorepo scaffold with Melos
-- App shells for Zip Captions (all platforms) and Zip Broadcast (desktop + web)
-- Riverpod setup with `riverpod_generator` and `build_runner`
-- Supabase local development environment (Docker Compose)
-- CI/CD pipeline (lint, analyze, test across all packages)
-- Localization scaffold (ARB files, English source, v1 translations imported)
-- `zip_core` empty package with pubspec, test scaffold, linting
+Built and merged so far in Phase 2 (Units Generation labels):
+- Phase 2 Units 1–9: UI Prototypes (Proto-10..15), Broadcaster Auth (S-15), Broadcast Identity + Signaling (S-11, S-13), Signaling Channel Privacy (S-13.1), Coturn Infrastructure (S-12), WebRTC Transport + Remote Output + Capacity (S-14, S-16, S-18), Zip Broadcast Broadcast UI (S-17), Zip Captions Viewer (S-19), External Display (S-20) and Pop-out Live Captions (S-21). Spikes 2.2 and 2.3 complete; Spike 2.1 paused.
+- Mobile Alpha units (Units 10–13): Unit 10 (Mobile Platform Readiness, S-22) merged; Unit 11 (Internal Alpha Distribution, S-22, the Alpha 1 gate) on `feature/internal-alpha-distribution`.
 
-Out of scope for Phase 0:
-- STT engine implementation (Phase 1)
-- Caption bus (Phase 1)
-- Any UI beyond hello-world app shells
-- Broadcasting, transport, auth, encryption (Phases 2-3)
-- Entitlements, BLE, translation (Phases 4-5, 8)
+Product surfaces: **Zip Captions is the iOS and Android product** (no desktop or web Zip Captions product ships; `zip_captions` desktop/web scaffolding is not a supported target). **Zip Broadcast is the desktop product** (macOS, Windows, Linux), with the viewer web target deferred.
+
+Forward-looking (per `aidlc-docs/aidlc-state.md`, not started or awaiting a unit number):
+- Unit 12 (Staging Backend, SR-05), Unit 13 (Mobile Viewer Verification, S-23, the Alpha 2 gate), and Unit 14 (Automated Test Suite) — Unit 14 proposed, awaiting approval.
+- The Zip Broadcast macOS alpha: `zip_broadcast`'s desktop speech engine (G10) and macOS distribution (Developer ID signing and notarization) — no unit defined yet; numbers assigned later.
+- Phase 3 and beyond: broadcasting transport completion beyond the alpha, entitlements, BLE, translation.
+
+Phase 2's first Android store build (Alpha 1) is not declared until the owner's physical-iPhone TestFlight gate session passes (NFR-U11-IOS-05); the run records the iOS gate as pending.
 
 ## Task Discovery and Workflow
 

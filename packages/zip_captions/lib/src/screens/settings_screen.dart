@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:zip_captions/src/l10n/zc_strings.dart';
 import 'package:zip_captions/src/providers/device_auth_provider.dart';
+import 'package:zip_captions/src/providers/external_link_provider.dart';
 import 'package:zip_captions/src/providers/settings_notifier.dart';
 import 'package:zip_core/zip_core.dart';
 
@@ -25,6 +27,7 @@ class SettingsScreen extends ConsumerWidget {
     final wakeLockNotifier =
         ref.read(wakeLockSettingsNotifierProvider.notifier);
     final isDeviceSecured = ref.watch(deviceSecuredProvider);
+    final strings = ref.watch(zcStringsProvider).value;
 
     final isDesktop = MediaQuery.of(context).size.width > 768;
 
@@ -134,10 +137,44 @@ class SettingsScreen extends ConsumerWidget {
               wakeLockNotifier.update(wakeLockSettings.copyWith(enabled: v)),
             ),
           ),
+          _SectionHeader(strings?.settingsAboutSection ?? 'About'),
+          ListTile(
+            key: const Key('settings-privacy-policy-tile'),
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: Text(strings?.settingsPrivacyPolicy ?? 'Privacy policy'),
+            trailing: const Icon(Icons.open_in_new),
+            onTap: () => unawaited(_openPrivacyPolicy(context, ref, strings)),
+          ),
         ],
       ),
     );
   }
+}
+
+/// Opens the privacy policy in the external browser (NFR-U11-PRV-01).
+///
+/// A refusal shows a short notice that repeats the URL, so the policy stays
+/// reachable when no browser can be opened. The URL itself is public copy,
+/// never user text.
+Future<void> _openPrivacyPolicy(
+  BuildContext context,
+  WidgetRef ref,
+  ZcStrings? strings,
+) async {
+  // Read before the await: a `WidgetRef` may not be used once the widget has
+  // been disposed (Riverpod 3 throws `UnmountedRefException`). The closure
+  // itself outlives the widget.
+  final openLink = ref.read(externalLinkOpenerProvider);
+  final opened = await openLink(Uri.parse(privacyPolicyUrl));
+  if (opened || !context.mounted) return;
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(
+        strings?.settingsPrivacyPolicyOpenFailed ??
+            "Couldn't open the privacy policy.",
+      ),
+    ),
+  );
 }
 
 class _TranscriptToggle extends StatelessWidget {
@@ -153,7 +190,7 @@ class _TranscriptToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final secured = deviceSecured.valueOrNull ?? false;
+    final secured = deviceSecured.value ?? false;
     return SwitchListTile(
       title: const Text('Save transcripts'),
       subtitle: secured

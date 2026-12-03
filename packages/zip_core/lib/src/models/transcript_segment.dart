@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:zip_core/src/models/transcript_session.dart';
 
 part 'transcript_segment.freezed.dart';
 part 'transcript_segment.g.dart';

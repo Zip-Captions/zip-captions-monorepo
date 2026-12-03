@@ -1,7 +1,6 @@
 import 'dart:ui' show FlutterView;
 
 import 'package:flutter/semantics.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'viewer_announcer_provider.g.dart';

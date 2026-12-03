@@ -242,6 +242,106 @@ find.ancestor(
 find.widgetWithText(FilledButton, 'Start')
 ```
 
+## Riverpod 3 Conventions (Unit 11, Group R)
+
+The monorepo moved to Riverpod 3 (`flutter_riverpod` 3.4.3, `riverpod_generator` 4.0.9) in
+Unit 11. These conventions keep the Riverpod 2 behaviour the app was built on; each was
+proven during the migration (records in
+`aidlc-docs/construction/internal-alpha-distribution/code/unit11-summary.md`, B-R1 to B-R4).
+
+### No automatic provider retry
+
+Riverpod 3 retries failing providers by default. The project keeps the Riverpod 2
+no-auto-retry behaviour by passing `noProviderRetry` on **every root** provider scope:
+
+```dart
+// zip_core/lib/src/providers/no_provider_retry.dart
+Duration? noProviderRetry(int retryCount, Object error) => null;
+```
+
+```dart
+// zip_broadcast/lib/main.dart
+ProviderScope(retry: noProviderRetry, overrides: [...], child: const MyApp())
+
+// zip_captions/lib/src/bootstrap.dart
+ProviderContainer(retry: noProviderRetry, overrides: [...])
+
+// zip_core/lib/src/output/overlay/overlay_window_entry.dart
+// (the overlay window's own root — its ProviderScope is a fresh tree, not a
+// child of the main window's)
+ProviderScope(retry: noProviderRetry, child: entry)
+```
+
+Only the roots need it. A nested `ProviderScope` or child `ProviderContainer` inherits its
+parent's `retry` (`retry = retry ?? parent?.retry`), so a scope built inside another one
+picks up the root's setting unless it passes its own. There is no nested scope in `lib/`
+outside the roots above.
+
+**Why:** a provider that fails at build time should surface immediately and stay failed, not
+silently re-run and re-emit behind the UI.
+
+### Provider names are pinned in `build.yaml`
+
+`riverpod_generator` 4 strips a pattern from the class name before appending `Provider`; its
+default strips `Notifier$`. Every package pins the strip pattern to one that can never match,
+so the `Notifier` half of the name survives and generated names are unchanged from the
+Riverpod 2 line:
+
+```yaml
+# packages/zip_core/build.yaml (identical in zip_captions and zip_broadcast)
+targets:
+  $default:
+    builders:
+      riverpod_generator:
+        options:
+          provider_name_strip_pattern: '(?!)'
+```
+
+`(?!)` is a negative lookahead for the empty string, so it matches nothing and no part of any
+class name is removed. Names such as `recordingStateNotifierProvider`,
+`broadcastSessionNotifierProvider` and `viewerSessionNotifierProvider` are generated with the
+`Notifier` half intact.
+
+**Why:** removing the pin (or letting the default apply) renames every `*Notifier` provider at
+once and ripples through every reference. Do not delete these `build.yaml` files.
+
+### `==` update filtering
+
+All Riverpod 3 providers filter updates by `==`: writing a state value equal to the current
+one does not notify listeners. Do not pre-emptively override `updateShouldNotify` — the Unit 11
+audit found no provider or test that relied on a same-value re-notification, so none override
+it (B-R4).
+
+Where a provider must notify on every tick, make each emission a distinct object rather than
+relying on re-notification of an equal value. The hand-written
+`on_screen_caption_target_provider` `StreamProvider` is the reference: it emits a new `List` on
+every 50 ms tick, and `List` compares by identity, so each tick is a distinct object and still
+notifies.
+
+**Why:** reaching for `updateShouldNotify` to force re-notifies hides an identity bug in the
+value; make the value distinct instead.
+
+### Out-of-view listener pause
+
+Riverpod 3 pauses the listeners attached to a widget that is out of view, and there is no
+global switch to turn this off. A provider that runs timers, streams or recording work whose
+only listeners are widgets must therefore be `keepAlive`, so that pausing its listeners cannot
+dispose it:
+
+```dart
+// keepAlive so out-of-view pausing cannot tear down the STT session,
+// its restart timer and the stop-finalise timeout.
+@Riverpod(keepAlive: true)
+class RecordingStateNotifier extends _$RecordingStateNotifier { ... }
+```
+
+The Unit 11 audit confirmed `RecordingStateNotifier` (`zip_core`),
+`BroadcastRecordingNotifier` (`zip_broadcast`) and `ObsConnectionNotifier` (`zip_broadcast`)
+are all `keepAlive` for exactly this reason. A widget-level `ref.listen` / `ref.listenManual`
+that triggers a side effect (showing a SnackBar, closing a pop-out, invalidating a list) stays
+the sanctioned place for UI-driven effects; it is the listener that pauses, and pausing it is
+harmless because the work itself lives in the keep-alive notifier.
+
 ## Code Generation
 
 Run `dart run build_runner build --delete-conflicting-outputs` after modifying any `@riverpod`-annotated file. Generated files (`*.g.dart`) are committed to version control.

@@ -6,7 +6,17 @@ part of 'auth_service_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$authServiceHash() => r'5b73b037f81c931a3db19beaef7cb38cdc64995f';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Provides the app's [AuthService].
+///
+/// The concrete implementation (a `SupabaseAuthService` configured with the
+/// app's own `AuthProviderConfig`) is registered at app startup via provider
+/// overrides, matching `supabaseClientProvider`'s pattern. This provider
+/// throws by default if no override is supplied.
+
+@ProviderFor(authService)
+final authServiceProvider = AuthServiceProvider._();
 
 /// Provides the app's [AuthService].
 ///
@@ -14,21 +24,47 @@ String _$authServiceHash() => r'5b73b037f81c931a3db19beaef7cb38cdc64995f';
 /// app's own `AuthProviderConfig`) is registered at app startup via provider
 /// overrides, matching `supabaseClientProvider`'s pattern. This provider
 /// throws by default if no override is supplied.
-///
-/// Copied from [authService].
-@ProviderFor(authService)
-final authServiceProvider = Provider<AuthService>.internal(
-  authService,
-  name: r'authServiceProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$authServiceHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef AuthServiceRef = ProviderRef<AuthService>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class AuthServiceProvider
+    extends $FunctionalProvider<AuthService, AuthService, AuthService>
+    with $Provider<AuthService> {
+  /// Provides the app's [AuthService].
+  ///
+  /// The concrete implementation (a `SupabaseAuthService` configured with the
+  /// app's own `AuthProviderConfig`) is registered at app startup via provider
+  /// overrides, matching `supabaseClientProvider`'s pattern. This provider
+  /// throws by default if no override is supplied.
+  AuthServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'authServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$authServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<AuthService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AuthService create(Ref ref) {
+    return authService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AuthService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AuthService>(value),
+    );
+  }
+}
+
+String _$authServiceHash() => r'5b73b037f81c931a3db19beaef7cb38cdc64995f';

@@ -1,4 +1,3 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:zip_core/src/models/speech_locale.dart';
 import 'package:zip_core/src/providers/stt_engine_provider.dart';

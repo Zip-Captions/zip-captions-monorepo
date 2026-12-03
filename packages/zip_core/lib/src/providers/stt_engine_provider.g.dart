@@ -6,28 +6,62 @@ part of 'stt_engine_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$sttEngineHash() => r'8e7c4f379b4eb6c9c421259836bcd52d800064c7';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Resolves the active [SttEngine] from the registry.
+///
+/// Uses [activeEngineIdNotifierProvider] to pick the user-selected engine.
+/// Falls back to `SttEngineRegistry.defaultEngine` when no explicit selection
+/// exists. Returns `null` if no engines are registered.
+
+@ProviderFor(sttEngine)
+final sttEngineProvider = SttEngineProvider._();
 
 /// Resolves the active [SttEngine] from the registry.
 ///
 /// Uses [activeEngineIdNotifierProvider] to pick the user-selected engine.
 /// Falls back to `SttEngineRegistry.defaultEngine` when no explicit selection
 /// exists. Returns `null` if no engines are registered.
-///
-/// Copied from [sttEngine].
-@ProviderFor(sttEngine)
-final sttEngineProvider = Provider<SttEngine?>.internal(
-  sttEngine,
-  name: r'sttEngineProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$sttEngineHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef SttEngineRef = ProviderRef<SttEngine?>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class SttEngineProvider
+    extends $FunctionalProvider<SttEngine?, SttEngine?, SttEngine?>
+    with $Provider<SttEngine?> {
+  /// Resolves the active [SttEngine] from the registry.
+  ///
+  /// Uses [activeEngineIdNotifierProvider] to pick the user-selected engine.
+  /// Falls back to `SttEngineRegistry.defaultEngine` when no explicit selection
+  /// exists. Returns `null` if no engines are registered.
+  SttEngineProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sttEngineProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sttEngineHash();
+
+  @$internal
+  @override
+  $ProviderElement<SttEngine?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SttEngine? create(Ref ref) {
+    return sttEngine(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SttEngine? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SttEngine?>(value),
+    );
+  }
+}
+
+String _$sttEngineHash() => r'8e7c4f379b4eb6c9c421259836bcd52d800064c7';

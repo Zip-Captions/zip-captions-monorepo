@@ -390,5 +390,17 @@
         "type": "String"
       }
     }
+  },
+  "settingsAboutSection": "About",
+  "@settingsAboutSection": {
+    "description": "Settings section header for app information (Unit 11, NFR-U11-PRV-01)"
+  },
+  "settingsPrivacyPolicy": "Privacy policy",
+  "@settingsPrivacyPolicy": {
+    "description": "Settings row that opens the public privacy policy (Unit 11, NFR-U11-PRV-01)"
+  },
+  "settingsPrivacyPolicyOpenFailed": "Couldn't open the privacy policy. You can read it at zipsolutions.org/privacy.",
+  "@settingsPrivacyPolicyOpenFailed": {
+    "description": "Shown when the browser could not be opened for the privacy policy (Unit 11, NFR-U11-PRV-01)"
   }
 }

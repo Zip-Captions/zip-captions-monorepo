@@ -6,29 +6,8 @@ part of 'stt_engine_factory_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$sttEngineFactoryHash() => r'1d45dbf64625d03eff3dbaee569a2d2792c17898';
-
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 /// Factory that creates an [SttEngine] for a given [sourceId] (device ID).
 ///
 /// Must be overridden at app startup (e.g. in `main.dart`) with a concrete
@@ -37,10 +16,9 @@ class _SystemHash {
 ///
 /// The returned engine is NOT managed by Riverpod's lifecycle.
 /// `BroadcastRecordingNotifier` owns and disposes engines directly.
-///
-/// Copied from [sttEngineFactory].
+
 @ProviderFor(sttEngineFactory)
-const sttEngineFactoryProvider = SttEngineFactoryFamily();
+final sttEngineFactoryProvider = SttEngineFactoryFamily._();
 
 /// Factory that creates an [SttEngine] for a given [sourceId] (device ID).
 ///
@@ -50,21 +28,10 @@ const sttEngineFactoryProvider = SttEngineFactoryFamily();
 ///
 /// The returned engine is NOT managed by Riverpod's lifecycle.
 /// `BroadcastRecordingNotifier` owns and disposes engines directly.
-///
-/// Copied from [sttEngineFactory].
-class SttEngineFactoryFamily extends Family<SttEngine> {
-  /// Factory that creates an [SttEngine] for a given [sourceId] (device ID).
-  ///
-  /// Must be overridden at app startup (e.g. in `main.dart`) with a concrete
-  /// implementation, typically [PlatformSttEngine]. Tests override with
-  /// `MockSttEngine` instances.
-  ///
-  /// The returned engine is NOT managed by Riverpod's lifecycle.
-  /// `BroadcastRecordingNotifier` owns and disposes engines directly.
-  ///
-  /// Copied from [sttEngineFactory].
-  const SttEngineFactoryFamily();
 
+final class SttEngineFactoryProvider
+    extends $FunctionalProvider<SttEngine, SttEngine, SttEngine>
+    with $Provider<SttEngine> {
   /// Factory that creates an [SttEngine] for a given [sourceId] (device ID).
   ///
   /// Must be overridden at app startup (e.g. in `main.dart`) with a concrete
@@ -73,133 +40,91 @@ class SttEngineFactoryFamily extends Family<SttEngine> {
   ///
   /// The returned engine is NOT managed by Riverpod's lifecycle.
   /// `BroadcastRecordingNotifier` owns and disposes engines directly.
-  ///
-  /// Copied from [sttEngineFactory].
-  SttEngineFactoryProvider call(String sourceId) {
-    return SttEngineFactoryProvider(sourceId);
+  SttEngineFactoryProvider._({
+    required SttEngineFactoryFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'sttEngineFactoryProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$sttEngineFactoryHash();
+
+  @override
+  String toString() {
+    return r'sttEngineFactoryProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  SttEngineFactoryProvider getProviderOverride(
-    covariant SttEngineFactoryProvider provider,
-  ) {
-    return call(provider.sourceId);
+  $ProviderElement<SttEngine> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SttEngine create(Ref ref) {
+    final argument = this.argument as String;
+    return sttEngineFactory(ref, argument);
   }
 
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'sttEngineFactoryProvider';
-}
-
-/// Factory that creates an [SttEngine] for a given [sourceId] (device ID).
-///
-/// Must be overridden at app startup (e.g. in `main.dart`) with a concrete
-/// implementation, typically [PlatformSttEngine]. Tests override with
-/// `MockSttEngine` instances.
-///
-/// The returned engine is NOT managed by Riverpod's lifecycle.
-/// `BroadcastRecordingNotifier` owns and disposes engines directly.
-///
-/// Copied from [sttEngineFactory].
-class SttEngineFactoryProvider extends AutoDisposeProvider<SttEngine> {
-  /// Factory that creates an [SttEngine] for a given [sourceId] (device ID).
-  ///
-  /// Must be overridden at app startup (e.g. in `main.dart`) with a concrete
-  /// implementation, typically [PlatformSttEngine]. Tests override with
-  /// `MockSttEngine` instances.
-  ///
-  /// The returned engine is NOT managed by Riverpod's lifecycle.
-  /// `BroadcastRecordingNotifier` owns and disposes engines directly.
-  ///
-  /// Copied from [sttEngineFactory].
-  SttEngineFactoryProvider(String sourceId)
-    : this._internal(
-        (ref) => sttEngineFactory(ref as SttEngineFactoryRef, sourceId),
-        from: sttEngineFactoryProvider,
-        name: r'sttEngineFactoryProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$sttEngineFactoryHash,
-        dependencies: SttEngineFactoryFamily._dependencies,
-        allTransitiveDependencies:
-            SttEngineFactoryFamily._allTransitiveDependencies,
-        sourceId: sourceId,
-      );
-
-  SttEngineFactoryProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.sourceId,
-  }) : super.internal();
-
-  final String sourceId;
-
-  @override
-  Override overrideWith(
-    SttEngine Function(SttEngineFactoryRef provider) create,
-  ) {
-    return ProviderOverride(
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SttEngine value) {
+    return $ProviderOverride(
       origin: this,
-      override: SttEngineFactoryProvider._internal(
-        (ref) => create(ref as SttEngineFactoryRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        sourceId: sourceId,
-      ),
+      providerOverride: $SyncValueProvider<SttEngine>(value),
     );
   }
 
   @override
-  AutoDisposeProviderElement<SttEngine> createElement() {
-    return _SttEngineFactoryProviderElement(this);
-  }
-
-  @override
   bool operator ==(Object other) {
-    return other is SttEngineFactoryProvider && other.sourceId == sourceId;
+    return other is SttEngineFactoryProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, sourceId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin SttEngineFactoryRef on AutoDisposeProviderRef<SttEngine> {
-  /// The parameter `sourceId` of this provider.
-  String get sourceId;
-}
+String _$sttEngineFactoryHash() => r'1d45dbf64625d03eff3dbaee569a2d2792c17898';
 
-class _SttEngineFactoryProviderElement
-    extends AutoDisposeProviderElement<SttEngine>
-    with SttEngineFactoryRef {
-  _SttEngineFactoryProviderElement(super.provider);
+/// Factory that creates an [SttEngine] for a given [sourceId] (device ID).
+///
+/// Must be overridden at app startup (e.g. in `main.dart`) with a concrete
+/// implementation, typically [PlatformSttEngine]. Tests override with
+/// `MockSttEngine` instances.
+///
+/// The returned engine is NOT managed by Riverpod's lifecycle.
+/// `BroadcastRecordingNotifier` owns and disposes engines directly.
+
+final class SttEngineFactoryFamily extends $Family
+    with $FunctionalFamilyOverride<SttEngine, String> {
+  SttEngineFactoryFamily._()
+    : super(
+        retry: null,
+        name: r'sttEngineFactoryProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Factory that creates an [SttEngine] for a given [sourceId] (device ID).
+  ///
+  /// Must be overridden at app startup (e.g. in `main.dart`) with a concrete
+  /// implementation, typically [PlatformSttEngine]. Tests override with
+  /// `MockSttEngine` instances.
+  ///
+  /// The returned engine is NOT managed by Riverpod's lifecycle.
+  /// `BroadcastRecordingNotifier` owns and disposes engines directly.
+
+  SttEngineFactoryProvider call(String sourceId) =>
+      SttEngineFactoryProvider._(argument: sourceId, from: this);
 
   @override
-  String get sourceId => (origin as SttEngineFactoryProvider).sourceId;
+  String toString() => r'sttEngineFactoryProvider';
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

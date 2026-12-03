@@ -6,26 +6,57 @@ part of 'wake_lock_service_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$wakeLockServiceHash() => r'1d050fd54ba645a1d9634de5d2f1a1cc92df0da6';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Provides the singleton [WakeLockService].
+///
+/// Defaults to [WakelockPlusService]. Can be overridden in tests.
+
+@ProviderFor(wakeLockService)
+final wakeLockServiceProvider = WakeLockServiceProvider._();
 
 /// Provides the singleton [WakeLockService].
 ///
 /// Defaults to [WakelockPlusService]. Can be overridden in tests.
-///
-/// Copied from [wakeLockService].
-@ProviderFor(wakeLockService)
-final wakeLockServiceProvider = Provider<WakeLockService>.internal(
-  wakeLockService,
-  name: r'wakeLockServiceProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$wakeLockServiceHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef WakeLockServiceRef = ProviderRef<WakeLockService>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class WakeLockServiceProvider
+    extends
+        $FunctionalProvider<WakeLockService, WakeLockService, WakeLockService>
+    with $Provider<WakeLockService> {
+  /// Provides the singleton [WakeLockService].
+  ///
+  /// Defaults to [WakelockPlusService]. Can be overridden in tests.
+  WakeLockServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'wakeLockServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$wakeLockServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<WakeLockService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  WakeLockService create(Ref ref) {
+    return wakeLockService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(WakeLockService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<WakeLockService>(value),
+    );
+  }
+}
+
+String _$wakeLockServiceHash() => r'1d050fd54ba645a1d9634de5d2f1a1cc92df0da6';

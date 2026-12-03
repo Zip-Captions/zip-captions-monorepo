@@ -117,7 +117,17 @@ void main() {
     );
     addTearDown(real.dispose);
 
-    // The controller starts Off and emits nothing until a transition.
+    // The controller starts Off and emits nothing until a transition. The
+    // provider is listened to before the read: Riverpod 3 disposes an
+    // auto-dispose provider whose only read subscription closes while it is
+    // still loading, and the `.future` read alone cannot keep it alive.
+    final subscription = real.listen(
+      externalDisplayStatusProvider,
+      (_, _) {},
+      fireImmediately: true,
+    );
+    addTearDown(subscription.close);
+
     expect(controller.status, isA<Off>());
     final first = await real.read(externalDisplayStatusProvider.future);
     expect(first, isA<Off>());

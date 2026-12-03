@@ -224,7 +224,6 @@ class PlatformSttEngine implements SttEngine, SttErrorSource {
   Future<_ListenOutcome> _listenPlugin(String localeId) async {
     try {
       await _stt.listen(
-        localeId: localeId,
         onResult: (result) {
           final sttResult = SttResult(
             text: result.recognizedWords,
@@ -249,6 +248,7 @@ class PlatformSttEngine implements SttEngine, SttErrorSource {
           onDevice: true,
           autoPunctuation: true,
           listenMode: ListenMode.dictation,
+          localeId: localeId,
         ),
       );
       _log.info('Listening started for locale $localeId');

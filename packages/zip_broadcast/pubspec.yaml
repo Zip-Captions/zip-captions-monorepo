@@ -7,7 +7,7 @@ resolution: workspace
 
 environment:
   sdk: '>=3.10.0 <4.0.0'
-  flutter: '>=3.38.0'
+  flutter: '>=3.47.8'
 
 dependencies:
   clock: ^1.1.0
@@ -22,9 +22,9 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  flutter_riverpod: ^2.6.1
+  flutter_riverpod: ^3.4.3
   flutter_secure_storage: ^9.2.2
-  freezed_annotation: ^2.4.4
+  freezed_annotation: ^3.1.0
   # go_router: declarative routing with nested shell routes (ZbAppShell) and
   # deep-link support. flutter Navigator 2 alone lacks type-safe, nested-shell
   # API needed for the rail/drawer adaptive layout (FD C1). Approved via PR #15.
@@ -34,10 +34,10 @@ dependencies:
   # Approved via PR #15.
   google_fonts: ^6.1.0
   intl: any
-  json_annotation: ^4.9.0
+  json_annotation: ^4.12.0
   logging: ^1.3.0
   obs_websocket: ^5.0.0
-  riverpod_annotation: ^2.6.1
+  riverpod_annotation: ^4.0.7
   shared_preferences: ^2.5.0
   shelf: ^1.4.2
   shelf_router: ^1.1.4
@@ -50,15 +50,15 @@ dependencies:
     path: ../zip_core
 
 dev_dependencies:
-  build_runner: ^2.4.15
+  build_runner: ^2.16.2
   fake_async: ^1.3.2
   flutter_test:
     sdk: flutter
-  freezed: ^2.5.8
+  freezed: ^4.0.3
   http: ^1.2.2
-  json_serializable: ^6.9.4
+  json_serializable: ^6.15.2
   mocktail: ^1.0.4
-  riverpod_generator: ^2.6.3
+  riverpod_generator: ^4.0.9
   very_good_analysis: ^10.0.0
 
 flutter:

@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'audio_input_config.dart';
@@ -9,456 +9,582 @@ part of 'audio_input_config.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
 /// @nodoc
 mixin _$AudioInputVisualStyle {
-  /// Caption text color for this source (ARGB int).
-  int get colorValue => throw _privateConstructorUsedError;
 
-  /// Optional display label shown alongside captions.
-  String? get label => throw _privateConstructorUsedError;
+/// Caption text color for this source (ARGB int).
+ int get colorValue;/// Optional display label shown alongside captions.
+ String? get label;
+/// Create a copy of AudioInputVisualStyle
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AudioInputVisualStyleCopyWith<AudioInputVisualStyle> get copyWith => _$AudioInputVisualStyleCopyWithImpl<AudioInputVisualStyle>(this as AudioInputVisualStyle, _$identity);
 
-  /// Create a copy of AudioInputVisualStyle
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $AudioInputVisualStyleCopyWith<AudioInputVisualStyle> get copyWith =>
-      throw _privateConstructorUsedError;
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as AudioInputVisualStyle;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AudioInputVisualStyle&&(identical(other.colorValue, _this.colorValue) || other.colorValue == _this.colorValue)&&(identical(other.label, _this.label) || other.label == _this.label));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as AudioInputVisualStyle;
+  return Object.hash(runtimeType,_this.colorValue,_this.label);
+}
+
+@override
+String toString() {
+  final _this = this as AudioInputVisualStyle;
+  return 'AudioInputVisualStyle(colorValue: ${_this.colorValue}, label: ${_this.label})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $AudioInputVisualStyleCopyWith<$Res> {
-  factory $AudioInputVisualStyleCopyWith(
-    AudioInputVisualStyle value,
-    $Res Function(AudioInputVisualStyle) then,
-  ) = _$AudioInputVisualStyleCopyWithImpl<$Res, AudioInputVisualStyle>;
-  @useResult
-  $Res call({int colorValue, String? label});
-}
+abstract mixin class $AudioInputVisualStyleCopyWith<$Res>  {
+  factory $AudioInputVisualStyleCopyWith(AudioInputVisualStyle value, $Res Function(AudioInputVisualStyle) _then) = _$AudioInputVisualStyleCopyWithImpl;
+@useResult
+$Res call({
+ int colorValue, String? label
+});
 
+
+
+
+}
 /// @nodoc
-class _$AudioInputVisualStyleCopyWithImpl<
-  $Res,
-  $Val extends AudioInputVisualStyle
->
+class _$AudioInputVisualStyleCopyWithImpl<$Res>
     implements $AudioInputVisualStyleCopyWith<$Res> {
-  _$AudioInputVisualStyleCopyWithImpl(this._value, this._then);
+  _$AudioInputVisualStyleCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final AudioInputVisualStyle _self;
+  final $Res Function(AudioInputVisualStyle) _then;
 
-  /// Create a copy of AudioInputVisualStyle
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? colorValue = null, Object? label = freezed}) {
-    return _then(
-      _value.copyWith(
-            colorValue: null == colorValue
-                ? _value.colorValue
-                : colorValue // ignore: cast_nullable_to_non_nullable
-                      as int,
-            label: freezed == label
-                ? _value.label
-                : label // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of AudioInputVisualStyle
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? colorValue = null,Object? label = freezed,}) {
+  return _then(AudioInputVisualStyle(
+colorValue: null == colorValue ? _self.colorValue : colorValue // ignore: cast_nullable_to_non_nullable
+as int,label: freezed == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [AudioInputVisualStyle].
+extension AudioInputVisualStylePatterns on AudioInputVisualStyle {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AudioInputVisualStyle value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AudioInputVisualStyle() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AudioInputVisualStyle value)  $default,){
+final _that = this;
+switch (_that) {
+case _AudioInputVisualStyle():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AudioInputVisualStyle value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AudioInputVisualStyle() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int colorValue,  String? label)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AudioInputVisualStyle() when $default != null:
+return $default(_that.colorValue,_that.label);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int colorValue,  String? label)  $default,) {final _that = this;
+switch (_that) {
+case _AudioInputVisualStyle():
+return $default(_that.colorValue,_that.label);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int colorValue,  String? label)?  $default,) {final _that = this;
+switch (_that) {
+case _AudioInputVisualStyle() when $default != null:
+return $default(_that.colorValue,_that.label);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$AudioInputVisualStyleImplCopyWith<$Res>
-    implements $AudioInputVisualStyleCopyWith<$Res> {
-  factory _$$AudioInputVisualStyleImplCopyWith(
-    _$AudioInputVisualStyleImpl value,
-    $Res Function(_$AudioInputVisualStyleImpl) then,
-  ) = __$$AudioInputVisualStyleImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int colorValue, String? label});
+
+
+class _AudioInputVisualStyle implements AudioInputVisualStyle {
+  const _AudioInputVisualStyle({required this.colorValue, this.label});
+  
+
+/// Caption text color for this source (ARGB int).
+@override final  int colorValue;
+/// Optional display label shown alongside captions.
+@override final  String? label;
+
+/// Create a copy of AudioInputVisualStyle
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AudioInputVisualStyleCopyWith<_AudioInputVisualStyle> get copyWith => __$AudioInputVisualStyleCopyWithImpl<_AudioInputVisualStyle>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AudioInputVisualStyle&&(identical(other.colorValue, colorValue) || other.colorValue == colorValue)&&(identical(other.label, label) || other.label == label));
 }
 
-/// @nodoc
-class __$$AudioInputVisualStyleImplCopyWithImpl<$Res>
-    extends
-        _$AudioInputVisualStyleCopyWithImpl<$Res, _$AudioInputVisualStyleImpl>
-    implements _$$AudioInputVisualStyleImplCopyWith<$Res> {
-  __$$AudioInputVisualStyleImplCopyWithImpl(
-    _$AudioInputVisualStyleImpl _value,
-    $Res Function(_$AudioInputVisualStyleImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of AudioInputVisualStyle
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? colorValue = null, Object? label = freezed}) {
-    return _then(
-      _$AudioInputVisualStyleImpl(
-        colorValue: null == colorValue
-            ? _value.colorValue
-            : colorValue // ignore: cast_nullable_to_non_nullable
-                  as int,
-        label: freezed == label
-            ? _value.label
-            : label // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+@override
+int get hashCode {
+    return Object.hash(runtimeType,colorValue,label);
 }
 
-/// @nodoc
-
-class _$AudioInputVisualStyleImpl implements _AudioInputVisualStyle {
-  const _$AudioInputVisualStyleImpl({required this.colorValue, this.label});
-
-  /// Caption text color for this source (ARGB int).
-  @override
-  final int colorValue;
-
-  /// Optional display label shown alongside captions.
-  @override
-  final String? label;
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'AudioInputVisualStyle(colorValue: $colorValue, label: $label)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$AudioInputVisualStyleImpl &&
-            (identical(other.colorValue, colorValue) ||
-                other.colorValue == colorValue) &&
-            (identical(other.label, label) || other.label == label));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, colorValue, label);
-
-  /// Create a copy of AudioInputVisualStyle
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$AudioInputVisualStyleImplCopyWith<_$AudioInputVisualStyleImpl>
-  get copyWith =>
-      __$$AudioInputVisualStyleImplCopyWithImpl<_$AudioInputVisualStyleImpl>(
-        this,
-        _$identity,
-      );
 }
 
-abstract class _AudioInputVisualStyle implements AudioInputVisualStyle {
-  const factory _AudioInputVisualStyle({
-    required final int colorValue,
-    final String? label,
-  }) = _$AudioInputVisualStyleImpl;
 
-  /// Caption text color for this source (ARGB int).
-  @override
-  int get colorValue;
+}
 
-  /// Optional display label shown alongside captions.
-  @override
-  String? get label;
+/// @nodoc
+abstract mixin class _$AudioInputVisualStyleCopyWith<$Res> implements $AudioInputVisualStyleCopyWith<$Res> {
+  factory _$AudioInputVisualStyleCopyWith(_AudioInputVisualStyle value, $Res Function(_AudioInputVisualStyle) _then) = __$AudioInputVisualStyleCopyWithImpl;
+@override @useResult
+$Res call({
+ int colorValue, String? label
+});
 
-  /// Create a copy of AudioInputVisualStyle
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$AudioInputVisualStyleImplCopyWith<_$AudioInputVisualStyleImpl>
-  get copyWith => throw _privateConstructorUsedError;
+
+
+
+}
+/// @nodoc
+class __$AudioInputVisualStyleCopyWithImpl<$Res>
+    implements _$AudioInputVisualStyleCopyWith<$Res> {
+  __$AudioInputVisualStyleCopyWithImpl(this._self, this._then);
+
+  final _AudioInputVisualStyle _self;
+  final $Res Function(_AudioInputVisualStyle) _then;
+
+/// Create a copy of AudioInputVisualStyle
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? colorValue = null,Object? label = freezed,}) {
+  return _then(_AudioInputVisualStyle(
+colorValue: null == colorValue ? _self.colorValue : colorValue // ignore: cast_nullable_to_non_nullable
+as int,label: freezed == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
 }
 
 /// @nodoc
 mixin _$AudioInputConfig {
-  /// Unique identifier for this input.
-  String get inputId => throw _privateConstructorUsedError;
 
-  /// User-assigned label (e.g., "Teacher", "Student Mic").
-  String get speakerLabel => throw _privateConstructorUsedError;
+/// Unique identifier for this input.
+ String get inputId;/// User-assigned label (e.g., "Teacher", "Student Mic").
+ String get speakerLabel;/// Color/indicator for rendering this source's captions.
+ AudioInputVisualStyle get visualStyle;/// Platform audio device identifier (null = default mic).
+ String? get sourceDeviceId;/// Whether this input is currently capturing.
+ bool get isActive;
+/// Create a copy of AudioInputConfig
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AudioInputConfigCopyWith<AudioInputConfig> get copyWith => _$AudioInputConfigCopyWithImpl<AudioInputConfig>(this as AudioInputConfig, _$identity);
 
-  /// Color/indicator for rendering this source's captions.
-  AudioInputVisualStyle get visualStyle => throw _privateConstructorUsedError;
 
-  /// Platform audio device identifier (null = default mic).
-  String? get sourceDeviceId => throw _privateConstructorUsedError;
 
-  /// Whether this input is currently capturing.
-  bool get isActive => throw _privateConstructorUsedError;
+@override
+bool operator ==(Object other) {
+  final _this = this as AudioInputConfig;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AudioInputConfig&&(identical(other.inputId, _this.inputId) || other.inputId == _this.inputId)&&(identical(other.speakerLabel, _this.speakerLabel) || other.speakerLabel == _this.speakerLabel)&&(identical(other.visualStyle, _this.visualStyle) || other.visualStyle == _this.visualStyle)&&(identical(other.sourceDeviceId, _this.sourceDeviceId) || other.sourceDeviceId == _this.sourceDeviceId)&&(identical(other.isActive, _this.isActive) || other.isActive == _this.isActive));
+}
 
-  /// Create a copy of AudioInputConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $AudioInputConfigCopyWith<AudioInputConfig> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+int get hashCode {
+  final _this = this as AudioInputConfig;
+  return Object.hash(runtimeType,_this.inputId,_this.speakerLabel,_this.visualStyle,_this.sourceDeviceId,_this.isActive);
+}
+
+@override
+String toString() {
+  final _this = this as AudioInputConfig;
+  return 'AudioInputConfig(inputId: ${_this.inputId}, speakerLabel: ${_this.speakerLabel}, visualStyle: ${_this.visualStyle}, sourceDeviceId: ${_this.sourceDeviceId}, isActive: ${_this.isActive})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $AudioInputConfigCopyWith<$Res> {
-  factory $AudioInputConfigCopyWith(
-    AudioInputConfig value,
-    $Res Function(AudioInputConfig) then,
-  ) = _$AudioInputConfigCopyWithImpl<$Res, AudioInputConfig>;
-  @useResult
-  $Res call({
-    String inputId,
-    String speakerLabel,
-    AudioInputVisualStyle visualStyle,
-    String? sourceDeviceId,
-    bool isActive,
-  });
+abstract mixin class $AudioInputConfigCopyWith<$Res>  {
+  factory $AudioInputConfigCopyWith(AudioInputConfig value, $Res Function(AudioInputConfig) _then) = _$AudioInputConfigCopyWithImpl;
+@useResult
+$Res call({
+ String inputId, String speakerLabel, AudioInputVisualStyle visualStyle, String? sourceDeviceId, bool isActive
+});
 
-  $AudioInputVisualStyleCopyWith<$Res> get visualStyle;
+
+$AudioInputVisualStyleCopyWith<$Res> get visualStyle;
+
 }
-
 /// @nodoc
-class _$AudioInputConfigCopyWithImpl<$Res, $Val extends AudioInputConfig>
+class _$AudioInputConfigCopyWithImpl<$Res>
     implements $AudioInputConfigCopyWith<$Res> {
-  _$AudioInputConfigCopyWithImpl(this._value, this._then);
+  _$AudioInputConfigCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final AudioInputConfig _self;
+  final $Res Function(AudioInputConfig) _then;
 
-  /// Create a copy of AudioInputConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? inputId = null,
-    Object? speakerLabel = null,
-    Object? visualStyle = null,
-    Object? sourceDeviceId = freezed,
-    Object? isActive = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            inputId: null == inputId
-                ? _value.inputId
-                : inputId // ignore: cast_nullable_to_non_nullable
-                      as String,
-            speakerLabel: null == speakerLabel
-                ? _value.speakerLabel
-                : speakerLabel // ignore: cast_nullable_to_non_nullable
-                      as String,
-            visualStyle: null == visualStyle
-                ? _value.visualStyle
-                : visualStyle // ignore: cast_nullable_to_non_nullable
-                      as AudioInputVisualStyle,
-            sourceDeviceId: freezed == sourceDeviceId
-                ? _value.sourceDeviceId
-                : sourceDeviceId // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            isActive: null == isActive
-                ? _value.isActive
-                : isActive // ignore: cast_nullable_to_non_nullable
-                      as bool,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of AudioInputConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $AudioInputVisualStyleCopyWith<$Res> get visualStyle {
-    return $AudioInputVisualStyleCopyWith<$Res>(_value.visualStyle, (value) {
-      return _then(_value.copyWith(visualStyle: value) as $Val);
-    });
-  }
+/// Create a copy of AudioInputConfig
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? inputId = null,Object? speakerLabel = null,Object? visualStyle = null,Object? sourceDeviceId = freezed,Object? isActive = null,}) {
+  return _then(AudioInputConfig(
+inputId: null == inputId ? _self.inputId : inputId // ignore: cast_nullable_to_non_nullable
+as String,speakerLabel: null == speakerLabel ? _self.speakerLabel : speakerLabel // ignore: cast_nullable_to_non_nullable
+as String,visualStyle: null == visualStyle ? _self.visualStyle : visualStyle // ignore: cast_nullable_to_non_nullable
+as AudioInputVisualStyle,sourceDeviceId: freezed == sourceDeviceId ? _self.sourceDeviceId : sourceDeviceId // ignore: cast_nullable_to_non_nullable
+as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
 }
-
-/// @nodoc
-abstract class _$$AudioInputConfigImplCopyWith<$Res>
-    implements $AudioInputConfigCopyWith<$Res> {
-  factory _$$AudioInputConfigImplCopyWith(
-    _$AudioInputConfigImpl value,
-    $Res Function(_$AudioInputConfigImpl) then,
-  ) = __$$AudioInputConfigImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String inputId,
-    String speakerLabel,
-    AudioInputVisualStyle visualStyle,
-    String? sourceDeviceId,
-    bool isActive,
+/// Create a copy of AudioInputConfig
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AudioInputVisualStyleCopyWith<$Res> get visualStyle {
+  
+  return $AudioInputVisualStyleCopyWith<$Res>(_self.visualStyle, (value) {
+    return _then(_self.copyWith(visualStyle: value));
   });
+}
+}
 
-  @override
-  $AudioInputVisualStyleCopyWith<$Res> get visualStyle;
+
+/// Adds pattern-matching-related methods to [AudioInputConfig].
+extension AudioInputConfigPatterns on AudioInputConfig {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AudioInputConfig value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AudioInputConfig() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AudioInputConfig value)  $default,){
+final _that = this;
+switch (_that) {
+case _AudioInputConfig():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AudioInputConfig value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AudioInputConfig() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String inputId,  String speakerLabel,  AudioInputVisualStyle visualStyle,  String? sourceDeviceId,  bool isActive)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AudioInputConfig() when $default != null:
+return $default(_that.inputId,_that.speakerLabel,_that.visualStyle,_that.sourceDeviceId,_that.isActive);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String inputId,  String speakerLabel,  AudioInputVisualStyle visualStyle,  String? sourceDeviceId,  bool isActive)  $default,) {final _that = this;
+switch (_that) {
+case _AudioInputConfig():
+return $default(_that.inputId,_that.speakerLabel,_that.visualStyle,_that.sourceDeviceId,_that.isActive);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String inputId,  String speakerLabel,  AudioInputVisualStyle visualStyle,  String? sourceDeviceId,  bool isActive)?  $default,) {final _that = this;
+switch (_that) {
+case _AudioInputConfig() when $default != null:
+return $default(_that.inputId,_that.speakerLabel,_that.visualStyle,_that.sourceDeviceId,_that.isActive);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-class __$$AudioInputConfigImplCopyWithImpl<$Res>
-    extends _$AudioInputConfigCopyWithImpl<$Res, _$AudioInputConfigImpl>
-    implements _$$AudioInputConfigImplCopyWith<$Res> {
-  __$$AudioInputConfigImplCopyWithImpl(
-    _$AudioInputConfigImpl _value,
-    $Res Function(_$AudioInputConfigImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of AudioInputConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? inputId = null,
-    Object? speakerLabel = null,
-    Object? visualStyle = null,
-    Object? sourceDeviceId = freezed,
-    Object? isActive = null,
-  }) {
-    return _then(
-      _$AudioInputConfigImpl(
-        inputId: null == inputId
-            ? _value.inputId
-            : inputId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        speakerLabel: null == speakerLabel
-            ? _value.speakerLabel
-            : speakerLabel // ignore: cast_nullable_to_non_nullable
-                  as String,
-        visualStyle: null == visualStyle
-            ? _value.visualStyle
-            : visualStyle // ignore: cast_nullable_to_non_nullable
-                  as AudioInputVisualStyle,
-        sourceDeviceId: freezed == sourceDeviceId
-            ? _value.sourceDeviceId
-            : sourceDeviceId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        isActive: null == isActive
-            ? _value.isActive
-            : isActive // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
-  }
+
+class _AudioInputConfig implements AudioInputConfig {
+  const _AudioInputConfig({required this.inputId, required this.speakerLabel, required this.visualStyle, this.sourceDeviceId, this.isActive = true});
+  
+
+/// Unique identifier for this input.
+@override final  String inputId;
+/// User-assigned label (e.g., "Teacher", "Student Mic").
+@override final  String speakerLabel;
+/// Color/indicator for rendering this source's captions.
+@override final  AudioInputVisualStyle visualStyle;
+/// Platform audio device identifier (null = default mic).
+@override final  String? sourceDeviceId;
+/// Whether this input is currently capturing.
+@override@JsonKey() final  bool isActive;
+
+/// Create a copy of AudioInputConfig
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AudioInputConfigCopyWith<_AudioInputConfig> get copyWith => __$AudioInputConfigCopyWithImpl<_AudioInputConfig>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AudioInputConfig&&(identical(other.inputId, inputId) || other.inputId == inputId)&&(identical(other.speakerLabel, speakerLabel) || other.speakerLabel == speakerLabel)&&(identical(other.visualStyle, visualStyle) || other.visualStyle == visualStyle)&&(identical(other.sourceDeviceId, sourceDeviceId) || other.sourceDeviceId == sourceDeviceId)&&(identical(other.isActive, isActive) || other.isActive == isActive));
 }
 
-/// @nodoc
 
-class _$AudioInputConfigImpl implements _AudioInputConfig {
-  const _$AudioInputConfigImpl({
-    required this.inputId,
-    required this.speakerLabel,
-    required this.visualStyle,
-    this.sourceDeviceId,
-    this.isActive = true,
-  });
+@override
+int get hashCode {
+    return Object.hash(runtimeType,inputId,speakerLabel,visualStyle,sourceDeviceId,isActive);
+}
 
-  /// Unique identifier for this input.
-  @override
-  final String inputId;
-
-  /// User-assigned label (e.g., "Teacher", "Student Mic").
-  @override
-  final String speakerLabel;
-
-  /// Color/indicator for rendering this source's captions.
-  @override
-  final AudioInputVisualStyle visualStyle;
-
-  /// Platform audio device identifier (null = default mic).
-  @override
-  final String? sourceDeviceId;
-
-  /// Whether this input is currently capturing.
-  @override
-  @JsonKey()
-  final bool isActive;
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'AudioInputConfig(inputId: $inputId, speakerLabel: $speakerLabel, visualStyle: $visualStyle, sourceDeviceId: $sourceDeviceId, isActive: $isActive)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$AudioInputConfigImpl &&
-            (identical(other.inputId, inputId) || other.inputId == inputId) &&
-            (identical(other.speakerLabel, speakerLabel) ||
-                other.speakerLabel == speakerLabel) &&
-            (identical(other.visualStyle, visualStyle) ||
-                other.visualStyle == visualStyle) &&
-            (identical(other.sourceDeviceId, sourceDeviceId) ||
-                other.sourceDeviceId == sourceDeviceId) &&
-            (identical(other.isActive, isActive) ||
-                other.isActive == isActive));
-  }
-
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    inputId,
-    speakerLabel,
-    visualStyle,
-    sourceDeviceId,
-    isActive,
-  );
-
-  /// Create a copy of AudioInputConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$AudioInputConfigImplCopyWith<_$AudioInputConfigImpl> get copyWith =>
-      __$$AudioInputConfigImplCopyWithImpl<_$AudioInputConfigImpl>(
-        this,
-        _$identity,
-      );
 }
 
-abstract class _AudioInputConfig implements AudioInputConfig {
-  const factory _AudioInputConfig({
-    required final String inputId,
-    required final String speakerLabel,
-    required final AudioInputVisualStyle visualStyle,
-    final String? sourceDeviceId,
-    final bool isActive,
-  }) = _$AudioInputConfigImpl;
 
-  /// Unique identifier for this input.
-  @override
-  String get inputId;
-
-  /// User-assigned label (e.g., "Teacher", "Student Mic").
-  @override
-  String get speakerLabel;
-
-  /// Color/indicator for rendering this source's captions.
-  @override
-  AudioInputVisualStyle get visualStyle;
-
-  /// Platform audio device identifier (null = default mic).
-  @override
-  String? get sourceDeviceId;
-
-  /// Whether this input is currently capturing.
-  @override
-  bool get isActive;
-
-  /// Create a copy of AudioInputConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$AudioInputConfigImplCopyWith<_$AudioInputConfigImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$AudioInputConfigCopyWith<$Res> implements $AudioInputConfigCopyWith<$Res> {
+  factory _$AudioInputConfigCopyWith(_AudioInputConfig value, $Res Function(_AudioInputConfig) _then) = __$AudioInputConfigCopyWithImpl;
+@override @useResult
+$Res call({
+ String inputId, String speakerLabel, AudioInputVisualStyle visualStyle, String? sourceDeviceId, bool isActive
+});
+
+
+@override $AudioInputVisualStyleCopyWith<$Res> get visualStyle;
+
+}
+/// @nodoc
+class __$AudioInputConfigCopyWithImpl<$Res>
+    implements _$AudioInputConfigCopyWith<$Res> {
+  __$AudioInputConfigCopyWithImpl(this._self, this._then);
+
+  final _AudioInputConfig _self;
+  final $Res Function(_AudioInputConfig) _then;
+
+/// Create a copy of AudioInputConfig
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? inputId = null,Object? speakerLabel = null,Object? visualStyle = null,Object? sourceDeviceId = freezed,Object? isActive = null,}) {
+  return _then(_AudioInputConfig(
+inputId: null == inputId ? _self.inputId : inputId // ignore: cast_nullable_to_non_nullable
+as String,speakerLabel: null == speakerLabel ? _self.speakerLabel : speakerLabel // ignore: cast_nullable_to_non_nullable
+as String,visualStyle: null == visualStyle ? _self.visualStyle : visualStyle // ignore: cast_nullable_to_non_nullable
+as AudioInputVisualStyle,sourceDeviceId: freezed == sourceDeviceId ? _self.sourceDeviceId : sourceDeviceId // ignore: cast_nullable_to_non_nullable
+as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+/// Create a copy of AudioInputConfig
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AudioInputVisualStyleCopyWith<$Res> get visualStyle {
+  
+  return $AudioInputVisualStyleCopyWith<$Res>(_self.visualStyle, (value) {
+    return _then(_self.copyWith(visualStyle: value));
+  });
+}
+}
+
+// dart format on

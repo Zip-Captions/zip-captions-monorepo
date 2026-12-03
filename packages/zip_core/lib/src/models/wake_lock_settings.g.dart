@@ -6,16 +6,14 @@ part of 'wake_lock_settings.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$WakeLockSettingsImpl _$$WakeLockSettingsImplFromJson(
-  Map<String, dynamic> json,
-) => _$WakeLockSettingsImpl(
-  enabled: json['enabled'] as bool? ?? true,
-  releaseOnPause: json['releaseOnPause'] as bool? ?? true,
-);
+_WakeLockSettings _$WakeLockSettingsFromJson(Map<String, dynamic> json) =>
+    _WakeLockSettings(
+      enabled: json['enabled'] as bool? ?? true,
+      releaseOnPause: json['releaseOnPause'] as bool? ?? true,
+    );
 
-Map<String, dynamic> _$$WakeLockSettingsImplToJson(
-  _$WakeLockSettingsImpl instance,
-) => <String, dynamic>{
-  'enabled': instance.enabled,
-  'releaseOnPause': instance.releaseOnPause,
-};
+Map<String, dynamic> _$WakeLockSettingsToJson(_WakeLockSettings instance) =>
+    <String, dynamic>{
+      'enabled': instance.enabled,
+      'releaseOnPause': instance.releaseOnPause,
+    };
