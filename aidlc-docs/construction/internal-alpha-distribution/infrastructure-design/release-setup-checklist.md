@@ -30,11 +30,18 @@ Follow Flutter's "Build and release an Android app", section "Sign the app" (doc
 - [x] Done 2026-11-01. Add the Google account used on the Pixel 6 (`25071FDF600953`) to the list.
 
 ### 1D. Apple (at the iOS step, end of the unit)
+
+**Pre-staged by the Unit 11 M-D run on 2026-12-03** (builder evidence: `../evidence/group-f-ios-prep.md`; nothing below pre-staged means a signing or store step was run — none was, per P-03):
+- [x] `DEVELOPMENT_TEAM` is committed in `packages/zip_captions/ios/Runner.xcodeproj/project.pbxproj` for the `Runner` target's `Debug` and `Release` build configurations only (owner-provided team ID of 2026-12-03 — value lives in the run config `.agent/u11-completion-run-config.md`, never duplicated here; this file names settings, never values). `xcodebuild -list` parses; `flutter build ios --no-codesign` passes.
+- [x] `ITSAppUsesNonExemptEncryption = false` is committed in `packages/zip_captions/ios/Runner/Info.plist` with a comment citing NFR-U11-IOS-04 and owner decision 2 — the export-compliance determination was made and every linked crypto-family dependency audited exempt (table in the evidence file). With the key in the build, TestFlight should not ask the per-build encryption question.
+- [x] `UIScene` adoption verified (no change was needed): `UIApplicationSceneManifest` present with the engine's `FlutterSceneDelegate`, and `Runner/AppDelegate.swift` conforms to `FlutterImplicitEngineDelegate` — the migrated shape in Flutter's UIScene breaking-change doc. A debug `flutter run` on the iPhone 17 Simulator rendered the Home screen.
+
+Remaining 1D rows are yours:
 - [ ] Register the explicit bundle ID `app.zipcaptions.captions` (Certificates, Identifiers and Profiles).
 - [ ] Create the App Store Connect app record and select that bundle ID.
 - [ ] Create a TestFlight internal testing group and add yourself.
-- [ ] In Xcode on your Mac, sign in with your Apple account so Automatic signing can use your team.
-- [ ] Decide export compliance (NFR-U11-IOS-04) before the first TestFlight build is offered to testers.
+- [ ] In Xcode on your Mac, sign in with your Apple account so Automatic signing can use your team. (Observed 2026-12-03: Xcode's team defaults already list your paid Company team and a free Personal Team under a saved account — confirm in Xcode > Settings > Accounts that the team appears and Automatic signing is selected; the Apple Development certificate is created by Xcode on demand, do not hunt for one.)
+- [ ] Confirm the export-compliance answer took: at the first upload, the build must not show "Missing Compliance" in TestFlight (the key above should make this automatic; the determination itself was made per NFR-U11-IOS-04 on 2026-12-03).
 
 ---
 
@@ -59,11 +66,13 @@ Run from the repository root unless a step says otherwise. Stop at the first fai
 
 ## Part 3. Per-release runbook (iOS, end of the unit)
 
+Pre-staged for this runbook by the M-D run on 2026-12-03 (see 1D): `DEVELOPMENT_TEAM` is set for `Runner` Debug+Release, so Automatic signing has a team; the compliance key ships in `Info.plist`; `UIScene` is adopted. Steps 6 to 9 remain yours — the run built nothing signed (`flutter build ipa`, Validate and Distribute were never run).
+
 Steps 1 to 5 as above. Then:
 
 6. In `packages/zip_captions`: `flutter build ipa --release --build-name 0.1.0 --build-number N`.
 7. Open the archive from `build/ios/archive/` in Xcode, choose **Validate App**, then **Distribute App** to App Store Connect. Or drag the `.ipa` from `build/ios/ipa/` into Transporter.
-8. In App Store Connect, answer export compliance for the build, then add it to the internal group.
+8. In App Store Connect, answer export compliance for the build (pre-staged: with `ITSAppUsesNonExemptEncryption` in the build this should already be answered — verify rather than answer), then add it to the internal group.
 9. Add a row to `release-log.md`.
 
 ## Part 4. Tester script (both platforms)
