@@ -6,7 +6,7 @@
 - **Phase 0 Start Date**: 2026-03-26T00:00:00Z
 - **Phase 1 Start Date**: 2026-03-28T00:00:00Z
 - **Phase 2 Start Date**: 2026-07-19T21:00:00Z
-- **Current Stage**: CONSTRUCTION Phase 2. **Unit 10 (Mobile Platform Readiness, S-22) merged to `develop` on 2026-10-31** (PR #44, squash merge `008fd8a`), after Unit 9 (Integration Milestones, PR #45, `e227fa3`). **Unit 11 (Internal Alpha Distribution, S-22, the Alpha 1 gate) started 2026-10-31 at NFR Requirements** on `feature/internal-alpha-distribution`. Roadmap order (James Petersen, 2026-10-31): the Zip Captions alpha on iOS and Android (Unit 11) first, then the Zip Broadcast alpha on macOS. Authoritative detail is in **Current Stage** below.
+- **Current Stage**: CONSTRUCTION Phase 2. **Unit 10 (Mobile Platform Readiness, S-22) merged to `develop` on 2026-10-31** (PR #44, squash merge `008fd8a`), after Unit 9 (Integration Milestones, PR #45, `e227fa3`). **Unit 11 (Internal Alpha Distribution, S-22, the Alpha 1 gate) started 2026-10-31**, on `feature/internal-alpha-distribution`. It is now in Build and Test, with build 1 on Play Internal testing. Roadmap order (James Petersen, 2026-10-31): the Zip Captions alpha on iOS and Android (Unit 11) first, then the Zip Broadcast alpha on macOS. Authoritative detail is in **Current Stage** below.
 
 ## Workspace State
 - **Existing Source Code**: Yes — Phase 0 scaffold complete (zip_core models/providers/theme, app shells, Supabase stack, CI/CD)
@@ -236,7 +236,7 @@
 - A0 to A6 are done.
 - It stopped at A7 because speech_to_text 7.3.0's SwiftPM macOS floor (10.14) breaks the macOS builds.
 - James Petersen approved speech_to_text 7.5.0 on 2026-10-31, and the plan gained Step A7a.
-- The second run (2026-11-01) did A7a to C4, D1 and D2, and stopped at D3: the riverpod generator fails on Dart 3.13 (analyzer 7.6.0). James Petersen chose to migrate the code-generation stack inside Unit 11 (riverpod 3, freezed 4, drift 2.35, sqlite3 3; NFR Amendment 2). The plan gained Group R (R1 to R7), which runs before D3. **Group R approved 2026-11-01.** The third run did R1 and C5, then stopped at R2 because `build_runner` 2.17.0 is retracted. The plan now pins `^2.16.2` and has run-to-completion rules. **The fourth run completed Groups A to E and R (2026-11-01).** Opus re-ran analyze and the tests (1326 passed and 5 skipped, 447, 195) and reviewed the code. **Code Generation (Groups A to E and R) APPROVED 2026-11-01.** Current stage: Build and Test (plan section 4), with Group F (iOS) at the end of the unit.
+- The second run (2026-11-01) did A7a to C4, D1 and D2, and stopped at D3: the riverpod generator fails on Dart 3.13 (analyzer 7.6.0). James Petersen chose to migrate the code-generation stack inside Unit 11 (riverpod 3, freezed 4, drift 2.35, sqlite3 3; NFR Amendment 2). The plan gained Group R (R1 to R7), which runs before D3. **Group R approved 2026-11-01.** The third run did R1 and C5, then stopped at R2 because `build_runner` 2.17.0 is retracted. The plan now pins `^2.16.2` and has run-to-completion rules. **The fourth run completed Groups A to E and R (2026-11-01).** Opus re-ran analyze and the tests (1326 passed and 5 skipped, 447, 195) and reviewed the code. **Code Generation (Groups A to E and R) APPROVED 2026-11-01.** Current stage: Build and Test (plan section 4), with Group F (iOS) at the end of the unit. Build 1 is on Play Internal testing and installed on the Pixel 6. The next steps are in the "Unit 11 resume point" under **Current Stage**.
 - The plan, `aidlc-docs/construction/plans/internal-alpha-distribution-code-generation-plan.md`, has 26 steps in Groups A to E, with the Flutter 3.47.9 upgrade first and iOS (Group F) at the end of the unit. Infrastructure Design includes **NFR Amendment 1**: Alpha 1 is built and uploaded by hand on James Petersen's Mac, and release CI/CD becomes a Backlog item for when there are users. The Flutter pin moves to **3.47.9** (security advisory GHSA-frr6-h895-5pxp, decided B on 2026-10-31). The upgrade is the first Code Generation step group, and the Unit 10 Android device passes are repeated on 3.47.9. Artifacts: `aidlc-docs/construction/internal-alpha-distribution/infrastructure-design/`. Android first, iOS at the end of the unit; if there's no iPhone by then, the iOS gate session is recorded as pending. Code Generation Part 2 runs in a DeepSeek opencode session (James Petersen's decision).
     - Stages: NFR Requirements, then Infrastructure Design, then Code Generation.
     - Carried from Unit 10: the Android install floor (API 24) against the captioning floor (API 33); the release merged-manifest review (INTERNET, BLUETOOTH with maxSdk 30, ACCESS_LOCAL_NETWORK, debug-only permissions); the release privacy gate (Alpha 1 is internal testers only); the physical-iPhone checks (G1, `unit10-summary.md` section 9).
@@ -253,9 +253,32 @@
   - The parked on-device multilingual STT unit is still unnumbered. It takes the next free number at its own approval (its OQ-1).
 - [x] **Unit 6: Zip Broadcast Broadcast UI (S-17) — COMPLETE, merged to `develop` 2026-10-13 (PR #34, squash merge `bc19984`).** Three rounds of CodeRabbit review, all addressed (9 findings total — see `audit.md` for the full list): a major correctness bug (an F2-6 `goLive()` failure left the transport running — also a real gap in the already-approved `business-rules.md` itself, corrected in place), two resilience fixes (unwind steps that could throw and strand the notifier in `StartingState`), two `sendBroadcastEnded()` fixes (concurrent-modification risk, one failing send blocking the rest), three localization fixes, and a `FutureBuilder` stale-error bug caught by reading Flutter's actual `AsyncSnapshot`/`FutureBuilder` source rather than trusting the review's docs citation alone. Local and remote feature branches deleted post-merge (local required `-D`, squash merge produces a new commit SHA).
 
-**Current Stage (updated 2026-10-31)**: CONSTRUCTION Phase 2.
+**Current Stage (updated 2026-11-02)**: CONSTRUCTION Phase 2, Unit 11 Build and Test. Model: Sonnet for Build and Test (CLAUDE.md). Use Opus for anything touching signing, the manifest or cross-package contracts.
 - Unit 9 (Integration Milestones) merged to `develop` (PR #45, `e227fa3`), then Unit 10 (Mobile Platform Readiness) on 2026-10-31 (PR #44, `008fd8a`). G1 stays open for a physical iPhone.
-- **Unit 11 (Internal Alpha Distribution) is in progress, started 2026-10-31**, at NFR Requirements, on `feature/internal-alpha-distribution`.
+- **Unit 11 (Internal Alpha Distribution) is in Build and Test**, on `feature/internal-alpha-distribution`. Code Generation (Groups A to E and R) was approved 2026-11-01. See the resume point below.
+
+**Unit 11 resume point (2026-11-02)**
+- **Git:**
+  - Branch `feature/internal-alpha-distribution`. Last commit `1c4d596` (Code Generation, local, **not pushed**).
+  - Uncommitted on top: the `build-verify.yml` change (the desktop jobs build `zip_broadcast` only), plus doc updates (audit, state, plan section 4 item 6, NFR Amendment 2, the release checklist, `release-log.md`).
+  - Never commit `opencode.json` or `packages/zip_broadcast/android/`.
+- **Done in Build and Test:**
+  - The Android device pass on a debug build, by a Sonnet agent on the Pixel 6: no FAIL. Evidence: `construction/internal-alpha-distribution/evidence/android-device-pass.md`.
+  - Checklist 1B (the upload key, outside the repo) and 1C (the Play app, the tester list, the privacy URL, Play App Signing).
+  - Build 1 (0.1.0) built on James Petersen's Mac from `1c4d596`, uploaded to Play Internal testing, and installed from Play on the Pixel 6 (installer `com.android.vending`, versionCode 1). See `infrastructure-design/release-log.md`.
+- **Next, in order, one step at a time with James Petersen:**
+  1. The first launch of the Play-installed build (not opened yet): the "Nearby devices" observation (NFR-U11-AND-05; the app and Settings only), the microphone prompt, and the first captioning session with recognised text.
+  2. The checks the debug pass left open:
+     - the sound checks (B3, B5, the B9 renewal chime), which need James Petersen listening;
+     - B11's silent case (one combined notice, no row), which needs a quiet room and a screen recording.
+  3. The Alpha 1 gate session (S-22 criteria; NFR-U11 section 7) on the Play build.
+  4. A smoke run of Zip Broadcast on macOS. Zip Captions has no desktop product.
+  5. Commit the remaining changes. Merge `develop` (PR #46) into the branch, then open the Unit 11 PR to `develop` under the CodeRabbit rules.
+  6. Group F (iOS) at the end of the unit: the team-ID question first.
+- **Rules carried forward:**
+  - `ZIP_CAPTIONS_UPLOAD_KEY_PROPERTIES` is set only in James Petersen's own Terminal window, never in a shell profile. No AI session reads the key files or runs a signed release build.
+  - Device QA goes through the app's own flows, on the Pixel 6 (`25071FDF600953`) only.
+  - Manual steps are given one at a time.
 - Roadmap order (James Petersen, 2026-10-31): Unit 11 (the Zip Captions alpha on iOS and Android) first; then the Zip Broadcast alpha on macOS: the G10 desktop speech engine and macOS distribution (no unit yet for either), Unit 12, then Unit 13.
 - The parked on-device multilingual STT unit is still unnumbered.
 
@@ -279,6 +302,7 @@ every construction artifact follow RQ-1 A: **`window_manager` appears nowhere** 
 dependency delta or the steps.
 
 #### Backlog (Deferred Scope)
+- **Android build toolchain upgrade**: raised 2026-11-01 at Unit 11's first release build. Flutter 3.47.9 warns that support for Gradle 8.14 ("at least 9.1.0"), AGP 8.11.1 ("at least 9.0.1") and Kotlin 2.2.20 ("at least 2.3.20") "will soon be dropped". AGP 9 also brings Flutter's built-in Kotlin migration (the `agp-9-upgrade` skill; `android.builtInKotlin=false` and `android.newDsl=false` are temporary). Do it before the next Flutter minor upgrade, with a device pass.
 - **Release CI/CD**: raised 2026-10-31 at Unit 11 Infrastructure Design (NFR Amendment 1). Alpha 1 is built and uploaded by hand on James Petersen's Mac. Pick this up "once we've got actual users" (James Petersen), with the tests seen working in CI.
   - Scope: `release.yml`, triggered by `workflow_dispatch` only, in Environment `alpha` with approval, limited to `develop` and `release/*`.
   - A test gate job comes first.

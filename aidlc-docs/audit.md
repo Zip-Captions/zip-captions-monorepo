@@ -4778,3 +4778,85 @@ Start by reading the files above. Then tell me in a few lines what Unit 9 must p
 - **Noted for the Play build:** the debug build requests INTERNET and ACCESS_LOCAL_NETWORK, which the release manifest guard (C5) does not allow. The "Nearby devices" observation (AND-05) repeats on the Play-installed build.
 
 **Context**: Main checkout, branch `feature/internal-alpha-distribution`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Build and Test, Play setup and build 1 uploaded
+**Timestamp**: 2026-11-01
+**User Input** (James Petersen, verbatim, in order):
+- "let's work through the upload key and play setup first"
+- "You have to slow down and go step by step because you get things wrong so often, your final steps are never reachable."
+- After each step: "done". For the commit: "confirmed". For the upload review: "done, no warnings". Then: "release is available to internal testers and i can get it from the play store".
+
+**AI Response** (Opus):
+- **Method changed** at James Petersen's request: one step at a time, and wait for each result.
+- **1B, done by James Petersen:**
+  - A JKS upload keystore and its properties file, in a folder outside the repository. Both files are `-rw-------`, and there is an offline backup.
+  - keytool's "migrate to PKCS12" warning is advisory and was not acted on.
+  - No secret, no file content and no keytool output beyond the type line entered the session.
+  - **Correction:** the earlier advice to put `ZIP_CAPTIONS_UPLOAD_KEY_PROPERTIES` in `~/.zshrc` was withdrawn, because AI sessions start their shells from the profile. The variable is set only in the Terminal window used for the build. The profiles were checked clean.
+- **1C, done:** the Play app was created, the tester list includes the Pixel 6 account, and the privacy policy URL was set. Play App Signing used the Google-generated key at the first upload.
+- **Commit:** `1c4d596` on the feature branch, not pushed. `opencode.json` and `packages/zip_broadcast/android/` were excluded. Runbook step 1 now names the `opencode.json` exception.
+- **Runbook, done by Opus:**
+  - toolchain 3.47.9;
+  - no open Dependabot alerts;
+  - advisories: only GHSA-frr6-h895-5pxp, which is fixed;
+  - gates on `1c4d596`: analyze clean ×3; tests 1326 passed and 5 skipped, 447, 195.
+- **Build 1, done by James Petersen in his own Terminal:** `app-release.aab`, 120.2 MB. Uploaded to Internal testing, the review showed no warnings, rolled out, and it is available from Play on the Pixel 6.
+- **Recorded:** the `release-log.md` row; checklist ticks for 1B and 1C; a Backlog item for the Gradle, AGP and Kotlin upgrade, after the build's deprecation warnings.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`. Next: the Play-installed device checks (AND-05 "Nearby devices", the sound checks, B11's silent case, then the Alpha 1 gate session).
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Play propagation wait; product platforms corrected; CI macOS matrix fixed
+**Timestamp**: 2026-11-01
+**User Input** (James Petersen, verbatim):
+- "accounts matched, I suspect publishing latency in propagation"
+- "what the fuck are you talking about? There's only android and ios builds of zip captions, the macos build is for zip broadcast."
+- "fix the ci that builds that incorrect folder"
+
+**AI Response** (Opus):
+- **Play:** the opt-in link shows "Item not found" in the Play Store. The tester list is attached and the accounts match, so the cause is propagation, which Google says can take several hours after the first internal release. Retry later.
+- **Correction:** Zip Captions ships on iOS and Android only; Zip Broadcast is the macOS app. The plan's Build and Test item 6 and NFR Amendment 2 wrongly said "both macOS apps". Both now say Zip Broadcast only.
+- **CI:** `build-verify.yml`'s macOS job now builds `zip_broadcast` only, and its header comment says why. No required status checks exist on `develop` (rules API), so no ruleset change is needed. `ci.yml` has no macOS build. The Linux and Windows jobs still build `zip_captions`; James Petersen was asked about them.
+- **Follow-up**, James Petersen: "yes, make that fix as well". The Linux and Windows jobs now build `zip_broadcast` only too. `zip_captions` is built in CI for Android (debug APK) and iOS (no codesign) only. Its desktop pop-out code (Unit 8.1) is still compiled and covered by the unit tests.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`. Uncommitted after `1c4d596`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: Play install of build 1 confirmed on the Pixel 6
+**Timestamp**: 2026-11-01
+**User Input** (James Petersen, verbatim):
+- "I uninstalled the dev build. I've connected the pixel 6 now ... You can try installing it"
+- "ok, android publishing is confirmed and it worked"
+
+**AI Response** (Opus):
+- **First Install tap:** Play returned "Something went wrong on our end. Please try again." No app was installed, so this was not a signature conflict. It matches the first release still propagating.
+- **Second tap**, through the Play Store UI only: installed.
+- **`dumpsys package` on the installed app:**
+  - `installerPackageName=com.android.vending`;
+  - `versionName=0.1.0`, `versionCode=1`;
+  - `minSdk=33`, `targetSdk=36`;
+  - first install at 2026-11-01 20:58:01.
+- The app was not opened, so the first-launch checks (AND-05, the microphone prompt) remain for a fresh install.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 11: resume point written
+**Timestamp**: 2026-11-02
+**User Input** (James Petersen, verbatim): "let's write the current state to the repo so that we can resume in a fresh session later on"
+
+**AI Response** (Opus):
+- `aidlc-state.md` **Current Stage** now holds a "Unit 11 resume point":
+  - the git state: `1c4d596`, not pushed, plus what is uncommitted;
+  - what Build and Test has done;
+  - the six next steps, in order;
+  - the rules carried forward.
+- The stale lines that put Unit 11 at NFR Requirements were corrected.
+- Nothing was committed.
+
+**Context**: Main checkout, branch `feature/internal-alpha-distribution`.

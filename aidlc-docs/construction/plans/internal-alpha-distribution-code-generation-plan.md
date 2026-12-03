@@ -327,7 +327,7 @@ Planned later, after the Android gate. Only these headings are fixed now:
    - repeat the Unit 10 Android device passes on Flutter 3.47.9 and Riverpod 3;
    - Group R checks: save a session, reopen it from History, and search it (drift, `sqlite3` 3 and FTS5); open Settings during a captioning session and return, and confirm captions continue (B-R2); deny the microphone permission once and confirm the app shows its error state with no repeated prompt (B-R1);
    - then run the Alpha 1 gate session (S-22 criteria; NFR-U11 section 7), including the "Nearby devices" observation (AND-05).
-6. On the Mac, a smoke run of both macOS apps (launch, one captioning session, History), because Group R touches every package.
+6. On the Mac, a smoke run of Zip Broadcast, the macOS app, because Group R touches every package: launch it and run one session with the debug engine (G10: no real speech engine on desktop yet). Corrected 2026-11-01: Zip Captions ships on iOS and Android only. Its `macos/` target is built by CI but isn't a product.
 7. Open the Unit 11 PR to `develop` after merging `develop` (PR #46) into the branch, following the CodeRabbit rules. Generated files are excluded from CodeRabbit's count. If the remaining files exceed 100, review in increments.
 
 ## 5. Traceability

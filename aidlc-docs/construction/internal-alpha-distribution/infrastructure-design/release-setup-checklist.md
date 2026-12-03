@@ -24,7 +24,7 @@ Follow Flutter's "Build and release an Android app", section "Sign the app" (doc
 
 ### 1C. Play Console (before the first Android upload)
 - [x] Done 2026-11-01. Create the app in Play Console. The package name `app.zipcaptions.captions` is fixed by the first upload (I14), so check that it matches `applicationId`.
-- [ ] Keep Play App Signing at its default for new apps (Google-generated app-signing key; NFR-U11-AND-02).
+- [x] Done 2026-11-01, at the first upload. Keep Play App Signing at its default for new apps (Google-generated app-signing key; NFR-U11-AND-02).
 - [x] Done 2026-11-01. Set the privacy policy URL to `https://www.zipsolutions.org/privacy`.
 - [x] Done 2026-11-01. Under Test and release > Testing > Internal testing > Testers, create one email list of internal testers (up to 100) and copy the shareable opt-in link.
 - [x] Done 2026-11-01. Add the Google account used on the Pixel 6 (`25071FDF600953`) to the list.
