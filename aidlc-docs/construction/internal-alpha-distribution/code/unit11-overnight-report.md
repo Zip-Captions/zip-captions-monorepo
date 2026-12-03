@@ -12,32 +12,43 @@ Config of record: `.agent/u11-completion-run-config.md` (where it and
 
 ## CURRENT
 
-**Status: RUNNING** (2026-12-03, M-E in progress)
+**Status: HANDOFF — all milestones executed; PR #53 open at `b4b4ed9`; next: OWNER
+REVIEW** (2026-12-03, 19:35Z)
 
-- **Milestone:** M-E — first push of `feature/internal-alpha-distribution`, PR open,
-  CI poll, one CodeRabbit round.
-- **Remaining steps, in order:** finish M-E (push, PR, CI green, CodeRabbit + fix
-  rounds if needed, `code/unit11-pr.md`, ledger `next: OWNER REVIEW`) → M-F
-  (Documentation Refinement, pre-approved scope only, reviewer, commit rides the PR).
-- **Next action:** `git push -u origin feature/internal-alpha-distribution` (first and
-  only push), then `gh pr create --base develop --title "Unit 11: Internal Alpha
-  Distribution (S-22, Alpha 1 gate)"` per the config body spec (footer
-  `Closes #47 #48 #49 #50 #51 #52` — issues verified open 2026-12-03).
-- **BLOCKED (verbatim):** none yet.
-- **Owner answers on file (do not re-ask):** F1 `TEAM_ID = 6RFWZWPM8H` (commit it);
-  F3 "answer accurately" (see config Owner-answered decisions 2); quiet room tonight;
-  Pixel 6 attached, swipe-unlock.
-- **Done so far:** Step 0 (`d7b7da1`); M-A (three commits `0924a44` `f53232e` `b3be306`;
-  merge `origin/develop` `0c2af64`, audit.md conflict resolved by timestamp order,
-  entries verbatim; gates green: analyze clean x3, tests 1326+5 / 447 / 195);
-  M-B complete (`094158b`): full Alpha 1 Android QA on the Play-internal store build,
-  no FAILs, gate row 19 PASS; NEEDS JAMES (sound): B3/B5/B9 chimes; morning carry:
-  R-1 FTS5 search-drift on one older row, missing native "ended" log on inactivity
-  stop. Owner voice call overlapped part of M-B — assessed uncontaminating (counts
-  prove the silence-dependent checks), recorded in observation 2; M-C complete
-  (`abfa514`): macOS debug compile PASS + one fake-engine session clean
-  (`evidence/macos-smoke-zb.md`).
-- **Last updated:** 2026-12-03, at M-D spawn.
+- **Milestone:** none left for the run. M-A..M-F complete; M-E's CI_GREEN gate carries
+  one recorded blocker (below).
+- **Remaining steps, in order:** none for an automated session — every remaining item
+  is an owner action (PR body queue + this block).
+- **Next action (owner):** re-run the macOS job from the Actions UI (runner-eviction
+  flake, docs-only commit; same job green on the prior head), work the morning queue,
+  then the merge decision. A fresh session with the trigger phrase will find COMPLETED
+  only once the owner records the merge; until then this block is the state.
+- **BLOCKED (verbatim):**
+  1. **CI_GREEN — macOS (zip_broadcast) runner eviction x2:** attempt 1 cancelled at
+     15m02s; the one authorized `gh run rerun --failed` cancelled again at ~15 min; job
+     timeout is 20 min so these are GitHub-side cancellations, not build failures;
+     `b4b4ed9..0676ebc` is docs-only (5 files) and the identical job PASSED 7m42s on
+     `0676ebc`. Per the one-re-run rule no third attempt taken. Owner: re-run from the
+     Actions UI.
+  2. **CodeRabbit review skipped (single pass consumed):** "Review skipped: 111 files
+     exceed the limit of 100." (18:30:40Z). Deterministic; not re-requested per the
+     one-pass cap. Local reviewer subagents covered M-D and M-F (both
+     APPROVE-WITH-NITS, round 1 of cap 3).
+  3. **NEEDS JAMES (sound):** B3/B5/B9 chimes on the Play build.
+  4. **NEEDS JAMES (ratification):** export-compliance key — gotrue transitive
+     `dart_jsonwebtoken`+`pointycastle` JWT verification classified exempt vs decision
+     2's literal catch-all (evidence `group-f-ios-prep.md` NEEDS JAMES row + checklist
+     Part 1 D first-upload row).
+  5. **Pending (always owner-side):** iOS physical-iPhone gate (IOS-05) — Alpha 1 not
+     declared; checklist 1D; Part 3 `flutter build ipa` N=2 + TestFlight.
+- **Owner answers on file (do not re-ask):** F1 `TEAM_ID = 6RFWZWPM8H` (committed by
+  the run); F3 "answer accurately" (config Owner-answered decisions 2 — executed, with
+  the ratification row above); quiet room tonight; Pixel 6 attached, swipe-unlock.
+- **Device end state:** Pixel 6 restored and verified (mic granted USER_SET,
+  screen_off_timeout 1800000, airplane off, stayon false, home screen, store provenance
+  intact). iPhone 17 Simulator booted then shut down (found state). No zip_broadcast
+  processes left. `caffeinate` for the run session stopped at handoff.
+- **Last updated:** 2026-12-03T19:35Z, at handoff.
 
 ## Milestones
 
@@ -45,13 +56,32 @@ Config of record: `.agent/u11-completion-run-config.md` (where it and
 - [x] **M-A** — kickoff hygiene (issue #47).
 - [x] **M-B** — Alpha 1 Android QA on the Play-internal build (issue #48).
 - [x] **M-C** — Zip Broadcast macOS smoke (issue #49).
-- [ ] **M-D** — Group F iOS prep (issue #50). (in progress)
-- [ ] **M-E** — open PR, CI green, CodeRabbit round (issue #51).
-- [ ] **M-F** — Documentation Refinement (issue #52).
+- [x] **M-D** — Group F iOS prep (issue #50). Reviewer APPROVE-WITH-NITS (round 1/3); nits applied; `b3983bc`.
+- [x] **M-E** — open PR, CI, CodeRabbit round (issue #51). PR #53; CI green except the macOS eviction blocker (see BLOCKED); CodeRabbit single pass skipped at the 111-file cap; `code/unit11-pr.md`.
+- [x] **M-F** — Documentation Refinement (issue #52). Pre-approved scope only; reviewer APPROVE-WITH-NITS (round 1/3); `b4b4ed9`.
 
 ## Results (orchestrator fills)
 
-_None yet._
+- **Step 0** — all preconditions verified (config/report/issues committed `d7b7da1`).
+- **M-A** — three commits (`0924a44` `f53232e` `b3be306`); merge of `origin/develop`
+  `0c2af64` with the audit.md timestamp-order conflict resolution (entries verbatim);
+  gates green on the merged tree.
+- **M-B** — Alpha 1 Android QA on the Play-internal store build, adb-only: no FAILs;
+  gate row PASS (recognised text on screen, 2 segments, `en-CA` 16/16, no SnackBar/toast,
+  app flows only); log hygiene 0 spoken-content matches in app lines over 106,957 lines;
+  phone restored + verified. Owner voice call overlapped part of the pass — assessed
+  uncontaminating by counts (observation 2). `094158b`.
+- **M-C** — `flutter build macos --debug` PASS; one fake-engine session start/render/stop
+  clean, 0 ErrorWidget, empty runtime-error stream; all processes killed. `abfa514`.
+- **M-D** — F2 scene adoption real (verified + iPhone 17 Simulator render); F3 all crypto
+  deps exempt -> `ITSAppUsesNonExemptEncryption=false` (with NEEDS JAMES ratification row);
+  F1 `DEVELOPMENT_TEAM 6RFWZWPM8H` Runner Debug+Release only; checklist pre-staged;
+  reviewer APPROVE-WITH-NITS; gates + `ios --no-codesign` green. `b3983bc`.
+- **M-E** — pushed once; PR #53 with the config body spec; CI green except macOS
+  runner-eviction blocker; CodeRabbit one pass (skipped at file cap). `code/unit11-pr.md`.
+- **M-F** — `docs/RELEASING.md` + PLATFORM_SETUP floor/pin + RIVERPOD_CONVENTIONS
+  Riverpod 3 + AGENTS.md Current Scope (single hunk) + aidlc-state outcome; reviewer
+  APPROVE-WITH-NITS. `b4b4ed9`.
 
 ## Owner morning queue (from the config; results recorded here)
 
@@ -65,4 +95,17 @@ _None yet._
 
 ## BLOCKED log (verbatim, oldest first)
 
-_None yet._
+- 2026-12-03T18:30:40Z — CodeRabbit single pass returned: "Review skipped: 111 files
+  exceed the limit of 100." Deterministic for the full-branch diff; not re-requested
+  (one-pass cap). Mitigation: local reviewer subagents for M-D and M-F, both
+  APPROVE-WITH-NITS round 1 of cap 3.
+- 2026-12-03T19:28Z — CI_GREEN on head `b4b4ed9`: macOS (zip_broadcast) job cancelled by
+  the runner twice (attempt 1 at 15m02s; the one authorized re-run cancelled again at
+  ~15 min; job timeout 20 min — GitHub-side cancellations, not build failures). Commit
+  diff `0676ebc..b4b4ed9` is docs-only (5 files); the identical job PASSED 7m42s on
+  `0676ebc` (run 47172106335). Per the one-re-run rule the run stopped retrying and
+  handed the re-run to the owner.
+- NEEDS JAMES (sound) — B3/B5/B9 chimes on the Play build (M-B evidence rows 4 and 20).
+- NEEDS JAMES (ratification) — export-compliance exemption of the gotrue transitive
+  `dart_jsonwebtoken`+`pointycastle` JWT path versus decision 2's literal catch-all
+  (`evidence/group-f-ios-prep.md`, checklist Part 1 D).
