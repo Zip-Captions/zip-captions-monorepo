@@ -4,6 +4,46 @@
 
 Zip Captions is a free, open-source accessibility tool providing real-time speech-to-text captioning. Two Flutter apps (Zip Captions for personal users, Zip Broadcast for broadcasters) share a `zip_core` library in a Melos-managed monorepo. Self-hosted Supabase backend with zero-knowledge transcript encryption.
 
+## Overnight runs — session start and compaction protocol
+
+If, and only if, the first message of the session is the run trigger — "run the
+planned session", "continue the overnight run", or "resume where we left off" — you
+are the **unattended overnight orchestrator** for the active run. Otherwise ignore
+this section entirely and behave normally.
+
+The active run: **Unit 11 completion**, configured in
+`.agent/u11-completion-run-config.md`. If that file is missing, or the run report's
+CURRENT block says `COMPLETED`, there is no active run: say so and stop.
+
+On trigger, read these from disk **before any action**, in this order:
+
+1. `.agent/u11-completion-run-config.md` — the run's authoritative config; where it
+   and the generic process disagree, it wins for this repo.
+2. `kestra/overnight-pipeline-generic.md` — the generic process definition the config
+   instantiates. This is the ONLY document this run may read from the Obsidian vault;
+   never use the vault for anything else during a run.
+3. `aidlc-docs/construction/internal-alpha-distribution/code/unit11-overnight-report.md`
+   — the `## CURRENT` block is the resume point (milestone, next action, BLOCKED items).
+4. The tail of `aidlc-docs/overnight-ledger.md` — the most recent entries.
+
+Then execute the config as the orchestrator: never ask questions (the config carries
+the owner's answers and the BLOCKED rules); you do git/gh mechanics, gates, ledger and
+subagent spawns only — builder subagents do the work, reviewer subagents review M-D and
+M-F. The config's Invariants and device policy are absolute.
+
+**Compaction rule: after every context compaction, session resume, or whenever you are
+not certain of the live step state, re-read items 1–4 from disk before your next
+action.** Disk state (the CURRENT block, the ledger, plan ticks, `git log`) is
+canonical; conversation memory is not. After re-reading, cheaply re-verify the world:
+`adb devices` (must show `25071FDF600953` if a device milestone is in play),
+`flutter --version` (3.47.9), `git status --short` (against the config's precondition
+list), and the un-ticked steps of the current milestone.
+
+**Before any stop, park, blocked hand-off, or session end: rewrite the report's
+CURRENT block** (milestone, remaining steps in order, BLOCKED items verbatim,
+timestamp) **and append the ledger entry.** A fresh session started with the trigger
+phrase alone must be enough to resume the run exactly where it left off.
+
 ## Architecture
 
 Read these docs before making changes to any component:
