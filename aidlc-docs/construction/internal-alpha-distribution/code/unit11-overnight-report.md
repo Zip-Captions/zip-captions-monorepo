@@ -12,27 +12,40 @@ Config of record: `.agent/u11-completion-run-config.md` (where it and
 
 ## CURRENT
 
-**Status: PENDING-KICKOFF** (written pre-run, 2026-12-03)
+**Status: RUNNING** (2026-12-03, M-D in progress)
 
-- **Milestone:** none started.
-- **Remaining steps, in order:** Step 0 → M-A (kickoff hygiene) → M-B (Alpha 1 Android
-  QA on the Play-internal build) → M-C (Zip Broadcast macOS smoke) → M-D (Group F iOS
-  prep) → M-E (open PR, CI, CodeRabbit) → M-F (Documentation Refinement).
-- **Next action:** Step 0 — verify kickoff preconditions, commit the config + this
-  report (`chore(agent): Unit 11 completion overnight run configuration`), then M-A.
+- **Milestone:** M-D — Group F iOS prep (builder: F2 scene + iPhone 17 Simulator run,
+  F3 export-compliance audit, F1 `DEVELOPMENT_TEAM`; then reviewer subagent; then
+  orchestrator gates + commit).
+- **Remaining steps, in order:** finish M-D (evidence + checklist rows + review + gates
+  + commit) → M-E (open PR, CI, CodeRabbit) → M-F (Documentation Refinement).
+- **Next action:** orchestrator verifies the M-D builder's output, runs the reviewer
+  subagent over the Info.plist/pbxproj/scene diff, re-runs gates (three packages +
+  `flutter build ios --no-codesign`), commits
+  `feat(zip_captions): iOS alpha signing and compliance prep (Group F)`, then M-E.
 - **BLOCKED (verbatim):** none yet.
 - **Owner answers on file (do not re-ask):** F1 `TEAM_ID = 6RFWZWPM8H` (commit it);
   F3 "answer accurately" (see config Owner-answered decisions 2); quiet room tonight;
   Pixel 6 attached, swipe-unlock.
-- **Last updated:** 2026-12-03, pre-kickoff.
+- **Done so far:** Step 0 (`d7b7da1`); M-A (three commits `0924a44` `f53232e` `b3be306`;
+  merge `origin/develop` `0c2af64`, audit.md conflict resolved by timestamp order,
+  entries verbatim; gates green: analyze clean x3, tests 1326+5 / 447 / 195);
+  M-B complete (`094158b`): full Alpha 1 Android QA on the Play-internal store build,
+  no FAILs, gate row 19 PASS; NEEDS JAMES (sound): B3/B5/B9 chimes; morning carry:
+  R-1 FTS5 search-drift on one older row, missing native "ended" log on inactivity
+  stop. Owner voice call overlapped part of M-B — assessed uncontaminating (counts
+  prove the silence-dependent checks), recorded in observation 2; M-C complete
+  (`abfa514`): macOS debug compile PASS + one fake-engine session clean
+  (`evidence/macos-smoke-zb.md`).
+- **Last updated:** 2026-12-03, at M-D spawn.
 
 ## Milestones
 
-- [ ] **Step 0** — preconditions + commit config and this report.
-- [ ] **M-A** — kickoff hygiene (issue #47).
-- [ ] **M-B** — Alpha 1 Android QA on the Play-internal build (issue #48).
-- [ ] **M-C** — Zip Broadcast macOS smoke (issue #49).
-- [ ] **M-D** — Group F iOS prep (issue #50).
+- [x] **Step 0** — preconditions + commit config and this report.
+- [x] **M-A** — kickoff hygiene (issue #47).
+- [x] **M-B** — Alpha 1 Android QA on the Play-internal build (issue #48).
+- [x] **M-C** — Zip Broadcast macOS smoke (issue #49).
+- [ ] **M-D** — Group F iOS prep (issue #50). (in progress)
 - [ ] **M-E** — open PR, CI green, CodeRabbit round (issue #51).
 - [ ] **M-F** — Documentation Refinement (issue #52).
 
