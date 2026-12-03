@@ -41,7 +41,7 @@ Remaining 1D rows are yours:
 - [ ] Create the App Store Connect app record and select that bundle ID.
 - [ ] Create a TestFlight internal testing group and add yourself.
 - [ ] In Xcode on your Mac, sign in with your Apple account so Automatic signing can use your team. (Observed 2026-12-03: Xcode's team defaults already list your paid Company team and a free Personal Team under a saved account — confirm in Xcode > Settings > Accounts that the team appears and Automatic signing is selected; the Apple Development certificate is created by Xcode on demand, do not hunt for one.)
-- [ ] Confirm the export-compliance answer took: at the first upload, the build must not show "Missing Compliance" in TestFlight (the key above should make this automatic; the determination itself was made per NFR-U11-IOS-04 on 2026-12-03).
+- [ ] Confirm the export-compliance answer took: at the first upload, the build must not show "Missing Compliance" in TestFlight (the key above should make this automatic; the determination was made per NFR-U11-IOS-04 on 2026-12-03 and the gotrue JWT exemption RATIFIED by James Petersen on 2026-12-03 — see `../evidence/group-f-ios-prep.md`).
 
 ---
 

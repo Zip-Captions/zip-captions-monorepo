@@ -35,10 +35,10 @@ REVIEW** (2026-12-03, 19:35Z)
      one-pass cap. Local reviewer subagents covered M-D and M-F (both
      APPROVE-WITH-NITS, round 1 of cap 3).
   3. **NEEDS JAMES (sound):** B3/B5/B9 chimes on the Play build.
-  4. **NEEDS JAMES (ratification):** export-compliance key — gotrue transitive
-     `dart_jsonwebtoken`+`pointycastle` JWT verification classified exempt vs decision
-     2's literal catch-all (evidence `group-f-ios-prep.md` NEEDS JAMES row + checklist
-     Part 1 D first-upload row).
+  4. **RESOLVED — RATIFIED (James Petersen, 2026-12-03, in-session):** export-compliance
+     exemption of the gotrue transitive `dart_jsonwebtoken`+`pointycastle` JWT path
+     stands; `ITSAppUsesNonExemptEncryption=false` stays. The only remainder is the
+     routine Part 1 D first-upload confirmation (no "Missing Compliance" in TestFlight).
   5. **Pending (always owner-side):** iOS physical-iPhone gate (IOS-05) — Alpha 1 not
      declared; checklist 1D; Part 3 `flutter build ipa` N=2 + TestFlight.
 - **Owner answers on file (do not re-ask):** F1 `TEAM_ID = 6RFWZWPM8H` (committed by
@@ -108,4 +108,5 @@ REVIEW** (2026-12-03, 19:35Z)
 - NEEDS JAMES (sound) — B3/B5/B9 chimes on the Play build (M-B evidence rows 4 and 20).
 - NEEDS JAMES (ratification) — export-compliance exemption of the gotrue transitive
   `dart_jsonwebtoken`+`pointycastle` JWT path versus decision 2's literal catch-all
-  (`evidence/group-f-ios-prep.md`, checklist Part 1 D).
+  (`evidence/group-f-ios-prep.md`, checklist Part 1 D). **RESOLVED 2026-12-03T20:05:55Z —
+  ratified by James Petersen in-session; exemption stands, key stays.**
