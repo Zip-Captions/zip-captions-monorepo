@@ -19,10 +19,13 @@ REVIEW** (2026-12-03, 19:35Z)
   one recorded blocker (below).
 - **Remaining steps, in order:** none for an automated session — every remaining item
   is an owner action (PR body queue + this block).
-- **Next action (owner):** re-run the macOS job from the Actions UI (runner-eviction
-  flake, docs-only commit; same job green on the prior head), work the morning queue,
-  then the merge decision. A fresh session with the trigger phrase will find COMPLETED
-  only once the owner records the merge; until then this block is the state.
+- **Next action (owner):** remaining queue — checklist Part 1 D confirmation, Part 3
+  `flutter build ipa` N=2 + TestFlight, physical-iPhone gate session (IOS-05; Alpha 1
+  not declared until it passes), re-run the macOS job from the Actions UI
+  (runner-eviction flake, docs-only commit; same job green on the prior head), then the
+  merge decision, plus the BR-U10-43 sound-expectation triage question raised by the
+  sound session (item 3 below). A fresh session with the trigger phrase will find
+  COMPLETED only once the owner records the merge; until then this block is the state.
 - **BLOCKED (verbatim):**
   1. **CI_GREEN — macOS (zip_broadcast) runner eviction x2:** attempt 1 cancelled at
      15m02s; the one authorized `gh run rerun --failed` cancelled again at ~15 min; job
@@ -34,7 +37,21 @@ REVIEW** (2026-12-03, 19:35Z)
      exceed the limit of 100." (18:30:40Z). Deterministic; not re-requested per the
      one-pass cap. Local reviewer subagents covered M-D and M-F (both
      APPROVE-WITH-NITS, round 1 of cap 3).
-  3. **NEEDS JAMES (sound):** B3/B5/B9 chimes on the Play build.
+  3. **RESOLVED — NEEDS JAMES (sound) (James Petersen, 2026-12-03, in-session owner
+     listening 15:23–16:01 device-local):** on the Play-internal build — **no chime at
+     start** (four tab auto-starts plus the Home "Start Captioning" tap, session started
+     15:57:20.985; the mic recording of that tap contains no chime — owner: "no chime in
+     that audio clip whatsoever") **and none on resume**; **a chime at every recognition
+     end** (Stop 15:33:53.484 "double chime"; Pause; renewal 15:31:52.524→.868). The
+     chime is not `/product/media/audio/ui/audio_initiate.ogg`/`audio_end.ogg` (owner
+     heard both pulled from the device: "Neither of those is the chime sound"); Voice
+     Access ruled out; app plays no audio, so the source is the on-device recognition
+     stack (`com.google.android.tts`), not app code. Matches the owner's Unit 10
+     first-attempt report (`mobile-platform-readiness/evidence/code-generation-qa.md`
+     line 147) — recorded verbatim, NOT claimed as a regression; open morning-triage
+     question against the BR-U10-43 expectation. Recorded in
+     `evidence/alpha1-android-gate.md` rows 4 and 20 and annotated in
+     `evidence/android-device-pass.md`.
   4. **RESOLVED — RATIFIED (James Petersen, 2026-12-03, in-session):** export-compliance
      exemption of the gotrue transitive `dart_jsonwebtoken`+`pointycastle` JWT path
      stands; `ITSAppUsesNonExemptEncryption=false` stays. The only remainder is the
@@ -48,7 +65,9 @@ REVIEW** (2026-12-03, 19:35Z)
   screen_off_timeout 1800000, airplane off, stayon false, home screen, store provenance
   intact). iPhone 17 Simulator booted then shut down (found state). No zip_broadcast
   processes left. `caffeinate` for the run session stopped at handoff.
-- **Last updated:** 2026-12-03T19:35Z, at handoff.
+- **Last updated:** 2026-12-03T21:10Z, after the owner sound session (item 3) closed;
+  device re-restored and re-verified at 16:01 device-local (mic granted USER_SET,
+  timeout 1800000, airplane off, stayon 0, Home, idle).
 
 ## Milestones
 
