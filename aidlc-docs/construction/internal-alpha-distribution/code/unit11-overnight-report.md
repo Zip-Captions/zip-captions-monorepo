@@ -12,17 +12,17 @@ Config of record: `.agent/u11-completion-run-config.md` (where it and
 
 ## CURRENT
 
-**Status: RUNNING** (2026-12-03, M-D in progress)
+**Status: RUNNING** (2026-12-03, M-E in progress)
 
-- **Milestone:** M-D — Group F iOS prep (builder: F2 scene + iPhone 17 Simulator run,
-  F3 export-compliance audit, F1 `DEVELOPMENT_TEAM`; then reviewer subagent; then
-  orchestrator gates + commit).
-- **Remaining steps, in order:** finish M-D (evidence + checklist rows + review + gates
-  + commit) → M-E (open PR, CI, CodeRabbit) → M-F (Documentation Refinement).
-- **Next action:** orchestrator verifies the M-D builder's output, runs the reviewer
-  subagent over the Info.plist/pbxproj/scene diff, re-runs gates (three packages +
-  `flutter build ios --no-codesign`), commits
-  `feat(zip_captions): iOS alpha signing and compliance prep (Group F)`, then M-E.
+- **Milestone:** M-E — first push of `feature/internal-alpha-distribution`, PR open,
+  CI poll, one CodeRabbit round.
+- **Remaining steps, in order:** finish M-E (push, PR, CI green, CodeRabbit + fix
+  rounds if needed, `code/unit11-pr.md`, ledger `next: OWNER REVIEW`) → M-F
+  (Documentation Refinement, pre-approved scope only, reviewer, commit rides the PR).
+- **Next action:** `git push -u origin feature/internal-alpha-distribution` (first and
+  only push), then `gh pr create --base develop --title "Unit 11: Internal Alpha
+  Distribution (S-22, Alpha 1 gate)"` per the config body spec (footer
+  `Closes #47 #48 #49 #50 #51 #52` — issues verified open 2026-12-03).
 - **BLOCKED (verbatim):** none yet.
 - **Owner answers on file (do not re-ask):** F1 `TEAM_ID = 6RFWZWPM8H` (commit it);
   F3 "answer accurately" (see config Owner-answered decisions 2); quiet room tonight;
