@@ -54,6 +54,9 @@
 	<string>Zip Captions uses the microphone to transcribe speech into live captions.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Zip Captions recognises speech on this device to show captions. It doesn't send your audio anywhere.</string>
+	<!-- Required by the bundled WebRTC framework, which references camera APIs; Zip Captions has no camera feature. Apple ITMS-90683 on the first iOS upload (build 2), 2026-12-06. -->
+	<key>NSCameraUsageDescription</key>
+	<string>Zip Captions does not record video. This message is required because a bundled component (WebRTC) references camera APIs.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
