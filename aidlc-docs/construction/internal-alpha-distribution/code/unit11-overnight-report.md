@@ -12,9 +12,10 @@ Config of record: `.agent/u11-completion-run-config.md` (where it and
 
 ## CURRENT
 
-**Status: HANDOFF — owner-interactive queue in progress; PR #53 open at `61d46af`;
-**ALPHA 1 DECLARED (Android 2026-12-03 + iOS 2026-12-06)**; next: owner items below**
-(2026-12-06, 19:45Z)
+**Status: COMPLETED — PR #53 SQUASH-MERGED to `develop` as `61647e7`
+(2026-12-06T20:14:43Z, on the owner's explicit in-session instruction — recorded as an
+override of the orchestrator never-merge rule), branch deleted local and remote;
+ALPHA 1 DECLARED for both platforms** (2026-12-06, 20:25Z)
 
 - **Milestone:** none left for the run. M-A..M-F complete; M-E's CI_GREEN gate carries
   one recorded blocker (below).
@@ -39,14 +40,12 @@ Config of record: `.agent/u11-completion-run-config.md` (where it and
   app's own flows only. **Alpha 1 is declared for both platforms** (Android gate row 19
   2026-12-03; iOS gate this session). Pre-26 iOS used the designed dictation +
   en-CA-keyboard path (BR-U10-46) — motivation noted on #59.
-- **Next action (owner), in order:** (1) the merge decision on PR #53 (all checks green
-  on `3ba64ed`, squash-merge per repo flow, then delete the branch); (2) #58/#59 triage.
-  A fresh session with the
-  trigger phrase will find COMPLETED only once the owner records the merge; until then
-  this block is the state. Note: release iOS cannot be driven from this host (no adb
-  equivalent; `devicectl` showed the device unavailable and `log stream --device` is
-  unsupported here) — the IOS-05 session is owner-driven by design, with the
-  orchestrator recording owner reports and syslog where possible.
+- **Next action:** none for the run — it is retired (COMPLETED; the AGENTS.md trigger
+  protocol treats this block as "no active run"). Post-merge backlog owned outside the
+  run: triage #58 (chime expectation) and **#59 high-priority** (sherpa-onnx primary
+  STT on both mobile platforms — the MVP-policy correction, needs a design discussion),
+  plus #54–#57 (iOS release hygiene), G1 (Unit 10 physical-iPhone checks) and the
+  parked Backlog release CI/CD item.
 - **BLOCKED (verbatim):**
   1. **RESOLVED — CI_GREEN (2026-12-06, 3ba64ed):** all seven checks green on the
      current head (Analyze & Test 6m6s; Android APK 6m5s; iOS no-codesign 4m53s; Linux
@@ -90,9 +89,11 @@ Config of record: `.agent/u11-completion-run-config.md` (where it and
   screen_off_timeout 1800000, airplane off, stayon false, home screen, store provenance
   intact). iPhone 17 Simulator booted then shut down (found state). No zip_broadcast
   processes left. `caffeinate` for the run session stopped at handoff.
-- **Last updated:** 2026-12-06T19:45Z — IOS-05 gate PASSED and recorded;
-  **Alpha 1 declared for both platforms**. Pixel 6 state unchanged from the 2026-12-03
-  restore; iPhone carries the TestFlight build 3 and works (owner).
+- **Last updated:** 2026-12-06T20:25Z — **run COMPLETED**: PR #53 merged as `61647e7`
+  by owner instruction, branches pruned (remote + local), Alpha 1 declared,
+  CI green, all owner-queue items closed except post-merge issue triage (#58/#59).
+  Pixel 6 state unchanged from the 2026-12-03 restore; iPhone carries TestFlight
+  build 3 and works (owner).
 
 ## Milestones
 
