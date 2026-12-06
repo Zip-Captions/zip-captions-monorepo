@@ -39,20 +39,22 @@ Config of record: `.agent/u11-completion-run-config.md` (where it and
   app's own flows only. **Alpha 1 is declared for both platforms** (Android gate row 19
   2026-12-03; iOS gate this session). Pre-26 iOS used the designed dictation +
   en-CA-keyboard path (BR-U10-46) — motivation noted on #59.
-- **Next action (owner), in order:** (1) re-run the macOS job from the
-  Actions UI; (2) #58/#59 triage; (3) the merge decision. A fresh session with the
+- **Next action (owner), in order:** (1) the merge decision on PR #53 (all checks green
+  on `3ba64ed`, squash-merge per repo flow, then delete the branch); (2) #58/#59 triage.
+  A fresh session with the
   trigger phrase will find COMPLETED only once the owner records the merge; until then
   this block is the state. Note: release iOS cannot be driven from this host (no adb
   equivalent; `devicectl` showed the device unavailable and `log stream --device` is
   unsupported here) — the IOS-05 session is owner-driven by design, with the
   orchestrator recording owner reports and syslog where possible.
 - **BLOCKED (verbatim):**
-  1. **CI_GREEN — macOS (zip_broadcast) runner eviction x2:** attempt 1 cancelled at
-     15m02s; the one authorized `gh run rerun --failed` cancelled again at ~15 min; job
-     timeout is 20 min so these are GitHub-side cancellations, not build failures;
-     `b4b4ed9..0676ebc` is docs-only (5 files) and the identical job PASSED 7m42s on
-     `0676ebc`. Per the one-re-run rule no third attempt taken. Owner: re-run from the
-     Actions UI.
+  1. **RESOLVED — CI_GREEN (2026-12-06, 3ba64ed):** all seven checks green on the
+     current head (Analyze & Test 6m6s; Android APK 6m5s; iOS no-codesign 4m53s; Linux
+     2m12s; macOS zip_broadcast 6m18s; Windows 5m58s), orchestrator-watched with the
+     owner-authorised auto-rerun standing by — **zero re-runs needed**; the earlier
+     macOS evictions (two on `b4b4ed9`, one on `61d46af` at 6m57s) were runner flakes,
+     confirmed by identical-code passes. CodeRabbit remains the documented 111-file skip
+     (item 2).
   2. **CodeRabbit review skipped (single pass consumed):** "Review skipped: 111 files
      exceed the limit of 100." (18:30:40Z). Deterministic; not re-requested per the
      one-pass cap. Local reviewer subagents covered M-D and M-F (both
