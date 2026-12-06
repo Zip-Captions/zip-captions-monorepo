@@ -50,6 +50,16 @@ flutter build apk --debug
 # Output: build/app/outputs/flutter-apk/app-debug.apk
 ```
 
+#### Captioning floor
+
+- **Android 13 (API 33) is the captioning floor.** `zip_captions` sets `minSdk = 33` in
+  `packages/zip_captions/android/app/build.gradle.kts`. Silent captioning uses the
+  platform's API 33 segmented session; below API 33 the on-device recogniser cannot run a
+  segmented session, so the app refuses to caption there rather than falling back to the
+  chiming loop (Amendment 03 D-1, `aidlc-docs/construction/mobile-platform-readiness/functional-design/amendment-03-silent-android-and-qa-decisions.md`; recorded as NFR-U11-AND-01).
+- The floor is a captioning floor, not a general platform support statement. Revisit it if
+  a prompt-free on-device engine lowers the requirement.
+
 ### Linux
 
 - Ubuntu 22.04+ (or equivalent)
@@ -77,12 +87,13 @@ flutter build windows
 
 ## Flutter SDK Setup
 
-All platforms require the Flutter SDK:
+All platforms require the Flutter SDK. The project pins one version, and CI pins the same
+version via `FLUTTER_VERSION` in `.github/workflows/ci.yml` and `build-verify.yml`:
 
 ```bash
-# Version used in this project
+# Version pinned in this project (Flutter 3.47.9, CI FLUTTER_VERSION)
 flutter --version
-# Flutter 3.38.7 • channel stable
+# Flutter 3.47.9 • channel stable
 
 # Verify all platform tools
 flutter doctor -v

@@ -6,7 +6,17 @@ part of 'ice_server_provider_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$iceServerProviderHash() => r'7eeccdc21551f13e0127e890c24927d86c133fb3';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Provides the app's [IceServerProvider].
+///
+/// No app-startup override needed — the real implementation needs only
+/// [turnCredentialServiceProvider] and [iceServerUrls] (the
+/// `--dart-define`-overridable STUN/TURN URL list, matching
+/// `supabaseUrl`'s pattern).
+
+@ProviderFor(iceServerProvider)
+final iceServerProviderProvider = IceServerProviderProvider._();
 
 /// Provides the app's [IceServerProvider].
 ///
@@ -14,21 +24,53 @@ String _$iceServerProviderHash() => r'7eeccdc21551f13e0127e890c24927d86c133fb3';
 /// [turnCredentialServiceProvider] and [iceServerUrls] (the
 /// `--dart-define`-overridable STUN/TURN URL list, matching
 /// `supabaseUrl`'s pattern).
-///
-/// Copied from [iceServerProvider].
-@ProviderFor(iceServerProvider)
-final iceServerProviderProvider = Provider<IceServerProvider>.internal(
-  iceServerProvider,
-  name: r'iceServerProviderProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$iceServerProviderHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef IceServerProviderRef = ProviderRef<IceServerProvider>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class IceServerProviderProvider
+    extends
+        $FunctionalProvider<
+          IceServerProvider,
+          IceServerProvider,
+          IceServerProvider
+        >
+    with $Provider<IceServerProvider> {
+  /// Provides the app's [IceServerProvider].
+  ///
+  /// No app-startup override needed — the real implementation needs only
+  /// [turnCredentialServiceProvider] and [iceServerUrls] (the
+  /// `--dart-define`-overridable STUN/TURN URL list, matching
+  /// `supabaseUrl`'s pattern).
+  IceServerProviderProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'iceServerProviderProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$iceServerProviderHash();
+
+  @$internal
+  @override
+  $ProviderElement<IceServerProvider> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  IceServerProvider create(Ref ref) {
+    return iceServerProvider(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(IceServerProvider value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<IceServerProvider>(value),
+    );
+  }
+}
+
+String _$iceServerProviderHash() => r'7eeccdc21551f13e0127e890c24927d86c133fb3';

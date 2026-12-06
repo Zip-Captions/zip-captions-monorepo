@@ -1,7 +1,9 @@
 # Zip Captions — Build Verification: All Platforms
 # Manually triggered or on PRs to main/develop.
-# Verifies that zip_captions compiles on all target platforms, and that
-# zip_broadcast compiles on each of its desktop target platforms.
+# Verifies that zip_captions compiles on its mobile platforms (Android, iOS),
+# and that zip_broadcast compiles on each of its desktop target platforms.
+# The desktop jobs build zip_broadcast only: Zip Captions doesn't ship on
+# desktop.
 # All action versions pinned to specific patches (SECURITY-10).
 
 name: Build Verify
@@ -24,12 +26,12 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  FLUTTER_VERSION: "3.38.7"
+  FLUTTER_VERSION: "3.47.9"
 
 jobs:
   build-android:
     name: Android APK (debug)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout repository
@@ -66,7 +68,7 @@ jobs:
 
   build-ios:
     name: iOS (no codesign)
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - name: Checkout repository
@@ -97,12 +99,12 @@ jobs:
 
   build-macos:
     name: macOS (${{ matrix.package }})
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        package: [zip_captions, zip_broadcast]
+        package: [zip_broadcast]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6.0.2
@@ -132,12 +134,12 @@ jobs:
 
   build-linux:
     name: Linux (${{ matrix.package }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        package: [zip_captions, zip_broadcast]
+        package: [zip_broadcast]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6.0.2
@@ -172,12 +174,12 @@ jobs:
 
   build-windows:
     name: Windows (${{ matrix.package }})
-    runs-on: windows-latest
+    runs-on: windows-2025
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        package: [zip_captions, zip_broadcast]
+        package: [zip_broadcast]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6.0.2

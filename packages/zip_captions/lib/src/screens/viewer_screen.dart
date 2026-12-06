@@ -117,7 +117,7 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
   }
 
   Future<bool?> _showLeaveDialog() async {
-    final strings = ref.read(zcStringsProvider).valueOrNull;
+    final strings = ref.read(zcStringsProvider).value;
     if (strings == null) return null;
     return showDialog<bool>(
       context: context,

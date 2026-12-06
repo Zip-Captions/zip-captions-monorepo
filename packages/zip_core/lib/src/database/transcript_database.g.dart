@@ -891,10 +891,8 @@ final class $$TranscriptSessionsTableReferences
   _transcriptSegmentsRefsTable(_$TranscriptDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.transcriptSegments,
-        aliasName: $_aliasNameGenerator(
-          db.transcriptSessions.sessionId,
-          db.transcriptSegments.sessionId,
-        ),
+        aliasName:
+            'transcript_sessions__session_id__transcript_segments__session_id',
       );
 
   $$TranscriptSegmentsTableProcessedTableManager get transcriptSegmentsRefs {
@@ -1133,7 +1131,9 @@ class $$TranscriptSessionsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$TranscriptSessionsTable, TranscriptSessionRow>(
+                    table,
+                  ),
                   $$TranscriptSessionsTableReferences(db, table, e),
                 ),
               )
@@ -1148,10 +1148,11 @@ class $$TranscriptSessionsTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (transcriptSegmentsRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       TranscriptSessionRow,
                       $TranscriptSessionsTable,
-                      TranscriptSegmentRow
+                      TranscriptSegmentRow,
+                      $TranscriptSegmentsTable
                     >(
                       currentTable: table,
                       referencedTable: $$TranscriptSessionsTableReferences
@@ -1162,10 +1163,8 @@ class $$TranscriptSessionsTableTableManager
                             table,
                             p0,
                           ).transcriptSegmentsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where(
-                            (e) => e.sessionId == item.sessionId,
-                          ),
+                      currentColumn: 'session_id',
+                      referencedColumn: 'session_id',
                       typedResults: items,
                     ),
                 ];
@@ -1226,10 +1225,7 @@ final class $$TranscriptSegmentsTableReferences
 
   static $TranscriptSessionsTable _sessionIdTable(_$TranscriptDatabase db) =>
       db.transcriptSessions.createAlias(
-        $_aliasNameGenerator(
-          db.transcriptSegments.sessionId,
-          db.transcriptSessions.sessionId,
-        ),
+        'transcript_segments__session_id__transcript_sessions__session_id',
       );
 
   $$TranscriptSessionsTableProcessedTableManager get sessionId {
@@ -1486,7 +1482,9 @@ class $$TranscriptSegmentsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$TranscriptSegmentsTable, TranscriptSegmentRow>(
+                    table,
+                  ),
                   $$TranscriptSegmentsTableReferences(db, table, e),
                 ),
               )

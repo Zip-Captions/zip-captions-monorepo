@@ -28,7 +28,7 @@ class TranscriptViewerScreen extends ConsumerWidget {
 
     final isDesktop = MediaQuery.of(context).size.width > 768;
     final canExport =
-        !kIsWeb && sessionAsync.valueOrNull != null;
+        !kIsWeb && sessionAsync.value != null;
 
     return Scaffold(
       appBar: isDesktop

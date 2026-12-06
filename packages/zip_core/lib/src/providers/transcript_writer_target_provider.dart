@@ -31,7 +31,7 @@ final transcriptWriterTargetProvider = Provider<void>((ref) {
     return;
   }
 
-  final repo = ref.watch(transcriptRepositoryProvider).valueOrNull;
+  final repo = ref.watch(transcriptRepositoryProvider).value;
   if (repo == null) return;
 
   final registry = ref.read(captionOutputTargetRegistryProvider);

@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:zip_core/src/models/audio_input_config.dart';
 
 part 'caption_display_entry.freezed.dart';
 
@@ -27,7 +28,7 @@ abstract class CaptionDisplayEntry with _$CaptionDisplayEntry {
     required bool isFinal,
 
     /// Input source identifier; the widget layer maps this to
-    /// [AudioInputVisualStyle] via [AudioInputSettingsProvider].
+    /// [AudioInputVisualStyle] via the audio input settings provider.
     required String sourceId,
 
     /// When the result was recognized (UTC).

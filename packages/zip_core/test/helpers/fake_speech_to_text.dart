@@ -103,7 +103,7 @@ class FakeSpeechToText extends Fake implements SpeechToText {
     log.add('listen');
     listenCalls.add(
       FakeListenCall(
-        localeId: localeId,
+        localeId: listenOptions?.localeId ?? localeId,
         listenOptions: listenOptions,
         onResult: onResult,
         usedDeprecatedArguments:
@@ -153,7 +153,7 @@ class FakeSpeechToText extends Fake implements SpeechToText {
     callback?.call(
       SpeechRecognitionResult(
         [SpeechRecognitionWords(words, null, 1)],
-        isFinal,
+        isFinal ? ResultType.finalResult.value : ResultType.intermediate.value,
       ),
     );
   }

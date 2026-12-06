@@ -6,28 +6,66 @@ part of 'turn_credential_service_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$turnCredentialServiceHash() =>
-    r'd13cd474731efd123e284713fff2753cda077b77';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Provides the app's [TurnCredentialService].
+///
+/// No app-startup override needed — the real implementation needs only
+/// [supabaseClientProvider].
+
+@ProviderFor(turnCredentialService)
+final turnCredentialServiceProvider = TurnCredentialServiceProvider._();
 
 /// Provides the app's [TurnCredentialService].
 ///
 /// No app-startup override needed — the real implementation needs only
 /// [supabaseClientProvider].
-///
-/// Copied from [turnCredentialService].
-@ProviderFor(turnCredentialService)
-final turnCredentialServiceProvider = Provider<TurnCredentialService>.internal(
-  turnCredentialService,
-  name: r'turnCredentialServiceProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$turnCredentialServiceHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef TurnCredentialServiceRef = ProviderRef<TurnCredentialService>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class TurnCredentialServiceProvider
+    extends
+        $FunctionalProvider<
+          TurnCredentialService,
+          TurnCredentialService,
+          TurnCredentialService
+        >
+    with $Provider<TurnCredentialService> {
+  /// Provides the app's [TurnCredentialService].
+  ///
+  /// No app-startup override needed — the real implementation needs only
+  /// [supabaseClientProvider].
+  TurnCredentialServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'turnCredentialServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$turnCredentialServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<TurnCredentialService> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  TurnCredentialService create(Ref ref) {
+    return turnCredentialService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TurnCredentialService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TurnCredentialService>(value),
+    );
+  }
+}
+
+String _$turnCredentialServiceHash() =>
+    r'd13cd474731efd123e284713fff2753cda077b77';

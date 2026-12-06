@@ -6,485 +6,389 @@ part of 'transcript_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$transcriptRepositoryHash() =>
-    r'19c2053913c1d645c9bfa19c4bf2451ce6538e6c';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Provides a file-backed [TranscriptRepository] for the session lifetime.
+///
+/// Opens `transcripts.db` in the application documents directory.
+/// Corruption is handled by [TranscriptDatabase.open]; the repository
+/// emits a `RepositoryEvent.corruption` event when recovery occurs.
+
+@ProviderFor(transcriptRepository)
+final transcriptRepositoryProvider = TranscriptRepositoryProvider._();
 
 /// Provides a file-backed [TranscriptRepository] for the session lifetime.
 ///
 /// Opens `transcripts.db` in the application documents directory.
 /// Corruption is handled by [TranscriptDatabase.open]; the repository
 /// emits a `RepositoryEvent.corruption` event when recovery occurs.
-///
-/// Copied from [transcriptRepository].
-@ProviderFor(transcriptRepository)
-final transcriptRepositoryProvider =
-    FutureProvider<TranscriptRepository>.internal(
-      transcriptRepository,
-      name: r'transcriptRepositoryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$transcriptRepositoryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef TranscriptRepositoryRef = FutureProviderRef<TranscriptRepository>;
-String _$transcriptSessionListHash() =>
-    r'ac5f2f61db5b00dbacab248a653275b8317f4167';
-
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-/// Returns all sessions ordered by date descending, or BM25-ranked search
-/// results when [query] is non-empty.
-///
-/// Copied from [transcriptSessionList].
-@ProviderFor(transcriptSessionList)
-const transcriptSessionListProvider = TranscriptSessionListFamily();
-
-/// Returns all sessions ordered by date descending, or BM25-ranked search
-/// results when [query] is non-empty.
-///
-/// Copied from [transcriptSessionList].
-class TranscriptSessionListFamily
-    extends Family<AsyncValue<List<TranscriptSession>>> {
-  /// Returns all sessions ordered by date descending, or BM25-ranked search
-  /// results when [query] is non-empty.
+final class TranscriptRepositoryProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<TranscriptRepository>,
+          TranscriptRepository,
+          FutureOr<TranscriptRepository>
+        >
+    with
+        $FutureModifier<TranscriptRepository>,
+        $FutureProvider<TranscriptRepository> {
+  /// Provides a file-backed [TranscriptRepository] for the session lifetime.
   ///
-  /// Copied from [transcriptSessionList].
-  const TranscriptSessionListFamily();
-
-  /// Returns all sessions ordered by date descending, or BM25-ranked search
-  /// results when [query] is non-empty.
-  ///
-  /// Copied from [transcriptSessionList].
-  TranscriptSessionListProvider call(String query) {
-    return TranscriptSessionListProvider(query);
-  }
-
-  @override
-  TranscriptSessionListProvider getProviderOverride(
-    covariant TranscriptSessionListProvider provider,
-  ) {
-    return call(provider.query);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'transcriptSessionListProvider';
-}
-
-/// Returns all sessions ordered by date descending, or BM25-ranked search
-/// results when [query] is non-empty.
-///
-/// Copied from [transcriptSessionList].
-class TranscriptSessionListProvider
-    extends AutoDisposeFutureProvider<List<TranscriptSession>> {
-  /// Returns all sessions ordered by date descending, or BM25-ranked search
-  /// results when [query] is non-empty.
-  ///
-  /// Copied from [transcriptSessionList].
-  TranscriptSessionListProvider(String query)
-    : this._internal(
-        (ref) => transcriptSessionList(ref as TranscriptSessionListRef, query),
-        from: transcriptSessionListProvider,
-        name: r'transcriptSessionListProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$transcriptSessionListHash,
-        dependencies: TranscriptSessionListFamily._dependencies,
-        allTransitiveDependencies:
-            TranscriptSessionListFamily._allTransitiveDependencies,
-        query: query,
+  /// Opens `transcripts.db` in the application documents directory.
+  /// Corruption is handled by [TranscriptDatabase.open]; the repository
+  /// emits a `RepositoryEvent.corruption` event when recovery occurs.
+  TranscriptRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'transcriptRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
       );
 
-  TranscriptSessionListProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.query,
-  }) : super.internal();
+  @override
+  String debugGetCreateSourceHash() => _$transcriptRepositoryHash();
 
-  final String query;
+  @$internal
+  @override
+  $FutureProviderElement<TranscriptRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
-  Override overrideWith(
-    FutureOr<List<TranscriptSession>> Function(
-      TranscriptSessionListRef provider,
-    )
-    create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: TranscriptSessionListProvider._internal(
-        (ref) => create(ref as TranscriptSessionListRef),
-        from: from,
-        name: null,
+  FutureOr<TranscriptRepository> create(Ref ref) {
+    return transcriptRepository(ref);
+  }
+}
+
+String _$transcriptRepositoryHash() =>
+    r'19c2053913c1d645c9bfa19c4bf2451ce6538e6c';
+
+/// Manages [TranscriptSettings] persistence via `SharedPreferences`.
+
+@ProviderFor(TranscriptSettingsNotifier)
+final transcriptSettingsNotifierProvider =
+    TranscriptSettingsNotifierProvider._();
+
+/// Manages [TranscriptSettings] persistence via `SharedPreferences`.
+final class TranscriptSettingsNotifierProvider
+    extends $NotifierProvider<TranscriptSettingsNotifier, TranscriptSettings> {
+  /// Manages [TranscriptSettings] persistence via `SharedPreferences`.
+  TranscriptSettingsNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'transcriptSettingsNotifierProvider',
+        isAutoDispose: false,
         dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        query: query,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<List<TranscriptSession>> createElement() {
-    return _TranscriptSessionListProviderElement(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is TranscriptSessionListProvider && other.query == query;
-  }
-
-  @override
-  int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, query.hashCode);
-
-    return _SystemHash.finish(hash);
-  }
-}
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin TranscriptSessionListRef
-    on AutoDisposeFutureProviderRef<List<TranscriptSession>> {
-  /// The parameter `query` of this provider.
-  String get query;
-}
-
-class _TranscriptSessionListProviderElement
-    extends AutoDisposeFutureProviderElement<List<TranscriptSession>>
-    with TranscriptSessionListRef {
-  _TranscriptSessionListProviderElement(super.provider);
-
-  @override
-  String get query => (origin as TranscriptSessionListProvider).query;
-}
-
-String _$transcriptSessionHash() => r'f216cc4e77670fe6744f47d5adf53d87afb28461';
-
-/// Returns the session with [sessionId], or `null` if it does not exist.
-///
-/// Copied from [transcriptSession].
-@ProviderFor(transcriptSession)
-const transcriptSessionProvider = TranscriptSessionFamily();
-
-/// Returns the session with [sessionId], or `null` if it does not exist.
-///
-/// Copied from [transcriptSession].
-class TranscriptSessionFamily extends Family<AsyncValue<TranscriptSession?>> {
-  /// Returns the session with [sessionId], or `null` if it does not exist.
-  ///
-  /// Copied from [transcriptSession].
-  const TranscriptSessionFamily();
-
-  /// Returns the session with [sessionId], or `null` if it does not exist.
-  ///
-  /// Copied from [transcriptSession].
-  TranscriptSessionProvider call(String sessionId) {
-    return TranscriptSessionProvider(sessionId);
-  }
-
-  @override
-  TranscriptSessionProvider getProviderOverride(
-    covariant TranscriptSessionProvider provider,
-  ) {
-    return call(provider.sessionId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'transcriptSessionProvider';
-}
-
-/// Returns the session with [sessionId], or `null` if it does not exist.
-///
-/// Copied from [transcriptSession].
-class TranscriptSessionProvider
-    extends AutoDisposeFutureProvider<TranscriptSession?> {
-  /// Returns the session with [sessionId], or `null` if it does not exist.
-  ///
-  /// Copied from [transcriptSession].
-  TranscriptSessionProvider(String sessionId)
-    : this._internal(
-        (ref) => transcriptSession(ref as TranscriptSessionRef, sessionId),
-        from: transcriptSessionProvider,
-        name: r'transcriptSessionProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$transcriptSessionHash,
-        dependencies: TranscriptSessionFamily._dependencies,
-        allTransitiveDependencies:
-            TranscriptSessionFamily._allTransitiveDependencies,
-        sessionId: sessionId,
+        $allTransitiveDependencies: null,
       );
 
-  TranscriptSessionProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.sessionId,
-  }) : super.internal();
-
-  final String sessionId;
-
   @override
-  Override overrideWith(
-    FutureOr<TranscriptSession?> Function(TranscriptSessionRef provider) create,
-  ) {
-    return ProviderOverride(
+  String debugGetCreateSourceHash() => _$transcriptSettingsNotifierHash();
+
+  @$internal
+  @override
+  TranscriptSettingsNotifier create() => TranscriptSettingsNotifier();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TranscriptSettings value) {
+    return $ProviderOverride(
       origin: this,
-      override: TranscriptSessionProvider._internal(
-        (ref) => create(ref as TranscriptSessionRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        sessionId: sessionId,
-      ),
+      providerOverride: $SyncValueProvider<TranscriptSettings>(value),
     );
   }
-
-  @override
-  AutoDisposeFutureProviderElement<TranscriptSession?> createElement() {
-    return _TranscriptSessionProviderElement(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is TranscriptSessionProvider && other.sessionId == sessionId;
-  }
-
-  @override
-  int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, sessionId.hashCode);
-
-    return _SystemHash.finish(hash);
-  }
-}
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin TranscriptSessionRef on AutoDisposeFutureProviderRef<TranscriptSession?> {
-  /// The parameter `sessionId` of this provider.
-  String get sessionId;
-}
-
-class _TranscriptSessionProviderElement
-    extends AutoDisposeFutureProviderElement<TranscriptSession?>
-    with TranscriptSessionRef {
-  _TranscriptSessionProviderElement(super.provider);
-
-  @override
-  String get sessionId => (origin as TranscriptSessionProvider).sessionId;
-}
-
-String _$transcriptSegmentsHash() =>
-    r'0f63805b805e07db2c4a65860198ac2215246c0b';
-
-/// Returns all segments for [sessionId] ordered by start time ascending.
-///
-/// Copied from [transcriptSegments].
-@ProviderFor(transcriptSegments)
-const transcriptSegmentsProvider = TranscriptSegmentsFamily();
-
-/// Returns all segments for [sessionId] ordered by start time ascending.
-///
-/// Copied from [transcriptSegments].
-class TranscriptSegmentsFamily
-    extends Family<AsyncValue<List<TranscriptSegment>>> {
-  /// Returns all segments for [sessionId] ordered by start time ascending.
-  ///
-  /// Copied from [transcriptSegments].
-  const TranscriptSegmentsFamily();
-
-  /// Returns all segments for [sessionId] ordered by start time ascending.
-  ///
-  /// Copied from [transcriptSegments].
-  TranscriptSegmentsProvider call(String sessionId) {
-    return TranscriptSegmentsProvider(sessionId);
-  }
-
-  @override
-  TranscriptSegmentsProvider getProviderOverride(
-    covariant TranscriptSegmentsProvider provider,
-  ) {
-    return call(provider.sessionId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'transcriptSegmentsProvider';
-}
-
-/// Returns all segments for [sessionId] ordered by start time ascending.
-///
-/// Copied from [transcriptSegments].
-class TranscriptSegmentsProvider
-    extends AutoDisposeFutureProvider<List<TranscriptSegment>> {
-  /// Returns all segments for [sessionId] ordered by start time ascending.
-  ///
-  /// Copied from [transcriptSegments].
-  TranscriptSegmentsProvider(String sessionId)
-    : this._internal(
-        (ref) => transcriptSegments(ref as TranscriptSegmentsRef, sessionId),
-        from: transcriptSegmentsProvider,
-        name: r'transcriptSegmentsProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$transcriptSegmentsHash,
-        dependencies: TranscriptSegmentsFamily._dependencies,
-        allTransitiveDependencies:
-            TranscriptSegmentsFamily._allTransitiveDependencies,
-        sessionId: sessionId,
-      );
-
-  TranscriptSegmentsProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.sessionId,
-  }) : super.internal();
-
-  final String sessionId;
-
-  @override
-  Override overrideWith(
-    FutureOr<List<TranscriptSegment>> Function(TranscriptSegmentsRef provider)
-    create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: TranscriptSegmentsProvider._internal(
-        (ref) => create(ref as TranscriptSegmentsRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        sessionId: sessionId,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<List<TranscriptSegment>> createElement() {
-    return _TranscriptSegmentsProviderElement(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is TranscriptSegmentsProvider && other.sessionId == sessionId;
-  }
-
-  @override
-  int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, sessionId.hashCode);
-
-    return _SystemHash.finish(hash);
-  }
-}
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin TranscriptSegmentsRef
-    on AutoDisposeFutureProviderRef<List<TranscriptSegment>> {
-  /// The parameter `sessionId` of this provider.
-  String get sessionId;
-}
-
-class _TranscriptSegmentsProviderElement
-    extends AutoDisposeFutureProviderElement<List<TranscriptSegment>>
-    with TranscriptSegmentsRef {
-  _TranscriptSegmentsProviderElement(super.provider);
-
-  @override
-  String get sessionId => (origin as TranscriptSegmentsProvider).sessionId;
 }
 
 String _$transcriptSettingsNotifierHash() =>
     r'd900138569b30a1822856961657bb9f30e3bccd8';
 
 /// Manages [TranscriptSettings] persistence via `SharedPreferences`.
-///
-/// Copied from [TranscriptSettingsNotifier].
-@ProviderFor(TranscriptSettingsNotifier)
-final transcriptSettingsNotifierProvider =
-    NotifierProvider<TranscriptSettingsNotifier, TranscriptSettings>.internal(
-      TranscriptSettingsNotifier.new,
-      name: r'transcriptSettingsNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$transcriptSettingsNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-typedef _$TranscriptSettingsNotifier = Notifier<TranscriptSettings>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+abstract class _$TranscriptSettingsNotifier
+    extends $Notifier<TranscriptSettings> {
+  TranscriptSettings build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<TranscriptSettings, TranscriptSettings>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<TranscriptSettings, TranscriptSettings>,
+              TranscriptSettings,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+/// Returns all sessions ordered by date descending, or BM25-ranked search
+/// results when [query] is non-empty.
+
+@ProviderFor(transcriptSessionList)
+final transcriptSessionListProvider = TranscriptSessionListFamily._();
+
+/// Returns all sessions ordered by date descending, or BM25-ranked search
+/// results when [query] is non-empty.
+
+final class TranscriptSessionListProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<TranscriptSession>>,
+          List<TranscriptSession>,
+          FutureOr<List<TranscriptSession>>
+        >
+    with
+        $FutureModifier<List<TranscriptSession>>,
+        $FutureProvider<List<TranscriptSession>> {
+  /// Returns all sessions ordered by date descending, or BM25-ranked search
+  /// results when [query] is non-empty.
+  TranscriptSessionListProvider._({
+    required TranscriptSessionListFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'transcriptSessionListProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$transcriptSessionListHash();
+
+  @override
+  String toString() {
+    return r'transcriptSessionListProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<List<TranscriptSession>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<TranscriptSession>> create(Ref ref) {
+    final argument = this.argument as String;
+    return transcriptSessionList(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is TranscriptSessionListProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$transcriptSessionListHash() =>
+    r'ac5f2f61db5b00dbacab248a653275b8317f4167';
+
+/// Returns all sessions ordered by date descending, or BM25-ranked search
+/// results when [query] is non-empty.
+
+final class TranscriptSessionListFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<List<TranscriptSession>>, String> {
+  TranscriptSessionListFamily._()
+    : super(
+        retry: null,
+        name: r'transcriptSessionListProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Returns all sessions ordered by date descending, or BM25-ranked search
+  /// results when [query] is non-empty.
+
+  TranscriptSessionListProvider call(String query) =>
+      TranscriptSessionListProvider._(argument: query, from: this);
+
+  @override
+  String toString() => r'transcriptSessionListProvider';
+}
+
+/// Returns the session with [sessionId], or `null` if it does not exist.
+
+@ProviderFor(transcriptSession)
+final transcriptSessionProvider = TranscriptSessionFamily._();
+
+/// Returns the session with [sessionId], or `null` if it does not exist.
+
+final class TranscriptSessionProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<TranscriptSession?>,
+          TranscriptSession?,
+          FutureOr<TranscriptSession?>
+        >
+    with
+        $FutureModifier<TranscriptSession?>,
+        $FutureProvider<TranscriptSession?> {
+  /// Returns the session with [sessionId], or `null` if it does not exist.
+  TranscriptSessionProvider._({
+    required TranscriptSessionFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'transcriptSessionProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$transcriptSessionHash();
+
+  @override
+  String toString() {
+    return r'transcriptSessionProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<TranscriptSession?> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<TranscriptSession?> create(Ref ref) {
+    final argument = this.argument as String;
+    return transcriptSession(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is TranscriptSessionProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$transcriptSessionHash() => r'f216cc4e77670fe6744f47d5adf53d87afb28461';
+
+/// Returns the session with [sessionId], or `null` if it does not exist.
+
+final class TranscriptSessionFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<TranscriptSession?>, String> {
+  TranscriptSessionFamily._()
+    : super(
+        retry: null,
+        name: r'transcriptSessionProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Returns the session with [sessionId], or `null` if it does not exist.
+
+  TranscriptSessionProvider call(String sessionId) =>
+      TranscriptSessionProvider._(argument: sessionId, from: this);
+
+  @override
+  String toString() => r'transcriptSessionProvider';
+}
+
+/// Returns all segments for [sessionId] ordered by start time ascending.
+
+@ProviderFor(transcriptSegments)
+final transcriptSegmentsProvider = TranscriptSegmentsFamily._();
+
+/// Returns all segments for [sessionId] ordered by start time ascending.
+
+final class TranscriptSegmentsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<TranscriptSegment>>,
+          List<TranscriptSegment>,
+          FutureOr<List<TranscriptSegment>>
+        >
+    with
+        $FutureModifier<List<TranscriptSegment>>,
+        $FutureProvider<List<TranscriptSegment>> {
+  /// Returns all segments for [sessionId] ordered by start time ascending.
+  TranscriptSegmentsProvider._({
+    required TranscriptSegmentsFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'transcriptSegmentsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$transcriptSegmentsHash();
+
+  @override
+  String toString() {
+    return r'transcriptSegmentsProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<List<TranscriptSegment>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<TranscriptSegment>> create(Ref ref) {
+    final argument = this.argument as String;
+    return transcriptSegments(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is TranscriptSegmentsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$transcriptSegmentsHash() =>
+    r'0f63805b805e07db2c4a65860198ac2215246c0b';
+
+/// Returns all segments for [sessionId] ordered by start time ascending.
+
+final class TranscriptSegmentsFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<List<TranscriptSegment>>, String> {
+  TranscriptSegmentsFamily._()
+    : super(
+        retry: null,
+        name: r'transcriptSegmentsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Returns all segments for [sessionId] ordered by start time ascending.
+
+  TranscriptSegmentsProvider call(String sessionId) =>
+      TranscriptSegmentsProvider._(argument: sessionId, from: this);
+
+  @override
+  String toString() => r'transcriptSegmentsProvider';
+}

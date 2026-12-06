@@ -26,6 +26,9 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<!-- Export compliance answer per NFR-U11-IOS-04 and owner decision 2 of .agent/u11-completion-run-config.md (2026-12-03): every linked crypto-family dependency is exempt (Dart crypto = hashes only, flutter_secure_storage = OS Keychain, Supabase/gotrue/HTTP = TLS plus auth-only standard JWT signature verification, WebRTC = IETF-standard DTLS-SRTP). -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -51,6 +54,9 @@
 	<string>Zip Captions uses the microphone to transcribe speech into live captions.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Zip Captions recognises speech on this device to show captions. It doesn't send your audio anywhere.</string>
+	<!-- Required by the bundled WebRTC framework, which references camera APIs; Zip Captions has no camera feature. Apple ITMS-90683 on the first iOS upload (build 2), 2026-12-06. -->
+	<key>NSCameraUsageDescription</key>
+	<string>Zip Captions does not record video. This message is required because a bundled component (WebRTC) references camera APIs.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

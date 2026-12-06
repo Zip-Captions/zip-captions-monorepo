@@ -23,7 +23,7 @@ class ZcNavDrawer extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final joinLabel =
-        ref.watch(zcStringsProvider).valueOrNull?.navJoinBroadcast ??
+        ref.watch(zcStringsProvider).value?.navJoinBroadcast ??
         'Join Broadcast';
     return Drawer(
       child: SafeArea(

@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'turn_credentials.dart';
@@ -9,261 +9,301 @@ part of 'turn_credentials.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
 /// @nodoc
 mixin _$TurnCredentials {
-  /// TURN REST username — the credential's unix-timestamp expiry, per
-  /// the TURN REST API shared-secret scheme.
-  String get username => throw _privateConstructorUsedError;
 
-  /// base64(HMAC-SHA1(sharedSecret, username)), computed server-side.
-  String get credential => throw _privateConstructorUsedError;
+/// TURN REST username — the credential's unix-timestamp expiry, per
+/// the TURN REST API shared-secret scheme.
+ String get username;/// base64(HMAC-SHA1(sharedSecret, username)), computed server-side.
+ String get credential;/// When this credential stops being valid (NFR Requirements Q5: 1
+/// hour TTL). Proactive renewal before this is a hard Unit 5
+/// requirement.
+ DateTime get expiresAt;/// STUN/TURN server URLs this credential is valid for.
+ List<String> get urls;
+/// Create a copy of TurnCredentials
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TurnCredentialsCopyWith<TurnCredentials> get copyWith => _$TurnCredentialsCopyWithImpl<TurnCredentials>(this as TurnCredentials, _$identity);
 
-  /// When this credential stops being valid (NFR Requirements Q5: 1
-  /// hour TTL). Proactive renewal before this is a hard Unit 5
-  /// requirement.
-  DateTime get expiresAt => throw _privateConstructorUsedError;
 
-  /// STUN/TURN server URLs this credential is valid for.
-  List<String> get urls => throw _privateConstructorUsedError;
 
-  /// Create a copy of TurnCredentials
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $TurnCredentialsCopyWith<TurnCredentials> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+bool operator ==(Object other) {
+  final _this = this as TurnCredentials;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TurnCredentials&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.credential, _this.credential) || other.credential == _this.credential)&&(identical(other.expiresAt, _this.expiresAt) || other.expiresAt == _this.expiresAt)&&const DeepCollectionEquality().equals(other.urls, _this.urls));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as TurnCredentials;
+  return Object.hash(runtimeType,_this.username,_this.credential,_this.expiresAt,const DeepCollectionEquality().hash(_this.urls));
+}
+
+@override
+String toString() {
+  final _this = this as TurnCredentials;
+  return 'TurnCredentials(username: ${_this.username}, credential: ${_this.credential}, expiresAt: ${_this.expiresAt}, urls: ${_this.urls})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $TurnCredentialsCopyWith<$Res> {
-  factory $TurnCredentialsCopyWith(
-    TurnCredentials value,
-    $Res Function(TurnCredentials) then,
-  ) = _$TurnCredentialsCopyWithImpl<$Res, TurnCredentials>;
-  @useResult
-  $Res call({
-    String username,
-    String credential,
-    DateTime expiresAt,
-    List<String> urls,
-  });
-}
+abstract mixin class $TurnCredentialsCopyWith<$Res>  {
+  factory $TurnCredentialsCopyWith(TurnCredentials value, $Res Function(TurnCredentials) _then) = _$TurnCredentialsCopyWithImpl;
+@useResult
+$Res call({
+ String username, String credential, DateTime expiresAt, List<String> urls
+});
 
+
+
+
+}
 /// @nodoc
-class _$TurnCredentialsCopyWithImpl<$Res, $Val extends TurnCredentials>
+class _$TurnCredentialsCopyWithImpl<$Res>
     implements $TurnCredentialsCopyWith<$Res> {
-  _$TurnCredentialsCopyWithImpl(this._value, this._then);
+  _$TurnCredentialsCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final TurnCredentials _self;
+  final $Res Function(TurnCredentials) _then;
 
-  /// Create a copy of TurnCredentials
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? username = null,
-    Object? credential = null,
-    Object? expiresAt = null,
-    Object? urls = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            username: null == username
-                ? _value.username
-                : username // ignore: cast_nullable_to_non_nullable
-                      as String,
-            credential: null == credential
-                ? _value.credential
-                : credential // ignore: cast_nullable_to_non_nullable
-                      as String,
-            expiresAt: null == expiresAt
-                ? _value.expiresAt
-                : expiresAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime,
-            urls: null == urls
-                ? _value.urls
-                : urls // ignore: cast_nullable_to_non_nullable
-                      as List<String>,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of TurnCredentials
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? username = null,Object? credential = null,Object? expiresAt = null,Object? urls = null,}) {
+  return _then(TurnCredentials(
+username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
+as String,credential: null == credential ? _self.credential : credential // ignore: cast_nullable_to_non_nullable
+as String,expiresAt: null == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
+as DateTime,urls: null == urls ? _self.urls : urls // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [TurnCredentials].
+extension TurnCredentialsPatterns on TurnCredentials {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TurnCredentials value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TurnCredentials() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TurnCredentials value)  $default,){
+final _that = this;
+switch (_that) {
+case _TurnCredentials():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TurnCredentials value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TurnCredentials() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String username,  String credential,  DateTime expiresAt,  List<String> urls)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TurnCredentials() when $default != null:
+return $default(_that.username,_that.credential,_that.expiresAt,_that.urls);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String username,  String credential,  DateTime expiresAt,  List<String> urls)  $default,) {final _that = this;
+switch (_that) {
+case _TurnCredentials():
+return $default(_that.username,_that.credential,_that.expiresAt,_that.urls);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String username,  String credential,  DateTime expiresAt,  List<String> urls)?  $default,) {final _that = this;
+switch (_that) {
+case _TurnCredentials() when $default != null:
+return $default(_that.username,_that.credential,_that.expiresAt,_that.urls);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$TurnCredentialsImplCopyWith<$Res>
-    implements $TurnCredentialsCopyWith<$Res> {
-  factory _$$TurnCredentialsImplCopyWith(
-    _$TurnCredentialsImpl value,
-    $Res Function(_$TurnCredentialsImpl) then,
-  ) = __$$TurnCredentialsImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String username,
-    String credential,
-    DateTime expiresAt,
-    List<String> urls,
-  });
+
+
+class _TurnCredentials implements TurnCredentials {
+  const _TurnCredentials({required this.username, required this.credential, required this.expiresAt, required  List<String> urls}): _urls = urls;
+  
+
+/// TURN REST username — the credential's unix-timestamp expiry, per
+/// the TURN REST API shared-secret scheme.
+@override final  String username;
+/// base64(HMAC-SHA1(sharedSecret, username)), computed server-side.
+@override final  String credential;
+/// When this credential stops being valid (NFR Requirements Q5: 1
+/// hour TTL). Proactive renewal before this is a hard Unit 5
+/// requirement.
+@override final  DateTime expiresAt;
+/// STUN/TURN server URLs this credential is valid for.
+ final  List<String> _urls;
+/// STUN/TURN server URLs this credential is valid for.
+@override List<String> get urls {
+  if (_urls is EqualUnmodifiableListView) return _urls;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_urls);
 }
 
-/// @nodoc
-class __$$TurnCredentialsImplCopyWithImpl<$Res>
-    extends _$TurnCredentialsCopyWithImpl<$Res, _$TurnCredentialsImpl>
-    implements _$$TurnCredentialsImplCopyWith<$Res> {
-  __$$TurnCredentialsImplCopyWithImpl(
-    _$TurnCredentialsImpl _value,
-    $Res Function(_$TurnCredentialsImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of TurnCredentials
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? username = null,
-    Object? credential = null,
-    Object? expiresAt = null,
-    Object? urls = null,
-  }) {
-    return _then(
-      _$TurnCredentialsImpl(
-        username: null == username
-            ? _value.username
-            : username // ignore: cast_nullable_to_non_nullable
-                  as String,
-        credential: null == credential
-            ? _value.credential
-            : credential // ignore: cast_nullable_to_non_nullable
-                  as String,
-        expiresAt: null == expiresAt
-            ? _value.expiresAt
-            : expiresAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        urls: null == urls
-            ? _value._urls
-            : urls // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-      ),
-    );
-  }
+/// Create a copy of TurnCredentials
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TurnCredentialsCopyWith<_TurnCredentials> get copyWith => __$TurnCredentialsCopyWithImpl<_TurnCredentials>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TurnCredentials&&(identical(other.username, username) || other.username == username)&&(identical(other.credential, credential) || other.credential == credential)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&const DeepCollectionEquality().equals(other.urls, _urls));
 }
 
-/// @nodoc
 
-class _$TurnCredentialsImpl implements _TurnCredentials {
-  const _$TurnCredentialsImpl({
-    required this.username,
-    required this.credential,
-    required this.expiresAt,
-    required final List<String> urls,
-  }) : _urls = urls;
+@override
+int get hashCode {
+    return Object.hash(runtimeType,username,credential,expiresAt,const DeepCollectionEquality().hash(_urls));
+}
 
-  /// TURN REST username — the credential's unix-timestamp expiry, per
-  /// the TURN REST API shared-secret scheme.
-  @override
-  final String username;
-
-  /// base64(HMAC-SHA1(sharedSecret, username)), computed server-side.
-  @override
-  final String credential;
-
-  /// When this credential stops being valid (NFR Requirements Q5: 1
-  /// hour TTL). Proactive renewal before this is a hard Unit 5
-  /// requirement.
-  @override
-  final DateTime expiresAt;
-
-  /// STUN/TURN server URLs this credential is valid for.
-  final List<String> _urls;
-
-  /// STUN/TURN server URLs this credential is valid for.
-  @override
-  List<String> get urls {
-    if (_urls is EqualUnmodifiableListView) return _urls;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_urls);
-  }
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'TurnCredentials(username: $username, credential: $credential, expiresAt: $expiresAt, urls: $urls)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$TurnCredentialsImpl &&
-            (identical(other.username, username) ||
-                other.username == username) &&
-            (identical(other.credential, credential) ||
-                other.credential == credential) &&
-            (identical(other.expiresAt, expiresAt) ||
-                other.expiresAt == expiresAt) &&
-            const DeepCollectionEquality().equals(other._urls, _urls));
-  }
-
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    username,
-    credential,
-    expiresAt,
-    const DeepCollectionEquality().hash(_urls),
-  );
-
-  /// Create a copy of TurnCredentials
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$TurnCredentialsImplCopyWith<_$TurnCredentialsImpl> get copyWith =>
-      __$$TurnCredentialsImplCopyWithImpl<_$TurnCredentialsImpl>(
-        this,
-        _$identity,
-      );
 }
 
-abstract class _TurnCredentials implements TurnCredentials {
-  const factory _TurnCredentials({
-    required final String username,
-    required final String credential,
-    required final DateTime expiresAt,
-    required final List<String> urls,
-  }) = _$TurnCredentialsImpl;
 
-  /// TURN REST username — the credential's unix-timestamp expiry, per
-  /// the TURN REST API shared-secret scheme.
-  @override
-  String get username;
-
-  /// base64(HMAC-SHA1(sharedSecret, username)), computed server-side.
-  @override
-  String get credential;
-
-  /// When this credential stops being valid (NFR Requirements Q5: 1
-  /// hour TTL). Proactive renewal before this is a hard Unit 5
-  /// requirement.
-  @override
-  DateTime get expiresAt;
-
-  /// STUN/TURN server URLs this credential is valid for.
-  @override
-  List<String> get urls;
-
-  /// Create a copy of TurnCredentials
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$TurnCredentialsImplCopyWith<_$TurnCredentialsImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$TurnCredentialsCopyWith<$Res> implements $TurnCredentialsCopyWith<$Res> {
+  factory _$TurnCredentialsCopyWith(_TurnCredentials value, $Res Function(_TurnCredentials) _then) = __$TurnCredentialsCopyWithImpl;
+@override @useResult
+$Res call({
+ String username, String credential, DateTime expiresAt, List<String> urls
+});
+
+
+
+
+}
+/// @nodoc
+class __$TurnCredentialsCopyWithImpl<$Res>
+    implements _$TurnCredentialsCopyWith<$Res> {
+  __$TurnCredentialsCopyWithImpl(this._self, this._then);
+
+  final _TurnCredentials _self;
+  final $Res Function(_TurnCredentials) _then;
+
+/// Create a copy of TurnCredentials
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? username = null,Object? credential = null,Object? expiresAt = null,Object? urls = null,}) {
+  return _then(_TurnCredentials(
+username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
+as String,credential: null == credential ? _self.credential : credential // ignore: cast_nullable_to_non_nullable
+as String,expiresAt: null == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
+as DateTime,urls: null == urls ? _self._urls : urls // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+
+}
+
+// dart format on

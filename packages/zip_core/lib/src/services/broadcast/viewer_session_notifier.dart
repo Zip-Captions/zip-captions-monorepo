@@ -168,7 +168,6 @@ class ViewerSessionNotifier extends _$ViewerSessionNotifier {
     final resources = _resources;
     _resources = null;
     if (resources == null) {
-      if (state is ViewerIdleState) return;
       _currentBroadcastId = null;
       _sessionName = null;
       _setState(const ViewerSessionState.idle());
@@ -420,6 +419,12 @@ class ViewerSessionNotifier extends _$ViewerSessionNotifier {
   /// `ViewerReconnectingState`, making Rule 3's cancellation structural
   /// (NFR Design Q2).
   void _setState(ViewerSessionState next) {
+    // `leave()` is the `onDispose` callback, so its final write happens after
+    // the element is marked disposed. Riverpod 3 throws for that
+    // (`UnmountedRefException`); the state being disposed is discarded
+    // anyway, so skip the write and keep the resource cleanup above
+    // (3.0 migration guide: guard `Ref` use past an async gap).
+    if (!ref.mounted) return;
     final resources = _resources;
     if (next is! ViewerReconnectingState) {
       resources?.windowTimer?.cancel();

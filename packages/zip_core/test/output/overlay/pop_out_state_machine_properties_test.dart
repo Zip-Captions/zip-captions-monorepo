@@ -169,8 +169,9 @@ void main() {
               );
               fake.flushMicrotasks();
             case _Action.elapse:
-              fake.elapse(const Duration(seconds: 3));
-              fake.flushMicrotasks();
+              fake
+                ..elapse(const Duration(seconds: 3))
+                ..flushMicrotasks();
           }
 
           // The declared variants only: nothing outside the shipped status

@@ -109,7 +109,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
       },
     );
 
-    final entries = entriesAsync.valueOrNull ?? const [];
+    final entries = entriesAsync.value ?? const [];
     final isPaused = sessionState.isPaused;
     final popOut = PopOutScope.of(context);
 
