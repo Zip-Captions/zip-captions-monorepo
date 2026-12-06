@@ -12,8 +12,9 @@ Config of record: `.agent/u11-completion-run-config.md` (where it and
 
 ## CURRENT
 
-**Status: HANDOFF — owner-interactive queue in progress; PR #53 open at `510538f`;
-iOS `0.1.0 (3)` DELIVERED to TestFlight; next: owner items below** (2026-12-06, 19:20Z)
+**Status: HANDOFF — owner-interactive queue in progress; PR #53 open at `61d46af`;
+**ALPHA 1 DECLARED (Android 2026-12-03 + iOS 2026-12-06)**; next: owner items below**
+(2026-12-06, 19:45Z)
 
 - **Milestone:** none left for the run. M-A..M-F complete; M-E's CI_GREEN gate carries
   one recorded blocker (below).
@@ -31,12 +32,15 @@ iOS `0.1.0 (3)` DELIVERED to TestFlight; next: owner items below** (2026-12-06, 
   #58 (chime triage), #59 **high-priority** (MVP policy: sherpa-onnx local models
   primary on iOS AND Android, device recognition fallback only — supersedes the Phase 1
   Unit 7 default and Unit 10 Amendment 03; needs a design discussion).
-- **Next action (owner), in order:** (1) TestFlight verification — build 3 visible to
-  "Internal Alpha" and NO "Missing Compliance" badge (checklist 1D row 5); (2) record
-  the formal IOS-05 gate session on the physical iPhone (informal test passed
-  2026-12-06: captioning worked after Enable Dictation + English (Canada) keyboard;
-  Alpha 1 remains UNDECLARED until the formal record); (3) re-run the macOS job from the
-  Actions UI; (4) #58/#59 triage; (5) the merge decision. A fresh session with the
+- **IOS-05 gate: PASSED and RECORDED 2026-12-06** (owner session, Part 4 tester script,
+  recorded verbatim-factual in `evidence/alpha1-ios-gate.md`): iPhone 11 Pro,
+  iOS 16.3.1; TestFlight `0.1.0 (3)` only; recognised text on screen; History row
+  6 segments; no SnackBar/toast; no "Missing Compliance" badge (1D row 5 verified);
+  app's own flows only. **Alpha 1 is declared for both platforms** (Android gate row 19
+  2026-12-03; iOS gate this session). Pre-26 iOS used the designed dictation +
+  en-CA-keyboard path (BR-U10-46) — motivation noted on #59.
+- **Next action (owner), in order:** (1) re-run the macOS job from the
+  Actions UI; (2) #58/#59 triage; (3) the merge decision. A fresh session with the
   trigger phrase will find COMPLETED only once the owner records the merge; until then
   this block is the state. Note: release iOS cannot be driven from this host (no adb
   equivalent; `devicectl` showed the device unavailable and `log stream --device` is
@@ -72,10 +76,11 @@ iOS `0.1.0 (3)` DELIVERED to TestFlight; next: owner items below** (2026-12-06, 
      exemption of the gotrue transitive `dart_jsonwebtoken`+`pointycastle` JWT path
      stands; `ITSAppUsesNonExemptEncryption=false` stays. The only remainder is the
      routine Part 1 D first-upload confirmation (no "Missing Compliance" in TestFlight).
-  5. **Pending (always owner-side):** formal iOS physical-iPhone gate (IOS-05) —
-     informal pass 2026-12-06, formal record outstanding; checklist 1D row 5 (no
-     "Missing Compliance" badge); merge decision. **Alpha 1 remains UNDECLARED.**
-     Part 1 D rows 1–4 and Part 3 delivery are DONE (see Progress above).
+  5. **RESOLVED — owner-side gates DONE 2026-12-06:** iOS physical-iPhone gate
+     (IOS-05) passed and recorded (`evidence/alpha1-ios-gate.md`); checklist 1D row 5
+     verified (no "Missing Compliance" badge); Part 1 D rows 1–4 and Part 3 delivery
+     complete. **Alpha 1 DECLARED for both platforms.** Only the merge decision and the
+     macOS CI re-run remain owner-side.
 - **Owner answers on file (do not re-ask):** F1 `TEAM_ID = 6RFWZWPM8H` (committed by
   the run); F3 "answer accurately" (config Owner-answered decisions 2 — executed, with
   the ratification row above); quiet room tonight; Pixel 6 attached, swipe-unlock.
@@ -83,10 +88,9 @@ iOS `0.1.0 (3)` DELIVERED to TestFlight; next: owner items below** (2026-12-06, 
   screen_off_timeout 1800000, airplane off, stayon false, home screen, store provenance
   intact). iPhone 17 Simulator booted then shut down (found state). No zip_broadcast
   processes left. `caffeinate` for the run session stopped at handoff.
-- **Last updated:** 2026-12-06T19:20Z, at owner-interactive session close (Part 3
-  delivered as `0.1.0 (3)`; issues #54–#59; IOS-05 formal gate outstanding).
-  Pixel 6 state unchanged from the 2026-12-03 restore; iPhone carries the TestFlight
-  build 3 and works (owner).
+- **Last updated:** 2026-12-06T19:45Z — IOS-05 gate PASSED and recorded;
+  **Alpha 1 declared for both platforms**. Pixel 6 state unchanged from the 2026-12-03
+  restore; iPhone carries the TestFlight build 3 and works (owner).
 
 ## Milestones
 

@@ -41,7 +41,7 @@ Remaining 1D rows are yours:
 - [x] Done 2026-12-03. Create the App Store Connect app record and select that bundle ID. (A prior App Store Connect record held the name "Zip Captions" and could not be deleted — it had a build and a cancelled-in-review submission; it was renamed "Zip Captions (retired 2026-12)" to free the name. The new record's General information shows the bundle ID `app.zipcaptions.captions`.)
 - [x] Done 2026-12-03. Create a TestFlight internal testing group and add yourself. (Group "Internal Alpha", two testers.)
 - [x] Done 2026-12-03. In Xcode on your Mac, sign in with your Apple account so Automatic signing can use your team. (Confirmed in Xcode > Settings > Accounts: "Solutions Zip" team shows with no warning; the Apple Development certificate is created by Xcode on demand at first archive, do not hunt for one.)
-- [ ] Confirm the export-compliance answer took: at the first upload, the build must not show "Missing Compliance" in TestFlight (the key above should make this automatic; the determination was made per NFR-U11-IOS-04 on 2026-12-03 and the gotrue JWT exemption RATIFIED by James Petersen on 2026-12-03 — see `../evidence/group-f-ios-prep.md`).
+- [x] Done 2026-12-06, verified on TestFlight build `0.1.0 (3)`: no "Missing Compliance" badge and no warnings of any kind (owner report, recorded in `../evidence/alpha1-ios-gate.md`). Confirm the export-compliance answer took: at the first upload, the build must not show "Missing Compliance" in TestFlight (the key above should make this automatic; the determination was made per NFR-U11-IOS-04 on 2026-12-03 and the gotrue JWT exemption RATIFIED by James Petersen on 2026-12-03 — see `../evidence/group-f-ios-prep.md`).
 
 ---
 
@@ -75,7 +75,7 @@ Steps 1 to 5 as above. Then:
 8. In App Store Connect, answer export compliance for the build (pre-staged: with `ITSAppUsesNonExemptEncryption` in the build this should already be answered — verify rather than answer), then add it to the internal group.
 9. Add a row to `release-log.md`.
 
-**Status 2026-12-06 (owner-interactive session):** steps 6–9 executed for `0.1.0 (3)`. Build 2 was rejected at delivery (ITMS-90683, missing camera purpose string — fixed by `NSCameraUsageDescription` in `510538f`); build 3 delivered with only the iOS 26 SDK FYI (issue #54). The owner ran the archive and Distribute personally (P-03 honoured — no signing in agent shells). Step 9 done (`release-log.md` row). **Remaining:** step 8 verification — no "Missing Compliance" badge on build 3 in TestFlight and availability to the "Internal Alpha" group — and the physical-iPhone IOS-05 gate session (informal owner test passed 2026-12-06).
+**Status 2026-12-06 (owner-interactive session):** steps 6–9 executed for `0.1.0 (3)`. Build 2 was rejected at delivery (ITMS-90683, missing camera purpose string — fixed by `NSCameraUsageDescription` in `510538f`); build 3 delivered with only the iOS 26 SDK FYI (issue #54). The owner ran the archive and Distribute personally (P-03 honoured — no signing in agent shells). Step 9 done (`release-log.md` row). Step 8 VERIFIED 2026-12-06: build visible to "Internal Alpha", no "Missing Compliance" badge. The physical-iPhone **IOS-05 gate session PASSED** on 2026-12-06 (owner, iPhone 11 Pro, iOS 16.3.1 — `../evidence/alpha1-ios-gate.md`); **Alpha 1 is declared for both platforms.** Part 3 is complete end to end.
 
 ## Part 4. Tester script (both platforms)
 
