@@ -2,7 +2,7 @@
 
 > How we work. For humans and AI agents alike.
 
-**Last Updated:** 2026-03-26
+**Last Updated:** 2026-12-07
 
 ---
 
@@ -49,12 +49,12 @@ Because the assistant has no device access, anything requiring a physical device
 
 The assistant is opt-in. It acts only when a human puts work in front of it with a label, and it never scans the whole backlog looking for work to do.
 
-| Label | On | What the assistant does |
-|---|---|---|
-| `oh-review` | A pull request | Posts one review comment on that PR |
-| `oh-scope` | An issue | Posts one comment judging whether the issue is fully scoped and actionable |
+| Label | On | What the assistant does | Status |
+|---|---|---|---|
+| `oh-review` | A pull request | Posts one review comment on that PR | **Live** |
+| `oh-scope` | An issue | Posts one comment judging whether the issue is fully scoped and actionable | **Not deployed** |
 
-There is also a weekly documentation drift audit that files a single issue when public-facing docs contradict the code. It does not edit docs; a human decides what to change.
+A weekly documentation drift audit was also designed, to file a single issue when public-facing docs contradict the code without editing them. **Not deployed.** Today exactly one lane is live, `oh-review`; the reason and the full lane list are in `.agent/openhands-factory.md`.
 
 **A review is a comment, never an approval.** The assistant authenticates as the owner's account, and a pull request author cannot approve their own pull request. So its verdict is always published as a comment. This is deliberate: it keeps the human review gate real rather than letting automation stand in for it.
 
@@ -269,7 +269,7 @@ Automated tests against staging Supabase. Invest in this when Phase 2 (broadcast
 
 ---
 
-## 10. Merge Requirements
+## 10. Merge Requirements (the `develop` Ruleset)
 
 `develop` is protected by a repository ruleset. The settings currently in force:
 
@@ -298,6 +298,9 @@ Consequences to keep in mind:
 - **`docs/BRANCH_PROTECTION.md` describes classic branch protection rules and states that
   one approval is required.** The live configuration is a *ruleset* with zero required
   approvals. Treat the ruleset as the source of truth, and reconcile that document.
+- **This section describes `develop` only.** `main` has its own ruleset with **one** required
+  approving review. The zero-approval statement above must never be generalised to
+  repository-wide policy.
 
 If you want the approval gate to be real, the change is to raise
 `required_approving_review_count` on the `develop` ruleset. Because an author cannot

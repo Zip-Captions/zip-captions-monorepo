@@ -33,8 +33,9 @@ when a human puts something in front of it with a label.
 A weekly documentation drift audit was also designed, to file a single issue when
 public-facing docs contradict the code. **Not deployed**; it never edits docs in any case.
 
-Both labels live on issues **and** pull requests, which is why an issue-lane scanner
-must exclude pull requests. Neither label is a merge gate.
+Each label is scoped to the target in its row above: `oh-review` acts on pull requests,
+`oh-scope` acts on issues. An issue-lane scanner must therefore exclude pull requests, so
+a pull request never enters the issue lane by accident. Neither label is a merge gate.
 
 ## A review is a comment, never an approval
 

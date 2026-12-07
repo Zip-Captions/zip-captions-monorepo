@@ -11,7 +11,7 @@ Utility scripts for development workflow tasks.
 ./scripts/install-hooks.sh
 ```
 
-Branching workflow lives in `CONTRIBUTING.md` Section 2. There are no worktree
+Branching workflow lives in `CONTRIBUTING.md` Section 3. There are no worktree
 helpers: this project works one branch at a time in the main checkout.
 
 ## Adding Scripts

@@ -122,12 +122,18 @@ A separate OpenHands deployment runs scheduled automations against this reposito
 Flutter, Dart or Melos toolchain and no device or emulator access, so it cannot run the
 test gates. Its output is always a comment or an issue, never a commit.
 
+Today exactly **one** of the lanes below is live, `oh-review`. The `oh-scope` lane and a
+documentation drift audit are designed but **not deployed**, so they are intent, not
+behaviour you can wait on. The factory's one-live-instance-per-station-template rule and
+the existing `sonduit` factory are why; the reason is spelled out in
+`.agent/openhands-factory.md`.
+
 It is opt-in and label-driven — it never scans the backlog for work:
 
-| Label | Put it on | What happens |
-|---|---|---|
-| `oh-review` | A pull request | One review **comment** on that PR |
-| `oh-scope` | An issue | One comment judging whether the issue is fully scoped |
+| Label | Put it on | What happens | Status |
+|---|---|---|---|
+| `oh-review` | A pull request | One review **comment** on that PR | **Live** |
+| `oh-scope` | An issue | One comment judging whether the issue is fully scoped | **Not deployed** |
 
 A review from it is a comment, never an approval. It authenticates as the repository
 owner, and an author cannot approve their own pull request. Keep that true for any
