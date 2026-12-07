@@ -64,13 +64,21 @@ authority here, not the generic prompt.
 | Post review comments and issue comments | Yes |
 | File issues (documentation drift reports) | Yes (station not deployed yet) |
 | Edit the issue body or title | **No** |
-| Add or remove labels | **No** |
+| Remove the `oh-review` label | Yes (it closes the review it completed) |
+| Add a label | **No** |
 | Edit files, commit, push | **No** |
 | Open a pull request | **No** |
 | Approve or merge | **No** |
 
-Labels are added and removed by humans only. If the assistant's scoping note is wrong,
-fix the note or the issue by hand; do not expect the label to change on its own.
+A human adds `oh-review` to ask for a review. The assistant removes it once the review
+that head asked for has actually been published, so the label means "a review is wanted
+here" and nothing more. It never adds a label, and it never removes one for a review it
+did not complete.
+
+If the assistant's scoping note is wrong, fix the note or the issue by hand. To ask for
+another review of a head it has already reviewed, comment on the pull request asking for
+one (for example `@jptrsn review again`); a head that has already been reviewed is
+otherwise left alone, deliberately.
 
 ## Interaction rules for Claude Code sessions
 
