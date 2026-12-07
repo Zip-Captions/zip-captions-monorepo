@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Java (Android SDK)
         uses: actions/setup-java@v6.3.0
@@ -72,7 +72,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Flutter SDK
         uses: subosito/flutter-action@v2.23.0
@@ -107,7 +107,7 @@ jobs:
         package: [zip_broadcast]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Flutter SDK
         uses: subosito/flutter-action@v2.23.0
@@ -142,7 +142,7 @@ jobs:
         package: [zip_broadcast]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7.0.1
 
       - name: Install Linux build dependencies
         run: |
@@ -182,7 +182,7 @@ jobs:
         package: [zip_broadcast]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Flutter SDK
         uses: subosito/flutter-action@v2.23.0
