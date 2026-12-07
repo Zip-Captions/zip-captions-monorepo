@@ -92,17 +92,14 @@ void main() {
       );
     });
 
-    testWidgets('toggle is off when device has no screen lock', (tester) async {
+    testWidgets('a stored choice can still be turned off', (tester) async {
       await _pump(tester, deviceSecured: false, captureEnabled: true);
 
       final toggle = tester.widget<SwitchListTile>(
         find.widgetWithText(SwitchListTile, 'Save transcripts'),
       );
-      expect(
-        toggle.value,
-        isFalse,
-        reason: 'value is always false when device is not secured',
-      );
+      expect(toggle.value, isTrue);
+      expect(toggle.onChanged, isNotNull);
     });
 
     testWidgets('shows explanation subtitle when device has no screen lock', (

@@ -17,7 +17,7 @@
 
 ## Device security
 
-The transcript writer in `zip_core` saves only when the device reports authentication (`deviceSecuredProvider`, moved from Zip Captions). This enforces the `AGENTS.md` constraint in both apps; Zip Captions previously only disabled the Settings switch. The check runs again before each session and resume, and when the app regains focus. One writer lasts the session: it holds speech while a check runs, ignores it while unsecured, and keeps one timeline. Linux cannot be checked, so it does not save; on Windows the check requires Windows Hello.
+The transcript writer in `zip_core` saves only when the device reports authentication (`deviceSecuredProvider`, moved from Zip Captions). This enforces the `AGENTS.md` constraint in both apps; Zip Captions previously only disabled the Settings switch. The check runs again before each session and resume, and when the app regains focus. One writer lasts the session: it holds speech while a check runs, ignores it while unsecured, and keeps one timeline. Writes still queued wait for the check and are dropped if it fails. Screens and navigation use the last answer. In both apps, a stored Save Transcripts choice can always be turned off. Linux cannot be checked, so it does not save; on Windows the check requires Windows Hello.
 
 ## Harness lessons
 

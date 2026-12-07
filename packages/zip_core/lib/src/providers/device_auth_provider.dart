@@ -12,11 +12,12 @@ final deviceSecuredProvider = FutureProvider<bool>(
 );
 
 /// Whether transcripts are saved: Save Transcripts is on and the device is
-/// secured. False while the device check is still running.
+/// secured, going by the last answer. For what the app shows and where it goes;
+/// the writer is stricter and stores nothing while a new check runs.
 final transcriptSavingActiveProvider = Provider<bool>((ref) {
   final captureEnabled = ref.watch(
     transcriptSettingsNotifierProvider.select((s) => s.captureEnabled),
   );
   final secured = ref.watch(deviceSecuredProvider);
-  return captureEnabled && !secured.isLoading && (secured.value ?? false);
+  return captureEnabled && (secured.value ?? false);
 });

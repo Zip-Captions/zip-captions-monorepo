@@ -58,7 +58,6 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
   String? _sessionId;
   DateTime? _sessionStartAt;
   int? _sessionStartMs;
-  int _totalSegmentCount = 0;
   // The repository row of the current session: null until the first segment
   // asks for it (Q-2). Its `created` flag turns true only when the create step
   // succeeds, so a failed create is never reported as saved. Each session has
@@ -69,6 +68,10 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
   bool? _deviceSecured = true;
   // Results recognised during a check, each with the time it arrived.
   final _held = <(SttResultEvent, int)>[];
+  // Completes when the running check answers; queued speech writes wait on it.
+  Completer<void>? _check;
+  // Counts "unsecured" answers: a speech write queued before one is dropped.
+  int _refusals = 0;
 
   // The one chain of writes for a session: the lazy create, every save,
   // every merge and the finalise. Each step is stamped with the chain length
@@ -90,12 +93,18 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
   String get targetId => _targetIdValue;
 
   /// Tells the writer whether the device may store transcripts: true saves,
-  /// false ignores what is recognised, and null (a check is running) holds it
-  /// until the answer arrives. The session's timeline and segment count carry
-  /// on throughout.
+  /// false ignores what is recognised and drops writes not yet started, and
+  /// null (a check is running) holds both until the answer arrives. The
+  /// session's timeline and segment count carry on throughout.
   void setDeviceSecured({required bool? secured}) {
     _deviceSecured = secured;
-    if (secured == null) return;
+    if (secured == null) {
+      _check ??= Completer<void>();
+      return;
+    }
+    if (!secured) _refuseQueuedWrites();
+    _check?.complete();
+    _check = null;
     final held = List.of(_held);
     _held.clear();
     if (secured) {
@@ -107,6 +116,30 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
       _lastFinalBySource.clear();
       _pendingStartBySource.clear();
     }
+  }
+
+  void _refuseQueuedWrites() {
+    _refusals++;
+    // A row whose create has not started never will be: ask again later.
+    if (!(_row?.createStarted ?? true)) _row = null;
+  }
+
+  /// Queues a write of recognised speech. It waits while a check runs, and
+  /// [onDropped] runs instead if the device turns out to be unsecured.
+  void _appendSpeechWrite(
+    Future<void> Function() write, {
+    void Function()? onDropped,
+  }) {
+    final refusals = _refusals;
+    _appendWrite(() async {
+      // Only await when checking: a write must otherwise start at once.
+      if (_check case final check?) await check.future;
+      if (_refusals != refusals) {
+        onDropped?.call();
+        return;
+      }
+      await write();
+    });
   }
 
   void _handleResult(SttResultEvent event, int at) {
@@ -155,14 +188,12 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
     final durationMs = _sessionStartMs == null
         ? 0
         : _now().millisecondsSinceEpoch - _sessionStartMs!;
-    final segmentCount = _totalSegmentCount;
     _lastFinalBySource.clear();
     _pendingStartBySource.clear();
     _held.clear();
     _sessionId = null;
     _sessionStartAt = null;
     _sessionStartMs = null;
-    _totalSegmentCount = 0;
     _row = null;
     if (row == null) {
       // Q-2: nothing was ever saved, so there is no row to finalize.
@@ -173,7 +204,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
     }
     _log.fine(
       'finalizeCurrentSession: sessionId=$sessionId'
-      ' durationMs=$durationMs segmentCount=$segmentCount',
+      ' durationMs=$durationMs segmentCount=${row.segments}',
     );
     // Appended to the chain (Q-2, Step 29b): the finalise runs after every
     // save still in flight, and awaiting the chain means the caller's await
@@ -183,7 +214,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
       await _repository.finalizeSession(
         sessionId,
         durationMs: durationMs,
-        segmentCount: segmentCount,
+        segmentCount: row.segments,
       );
     });
     await _writes;
@@ -195,13 +226,18 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
 
   @override
   void dispose() {
+    // No answer can arrive any more, so nothing still waiting is written.
+    if (_check case final check?) {
+      _refuseQueuedWrites();
+      check.complete();
+      _check = null;
+    }
     _lastFinalBySource.clear();
     _pendingStartBySource.clear();
     _held.clear();
     _sessionId = null;
     _sessionStartAt = null;
     _sessionStartMs = null;
-    _totalSegmentCount = 0;
     _row = null;
   }
 
@@ -245,7 +281,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
       // A merge always follows a segment that already asked for the row.
       final sessionId = _sessionId!;
       final row = _row;
-      _appendWrite(() async {
+      _appendSpeechWrite(() async {
         // No row, no segment: the foreign key would reject it.
         if (row == null || !row.created) return;
         await _repository.saveSegment(sessionId, merged);
@@ -263,7 +299,6 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
         endTimeMs: now - sessionStart,
       );
       _lastFinalBySource[sourceId] = segment;
-      _totalSegmentCount++;
       _log.fine(
         'saveSegment (new): sessionId=$_sessionId'
         ' segmentId=${segment.segmentId}',
@@ -279,11 +314,16 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
   void _saveNewSegment(TranscriptSegment segment) {
     final sessionId = _sessionId!;
     final existing = _row;
+    final row = _row ??= _RowMark();
+    row.segments++;
+    void save() => _appendSpeechWrite(
+      () => _saveAndMark(row, sessionId, segment),
+      onDropped: () => row.segments--,
+    );
     if (existing != null) {
-      _appendWrite(() => _saveAndMark(existing, sessionId, segment));
+      save();
       return;
     }
-    final row = _row = _RowMark();
     final startedAt = _sessionStartAt ?? _now();
     // The create and its save are two steps, so the save starts only once
     // the create has completed, in that order, and nothing else can slip
@@ -291,14 +331,15 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
     // it is not retried. Without it no segment is written (the foreign key
     // would reject every one), the session is reported as not saved and it
     // is not finalised. A failed write still never blocks the ones after it.
-    _appendWrite(() async {
+    _appendSpeechWrite(() async {
+      row.createStarted = true;
       await _repository.createSession(sessionId, startedAt);
       row.created = true;
     });
     // A merge cannot precede the first save of the same segment, and the
     // save is appended after the create in the same turn, so this save runs
     // after the create completes.
-    _appendWrite(() => _saveAndMark(row, sessionId, segment));
+    save();
   }
 
   /// Saves [segment] and, only when the repository accepts it, records that
@@ -388,7 +429,6 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
         _lastFinalBySource.clear();
         _pendingStartBySource.clear();
         _held.clear();
-        _totalSegmentCount = 0;
         _row = null;
         _log.fine(
           'session started: sessionId=${state.sessionId}',
@@ -402,7 +442,6 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
         _lastFinalBySource.clear();
         _pendingStartBySource.clear();
         _held.clear();
-        _totalSegmentCount = 0;
         _row = null;
       case PausedState() || ReconnectingState():
         break;
@@ -424,7 +463,6 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
       _sessionId = null;
       _sessionStartAt = null;
       _sessionStartMs = null;
-      _totalSegmentCount = 0;
       return;
     }
     final durationMs = _sessionStartMs == null
@@ -432,16 +470,15 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
         : _now().millisecondsSinceEpoch - _sessionStartMs!;
     _log.fine(
       'finalizeSession: sessionId=$_sessionId'
-      ' durationMs=$durationMs segmentCount=$_totalSegmentCount',
+      ' durationMs=$durationMs segmentCount=${row.segments}',
     );
     final sessionId = _sessionId!;
-    final segmentCount = _totalSegmentCount;
     _appendWrite(() async {
       if (!row.created) return;
       await _repository.finalizeSession(
         sessionId,
         durationMs: durationMs,
-        segmentCount: segmentCount,
+        segmentCount: row.segments,
       );
     });
     _lastFinalBySource.clear();
@@ -450,7 +487,6 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
     _sessionId = null;
     _sessionStartAt = null;
     _sessionStartMs = null;
-    _totalSegmentCount = 0;
     _row = null;
   }
 }
@@ -458,6 +494,12 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
 /// What one session's repository writes have achieved so far. Mutable, and
 /// shared by the steps queued for that session.
 class _RowMark {
+  /// Whether the create step has been handed to the repository.
+  bool createStarted = false;
+
+  /// Segments saved or waiting to be saved.
+  int segments = 0;
+
   /// Whether the create step succeeded.
   bool created = false;
 

@@ -72,8 +72,43 @@ void main() {
     expect(await saved(), isEmpty);
   });
 
+  test('queued writes are dropped when unsecured', () async {
+    say('one', atSecond: 10);
+    say('two', atSecond: 20);
+    writer
+      ..setDeviceSecured(secured: null)
+      ..setDeviceSecured(secured: false);
+
+    // The create had already started; neither save had.
+    expect(await saved(), isEmpty);
+    expect((await repo.getSessions()).single.segmentCount, 0);
+  });
+
+  test('queued writes wait for a check, then run', () async {
+    say('one', atSecond: 10);
+    writer.setDeviceSecured(secured: null);
+    await pumpEventQueue();
+    expect(await repo.getSegments('s'), isEmpty);
+    writer.setDeviceSecured(secured: true);
+
+    expect(await saved(), [('one', 10000)]);
+  });
+
+  test('a row dropped before it was created is asked for again', () async {
+    writer.setDeviceSecured(secured: null);
+    say('held', atSecond: 10);
+    writer
+      ..setDeviceSecured(secured: true)
+      ..setDeviceSecured(secured: false)
+      ..setDeviceSecured(secured: true);
+    say('after', atSecond: 20);
+
+    expect(await saved(), contains(('after', 20000)));
+  });
+
   test('the timeline and count carry on across a gap', () async {
     say('before', atSecond: 10);
+    await pumpEventQueue();
     writer.setDeviceSecured(secured: false);
     say('unsecured', atSecond: 11);
     writer.setDeviceSecured(secured: true);

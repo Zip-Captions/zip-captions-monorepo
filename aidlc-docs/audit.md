@@ -5281,3 +5281,11 @@ Awaiting the owner's approval of the record.
 - Unit tests for all three packages and 40 desktop tests on macOS pass.
 
 **Context**: Branch `feature/automated-test-suite`.
+
+## Unit 14 Tier A: PR #69 review fixes on c348294
+**Timestamp**: 2026-12-07T19:50:02Z
+**User Input**: "check"
+**AI Response**: Fixed the open CodeRabbit and OpenHands findings: queued speech writes wait for a running device check and are dropped if it fails; recording screens decide by the last device answer; the Zip Captions Save Transcripts switch can be turned off on an unsecured device. Linux wording unchanged (local_auth has no Linux implementation).
+**Context**: Construction, Unit 14
+
+---

@@ -198,8 +198,9 @@ class _TranscriptToggle extends StatelessWidget {
               'Requires a screen lock (PIN, pattern, or biometrics) '
               'to protect stored data.',
             ),
-      value: enabled && secured,
-      onChanged: secured ? onChanged : null,
+      // The stored choice, which can always be turned off.
+      value: enabled,
+      onChanged: secured || enabled ? onChanged : null,
     );
   }
 }
