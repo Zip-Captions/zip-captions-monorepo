@@ -9,10 +9,8 @@ reviews:
   poem: false
   review_status: true
   path_filters:
-    - "!ai-dlc/**"
     - "!aidlc-docs/**"
     - "!aidlc-project-rules/**"
-    - "!.aidlc-rule-details/**"
     - "!**/Flutter/*.xcconfig"
     - "!**/Flutter/GeneratedPluginRegistrant.*"
     - "!**/flutter/generated_plugin_registrant.*"

@@ -172,9 +172,7 @@ zip-captions-monorepo/
   scripts/                     # Developer utility scripts (git hooks, etc.)
   stories/                     # Optional archive of feature definitions
   test-fixtures/               # Shared test data
-  ai-dlc/                      # AI-DLC workflow (git submodule)
-  .aidlc-rule-details/         # Symlink to ai-dlc rule details (used by agents)
-  .clinerules/                 # AI-DLC rules for Roo Code / Cline
+  aidlc-project-rules/         # AI-DLC approach and project rules
   aidlc-docs/                  # AI-DLC generated artifacts (gitignored by default)
   .github/
     pull_request_template.md

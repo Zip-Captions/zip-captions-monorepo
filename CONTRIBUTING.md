@@ -92,41 +92,11 @@ A unit can begin construction if all its dependencies are **fully defined** — 
 
 ---
 
-## 3. Submodule Maintenance
+## 3. AI-DLC Reference
 
-The `ai-dlc/` directory is a git submodule tracking [awslabs/aidlc-workflows](https://github.com/awslabs/aidlc-workflows). Keep it up to date so that AI-DLC rules and templates reflect the latest upstream changes.
+The method is [AI-DLC 2.0](https://github.com/awslabs/aidlc-workflows), read as documentation from the `ai-dlc` library on the docs-mcp server. Nothing is installed or vendored apart from the project rules. See `aidlc-project-rules/approach.md`.
 
-### Updating the Submodule
-
-From the monorepo root:
-
-```bash
-git submodule update --remote ai-dlc
-```
-
-If the submodule pointer changed, commit the update:
-
-```bash
-git add ai-dlc
-git commit -m "chore: update ai-dlc submodule to latest"
-```
-
-### When to Update
-
-- **Before starting a new AI-DLC inception session** — ensures you are working with the latest workflow rules
-- **After cloning or pulling** — run `git submodule update --init` to initialize or sync the submodule
-- **Periodically** — check for upstream updates at least once per development cycle
-
-### Troubleshooting
-
-If the submodule directory is empty after a clone:
-
-```bash
-git submodule init
-git submodule update
-```
-
-If you see a detached HEAD warning inside `ai-dlc/`, that is normal — submodules pin to a specific commit.
+Refreshing the docs-mcp library changes the method that agents follow, so review upstream changes when you refresh it.
 
 ---
 

@@ -1,41 +1,20 @@
 # Session Protocol — Project Override
 
-**Purpose**: Reduce token overhead at session start by suppressing unnecessary startup
-loads and deferring common rule files until they are actually needed.
-
-**Overrides**: `common/session-continuity.md`, `common/welcome-message.md`
-**Augments**: Startup loading mandated by `core-workflow.md`
+**Purpose**: Reduce token overhead at session start by loading documentation only when
+it is needed.
 
 ---
 
-## Rule 1: Welcome Message Suppression
+## Rule 1: Lean Session Resume
 
-When `aidlc-docs/aidlc-state.md` exists and contains at least one completed stage,
-**skip** loading `common/welcome-message.md`. This session is a continuation of an
-existing workflow, not a new start.
-
----
-
-## Rule 2: Lean Session Resume
-
-When `aidlc-state.md` exists and shows a specific in-progress unit and stage, replace
-the full mandatory common file battery with the following:
+When `aidlc-state.md` exists and shows a specific in-progress unit and stage:
 
 **Load immediately:**
 - `aidlc-docs/aidlc-state.md`
 - The current unit's handoff summaries (see `construction/stage-handoff.md`)
-- The current stage's rule file from `.aidlc-rule-details/construction/`
+- The current stage's documentation page (see `../approach.md`)
 
-**Load on demand — defer until the situation requires it:**
-
-| File | Load when |
-|---|---|
-| `common/process-overview.md` | User asks about overall workflow structure |
-| `common/question-format-guide.md` | About to ask structured questions |
-| `common/terminology.md` | A term is ambiguous in context |
-| `common/error-handling.md` | An error or unexpected state occurs |
-| `common/workflow-changes.md` | A workflow change or stage skip is requested |
-| `common/ascii-diagram-standards.md` | About to create a diagram |
+Load other AI-DLC pages only when the situation requires them.
 
 **Load when the current stage makes them applicable:**
 - Extension rule files (security-baseline, property-based-testing) — load at the first
@@ -44,7 +23,7 @@ the full mandatory common file battery with the following:
 
 ---
 
-## Rule 3: Vault-First Codebase Orientation
+## Rule 2: Vault-First Codebase Orientation
 
 Before reading any source file or `docs/` document to understand a component:
 

@@ -4,7 +4,7 @@
 transition with compact handoff summaries (target: 30–50 lines each). This reduces
 per-stage working document overhead from ~1,000+ lines to ~150 lines.
 
-**Augments**: All Construction stage rule files (Functional Design, NFR Requirements,
+**Augments**: All Construction stages (Functional Design, NFR Requirements,
 NFR Design, Infrastructure Design, Code Generation)
 
 ---
