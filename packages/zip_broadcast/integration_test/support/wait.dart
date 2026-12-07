@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -25,24 +26,26 @@ Future<void> waitForFinder(WidgetTester tester, Finder finder) => waitFor(
   () => finder.evaluate().isNotEmpty,
 );
 
-/// Waits until the first match of [finder] has stopped moving, so that a tap
-/// cannot land during a page transition or a scroll.
-Future<void> waitUntilStill(WidgetTester tester, Finder finder) async {
+/// Scrolls the first match of [finder] into view until it has stayed in one
+/// place for several frames, so that a tap cannot land during a page transition
+/// or after late content has pushed the widget off screen.
+Future<void> scrollUntilStill(WidgetTester tester, Finder finder) async {
   Offset? last;
+  var stillFrames = 0;
   await waitFor(tester, 'a still ${finder.describeMatch(Plurality.one)}', () {
     if (finder.evaluate().isEmpty) return false;
+    unawaited(tester.ensureVisible(finder.first));
     final now = tester.getCenter(finder.first);
-    final still = now == last;
+    stillFrames = now == last ? stillFrames + 1 : 0;
     last = now;
-    return still;
+    return stillFrames >= 5;
   });
 }
 
 /// Waits for [finder], scrolls it into view and taps it.
 Future<void> tapOn(WidgetTester tester, Finder finder) async {
   await waitForFinder(tester, finder);
-  await tester.ensureVisible(finder.first);
-  await waitUntilStill(tester, finder);
+  await scrollUntilStill(tester, finder);
   await tester.tap(finder.first);
   await tester.pump(const Duration(milliseconds: 300));
 }

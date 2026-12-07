@@ -5196,3 +5196,17 @@ Awaiting the owner's approval of the record.
 **AI Response** (Sonnet): recorded the approval. Committing, pushing and opening the pull request to `develop`.
 
 **Context**: Branch `feature/automated-test-suite`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: desktop CI failures on PR 69 fixed
+**Timestamp**: 2026-12-07T04:19:30Z
+**User Input** (James Petersen, verbatim): "pr 69 is blocked"; "yes, switch branches, and continue"
+
+**AI Response** (Sonnet):
+- The navigation drawer overflowed in short windows; it now scrolls. Added `zb_nav_drawer_test.dart`.
+- The test helper `tapOn` tapped before late content settled; it now scrolls until the target stays still.
+- 39 desktop tests pass on macOS, both at the committed window sizes and with the wide window at CI height. NAV-3 passes at the Linux CI height. `flutter analyze` and `flutter test` pass for zip_broadcast.
+- Commit and push await the owner.
+
+**Context**: Branch `feature/automated-test-suite`, uncommitted.
