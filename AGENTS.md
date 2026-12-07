@@ -117,7 +117,7 @@ To minimize token usage, load only what you need:
 
 ## The OpenHands support assistant
 
-A separate OpenHands deployment runs scheduled automations against this repository as a
+A separate OpenHands deployment runs a scheduled automation against this repository as a
 **support agent**. It is not a builder and never becomes one: its environment has no
 Flutter, Dart or Melos toolchain and no device or emulator access, so it cannot run the
 test gates. Its output is always a comment or an issue, never a commit.

@@ -34,7 +34,7 @@ Two environments contribute to this repository, and they do different jobs.
 
 | | Primary builder | Support assistant |
 |---|---|---|
-| Tool | Claude Code, as a VS Code extension | OpenHands, via scheduled automations |
+| Tool | Claude Code, as a VS Code extension | OpenHands, via a scheduled automation |
 | Host | The owner's workstation | A separate OpenHands deployment |
 | Has device access | Yes — physical Android and iOS devices, emulators, desktop builds | **No.** No Flutter, Dart, Melos or device toolchain |
 | Writes code | Yes — implements units, runs the test gates | **No.** Never implements, never pushes a code change |
