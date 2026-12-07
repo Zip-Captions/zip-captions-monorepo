@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:logging/logging.dart';
 import 'package:zip_core/src/models/caption_event.dart';
 import 'package:zip_core/src/models/recording_state.dart';
 import 'package:zip_core/src/output/transcript_writer_target.dart';
@@ -12,17 +11,16 @@ import 'package:zip_core/src/providers/session_stop_callback_provider.dart';
 import 'package:zip_core/src/providers/transcript_providers.dart';
 import 'package:zip_core/src/providers/transcript_save_outcome_provider.dart';
 
-final _log = Logger('TranscriptWriterTargetProvider');
-
 /// Registers a [TranscriptWriterTarget] with
 /// [captionOutputTargetRegistryProvider] whenever transcript capture is
-/// enabled on a secured device, and wires [sessionStopCallbackProvider] so that
+/// enabled, and wires [sessionStopCallbackProvider] so that
 /// [RecordingStateNotifier.stop] can await finalization before emitting
 /// [StoppedState].
 ///
 /// Kept alive for the app lifetime. Rebuilds when [TranscriptSettingsNotifier]
 /// changes (e.g. user toggles "Save transcripts"); on each rebuild the
 /// previous target is disposed and deregistered before the new one is created.
+/// The target stores speech only while [deviceSecuredProvider] answers true.
 ///
 /// Requires [transcriptRepositoryProvider] to already be in
 /// `AsyncValue.data` state when this provider is first read — call
@@ -30,7 +28,7 @@ final _log = Logger('TranscriptWriterTargetProvider');
 /// before reading this provider.
 final transcriptWriterTargetProvider = Provider<void>((ref) {
   final settings = ref.watch(transcriptSettingsNotifierProvider);
-  if (!ref.watch(transcriptSavingActiveProvider)) {
+  if (!settings.captureEnabled) {
     ref.read(sessionStopCallbackProvider).callback = null;
     return;
   }
@@ -58,6 +56,15 @@ final transcriptWriterTargetProvider = Provider<void>((ref) {
         }),
       );
     },
+  );
+  // The writer outlives changes in device security, so that one session
+  // keeps one timeline. It is told the answer instead.
+  ref.listen(
+    deviceSecuredProvider,
+    (_, next) => target.setDeviceSecured(
+      secured: next.isLoading ? null : next.value ?? false,
+    ),
+    fireImmediately: true,
   );
   registry.add(target);
 
@@ -92,17 +99,11 @@ final transcriptWriterTargetProvider = Provider<void>((ref) {
   });
 });
 
-/// Checks the device again and brings the transcript writer up to date.
-///
-/// A session calls this before its engine starts or resumes, so that removed
-/// authentication is noticed and nothing is recognised while the check is
-/// still running. Does nothing when nothing has asked about the device.
+/// Checks the device again before a session's engine starts or resumes, so
+/// that removed authentication is noticed. Does nothing when nothing has asked
+/// about the device.
 Future<void> recheckDeviceSecurity(Ref ref) async {
   if (!ref.exists(deviceSecuredProvider)) return;
-  final secured = await ref.refresh(deviceSecuredProvider.future);
-  // Reading applies a pending rebuild, registering or removing the writer now.
-  if (ref.mounted && ref.exists(transcriptWriterTargetProvider)) {
-    _log.fine('Device secured: $secured');
-    ref.read(transcriptWriterTargetProvider);
-  }
+  // The writer is listening for the answer; only the wait matters here.
+  final _ = await ref.refresh(deviceSecuredProvider.future);
 }

@@ -72,7 +72,7 @@ class _ZbAppShellState extends ConsumerState<ZbAppShell> {
     super.initState();
     // Authentication can be removed while the app is in the background.
     _deviceCheck = AppLifecycleListener(
-      onResume: () => ref.invalidate(deviceSecuredProvider),
+      onResume: () => unawaited(ref.refresh(deviceSecuredProvider.future)),
     );
     _browserSourceTarget = BrowserSourceTarget(
       server: BrowserSourceServer(),

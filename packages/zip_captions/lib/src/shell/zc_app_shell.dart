@@ -50,7 +50,7 @@ class _ZcAppShellState extends ConsumerState<ZcAppShell> {
     super.initState();
     // Authentication can be removed while the app is in the background.
     _deviceCheck = AppLifecycleListener(
-      onResume: () => ref.invalidate(deviceSecuredProvider),
+      onResume: () => unawaited(ref.refresh(deviceSecuredProvider.future)),
     );
     _registry = ref.read(captionOutputTargetRegistryProvider);
     _popOutTarget = PopOutCaptionTarget(

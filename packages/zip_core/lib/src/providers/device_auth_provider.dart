@@ -17,5 +17,6 @@ final transcriptSavingActiveProvider = Provider<bool>((ref) {
   final captureEnabled = ref.watch(
     transcriptSettingsNotifierProvider.select((s) => s.captureEnabled),
   );
-  return captureEnabled && (ref.watch(deviceSecuredProvider).value ?? false);
+  final secured = ref.watch(deviceSecuredProvider);
+  return captureEnabled && !secured.isLoading && (secured.value ?? false);
 });

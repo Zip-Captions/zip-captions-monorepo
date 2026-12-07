@@ -65,6 +65,10 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
   // its own mark, so a finalise queued behind the chain still sees the outcome
   // of its own session's create after the next session has begun.
   _RowMark? _row;
+  // Null while the device is being checked.
+  bool? _deviceSecured = true;
+  // Results recognised during a check, each with the time it arrived.
+  final _held = <(SttResultEvent, int)>[];
 
   // The one chain of writes for a session: the lazy create, every save,
   // every merge and the finalise. Each step is stamped with the chain length
@@ -85,14 +89,46 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
   @override
   String get targetId => _targetIdValue;
 
+  /// Tells the writer whether the device may store transcripts: true saves,
+  /// false ignores what is recognised, and null (a check is running) holds it
+  /// until the answer arrives. The session's timeline and segment count carry
+  /// on throughout.
+  void setDeviceSecured({required bool? secured}) {
+    _deviceSecured = secured;
+    if (secured == null) return;
+    final held = List.of(_held);
+    _held.clear();
+    if (secured) {
+      for (final (event, at) in held) {
+        _handleResult(event, at);
+      }
+    } else {
+      // Nothing said later may merge into, or start from, this gap.
+      _lastFinalBySource.clear();
+      _pendingStartBySource.clear();
+    }
+  }
+
+  void _handleResult(SttResultEvent event, int at) {
+    if (event.result.isFinal) {
+      _handleFinalResult(event, at);
+    } else {
+      _handleInterimResult(event, at);
+    }
+  }
+
   @override
   void onCaptionEvent(CaptionEvent event) {
     switch (event) {
       case SttResultEvent():
-        if (event.result.isFinal) {
-          _handleFinalResult(event);
-        } else {
-          _handleInterimResult(event);
+        final at = _now().millisecondsSinceEpoch;
+        switch (_deviceSecured) {
+          case true:
+            _handleResult(event, at);
+          case null:
+            if (_sessionId != null) _held.add((event, at));
+          case false:
+            break;
         }
       case SessionStateEvent():
         _handleSessionState(event.state);
@@ -122,6 +158,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
     final segmentCount = _totalSegmentCount;
     _lastFinalBySource.clear();
     _pendingStartBySource.clear();
+    _held.clear();
     _sessionId = null;
     _sessionStartAt = null;
     _sessionStartMs = null;
@@ -160,6 +197,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
   void dispose() {
     _lastFinalBySource.clear();
     _pendingStartBySource.clear();
+    _held.clear();
     _sessionId = null;
     _sessionStartAt = null;
     _sessionStartMs = null;
@@ -167,7 +205,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
     _row = null;
   }
 
-  void _handleInterimResult(SttResultEvent event) {
+  void _handleInterimResult(SttResultEvent event, int at) {
     if (!_settings.captureEnabled || _sessionId == null) return;
     final sourceId = event.result.sourceId;
     // Record the start of a new utterance the first time an interim result
@@ -175,16 +213,15 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
     // utterance are no-ops here; the value is consumed by the final result.
     _pendingStartBySource.putIfAbsent(
       sourceId,
-      () => _now().millisecondsSinceEpoch - _sessionStartMs!,
+      () => at - _sessionStartMs!,
     );
   }
 
-  void _handleFinalResult(SttResultEvent event) {
+  void _handleFinalResult(SttResultEvent event, int now) {
     if (!_settings.captureEnabled || _sessionId == null) return;
     final result = event.result;
     final sourceId = result.sourceId;
     final prior = _lastFinalBySource[sourceId];
-    final now = _now().millisecondsSinceEpoch;
     final sessionStart = _sessionStartMs!;
     // Consume the pending start captured by the first interim result.
     // Falls back to the finalization time if no interim results were seen
@@ -350,6 +387,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
         _sessionStartMs = _sessionStartAt!.millisecondsSinceEpoch;
         _lastFinalBySource.clear();
         _pendingStartBySource.clear();
+        _held.clear();
         _totalSegmentCount = 0;
         _row = null;
         _log.fine(
@@ -363,6 +401,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
         _sessionStartMs = null;
         _lastFinalBySource.clear();
         _pendingStartBySource.clear();
+        _held.clear();
         _totalSegmentCount = 0;
         _row = null;
       case PausedState() || ReconnectingState():
@@ -381,6 +420,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
       );
       _lastFinalBySource.clear();
       _pendingStartBySource.clear();
+      _held.clear();
       _sessionId = null;
       _sessionStartAt = null;
       _sessionStartMs = null;
@@ -406,6 +446,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
     });
     _lastFinalBySource.clear();
     _pendingStartBySource.clear();
+    _held.clear();
     _sessionId = null;
     _sessionStartAt = null;
     _sessionStartMs = null;
