@@ -114,6 +114,35 @@ void main() {
     });
   });
 
+  group('device check at session start', () {
+    Future<void> runSession(String text) async {
+      final notifier = container.read(recordingStateNotifierProvider.notifier);
+      await notifier.start();
+      mockEngine.emitResult(_finalResult(text: text));
+      await Future<void>.delayed(Duration.zero);
+      await notifier.stop();
+      await Future<void>.delayed(Duration.zero);
+      notifier.clearSession();
+    }
+
+    test('authentication removed while running stops saving', () async {
+      await runSession('first');
+      deviceSecured = false;
+      await runSession('second');
+
+      expect(await repo.getSessions(), hasLength(1));
+    });
+
+    test('speech is saved when the check is pending at start', () async {
+      container.invalidate(deviceSecuredProvider);
+
+      await runSession('early');
+
+      final sessions = await repo.getSessions();
+      expect(sessions.single.segmentCount, 1);
+    });
+  });
+
   group('transcript capture — full session lifecycle', () {
     test('single final result is persisted as one segment', () async {
       final notifier = container.read(recordingStateNotifierProvider.notifier);

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:logging/logging.dart';
 import 'package:zip_core/src/models/caption_event.dart';
 import 'package:zip_core/src/models/recording_state.dart';
 import 'package:zip_core/src/output/transcript_writer_target.dart';
@@ -10,6 +11,8 @@ import 'package:zip_core/src/providers/recording_state_notifier.dart';
 import 'package:zip_core/src/providers/session_stop_callback_provider.dart';
 import 'package:zip_core/src/providers/transcript_providers.dart';
 import 'package:zip_core/src/providers/transcript_save_outcome_provider.dart';
+
+final _log = Logger('TranscriptWriterTargetProvider');
 
 /// Registers a [TranscriptWriterTarget] with
 /// [captionOutputTargetRegistryProvider] whenever transcript capture is
@@ -88,3 +91,18 @@ final transcriptWriterTargetProvider = Provider<void>((ref) {
     stopCallback.callback = null;
   });
 });
+
+/// Checks the device again and brings the transcript writer up to date.
+///
+/// A session calls this before its engine starts or resumes, so that removed
+/// authentication is noticed and nothing is recognised while the check is
+/// still running. Does nothing when nothing has asked about the device.
+Future<void> recheckDeviceSecurity(Ref ref) async {
+  if (!ref.exists(deviceSecuredProvider)) return;
+  final secured = await ref.refresh(deviceSecuredProvider.future);
+  // Reading applies a pending rebuild, registering or removing the writer now.
+  if (ref.mounted && ref.exists(transcriptWriterTargetProvider)) {
+    _log.fine('Device secured: $secured');
+    ref.read(transcriptWriterTargetProvider);
+  }
+}

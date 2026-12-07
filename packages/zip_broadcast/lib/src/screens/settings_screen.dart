@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -443,10 +444,16 @@ class _TranscriptsDetail extends ConsumerWidget {
           title: Text(l10n.settingsSaveTranscripts),
           // Not shown while the check is still running.
           subtitle: deviceSecured == false
-              ? Text(l10n.settingsSaveTranscriptsNeedsLock)
+              ? Text(
+                  defaultTargetPlatform == TargetPlatform.linux
+                      ? l10n.settingsSaveTranscriptsUnsupported
+                      : l10n.settingsSaveTranscriptsNeedsLock,
+                )
               : null,
-          value: transcriptSettings.captureEnabled && secured,
-          onChanged: secured
+          // The stored choice, which can always be turned off. Turning it on
+          // needs a secured device.
+          value: transcriptSettings.captureEnabled,
+          onChanged: secured || transcriptSettings.captureEnabled
               ? (v) => unawaited(
                   ref
                       .read(transcriptSettingsNotifierProvider.notifier)

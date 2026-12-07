@@ -47,6 +47,8 @@ class ZbAppShell extends ConsumerStatefulWidget {
 class _ZbAppShellState extends ConsumerState<ZbAppShell> {
   static const _desktopBreakpoint = 768.0;
 
+  late final AppLifecycleListener _deviceCheck;
+
   late final BrowserSourceTarget _browserSourceTarget;
   late final CaptionOverlayTarget _overlayTarget;
   late final PopOutCaptionTarget _popOutTarget;
@@ -68,6 +70,10 @@ class _ZbAppShellState extends ConsumerState<ZbAppShell> {
   @override
   void initState() {
     super.initState();
+    // Authentication can be removed while the app is in the background.
+    _deviceCheck = AppLifecycleListener(
+      onResume: () => ref.invalidate(deviceSecuredProvider),
+    );
     _browserSourceTarget = BrowserSourceTarget(
       server: BrowserSourceServer(),
     );
@@ -254,6 +260,7 @@ class _ZbAppShellState extends ConsumerState<ZbAppShell> {
 
   @override
   void dispose() {
+    _deviceCheck.dispose();
     unawaited(_overlayEvents?.cancel());
     _overlayEvents = null;
     unawaited(_popOutEvents?.cancel());

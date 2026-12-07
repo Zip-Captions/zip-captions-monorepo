@@ -5244,3 +5244,16 @@ Awaiting the owner's approval of the record.
 **User Input** (James Petersen, verbatim): "do it"
 
 **AI Response** (Sonnet): added a pointer to the Drift Check in `CONTRIBUTING.md` Section 8, committed, pushed and opened the PR to `develop`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: PR 69 second review round
+**Timestamp**: 2026-12-07T14:17:33Z
+**User Input** (James Petersen, verbatim): "check again for more feedback as another comment from our openhands factory, then let's fix all the defects"
+
+**AI Response** (Sonnet):
+- The device check runs before each session start and resume, and on app focus.
+- Zip Broadcast's Save Transcripts switch can always be turned off; Linux has its own explanation.
+- Updated the Backlog entry. Unit tests for all three packages and 40 desktop tests on macOS pass.
+
+**Context**: Branch `feature/automated-test-suite`.
