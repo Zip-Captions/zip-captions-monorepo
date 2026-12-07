@@ -5,9 +5,15 @@
 
 ## What this is
 
-An OpenHands deployment runs three scheduled automations against this repository as a
-**support agent**. It is not a builder and never becomes one. Claude Code, working in
-the main checkout, remains the primary builder.
+An OpenHands deployment runs against this repository as a **support agent**. It is not
+a builder and never becomes one. Claude Code, working in the main checkout, remains the
+primary builder.
+
+Today exactly **one** station is live: `oh-review` on pull requests. The `oh-scope`
+issue lane and the documentation drift audit are designed but **not deployed**, because
+the factory's station-per-template rule allows one live instance per template and the
+existing `sonduit` factory already holds the issue-triage template. They are described
+below as intent, not as behaviour you can rely on yet.
 
 The split is forced by hardware, not preference. The OpenHands environment has no
 Flutter, Dart or Melos toolchain and no access to physical Android or iOS devices or
@@ -21,14 +27,14 @@ when a human puts something in front of it with a label.
 
 | Label | Put it on | What happens |
 |---|---|---|
-| `oh-review` | A pull request | One review **comment** on that PR |
-| `oh-scope` | An issue | One comment judging whether the issue is fully scoped and actionable |
+| `oh-review` | A pull request | One review **comment** on that PR. **Live.** |
+| `oh-scope` | An issue | One comment judging whether the issue is fully scoped and actionable. **Not deployed.** |
 
-There is also a weekly documentation drift audit (Mondays) that files a single issue
-when public-facing docs contradict the code. It never edits docs.
+A weekly documentation drift audit was also designed, to file a single issue when
+public-facing docs contradict the code. **Not deployed**; it never edits docs in any case.
 
-Both labels live on issues **and** pull requests, which is why the scanners must
-exclude pull requests from the issue lane. Neither label is a merge gate.
+Both labels live on issues **and** pull requests, which is why an issue-lane scanner
+must exclude pull requests. Neither label is a merge gate.
 
 ## A review is a comment, never an approval
 
@@ -50,7 +56,7 @@ review requirement.
 | | Allowed |
 |---|---|
 | Post review comments and issue comments | Yes |
-| File issues (documentation drift reports) | Yes |
+| File issues (documentation drift reports) | Yes (station not deployed yet) |
 | Edit the issue body or title | **No** |
 | Add or remove labels | **No** |
 | Edit files, commit, push | **No** |
