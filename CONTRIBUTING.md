@@ -242,6 +242,12 @@ CodeRabbit reviews every PR on its own. Ask for the OpenHands assistant's opinio
 you want a second, more deliberative pass — add the `oh-review` label. Do not expect it on
 every PR, and do not treat either automated layer as a merge gate.
 
+A clean review from either automated layer is not evidence toward any gate. The rules for
+every review are in `aidlc-project-rules/common/review-contract.md`.
+
+A pull request that changes this file or a GitHub ruleset also runs the Drift Check in
+`aidlc-project-rules/construction/documentation-refinement.md`.
+
 ### Human Review Focus
 
 - **Story alignment:** Does the implementation satisfy the acceptance criteria?
