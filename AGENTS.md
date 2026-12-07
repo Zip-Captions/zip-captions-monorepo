@@ -79,7 +79,8 @@ zip-captions-monorepo/
   docs/              — Specification documents
   scripts/           — Agent workflow scripts (claim stories, update status)
   stories/           — User stories organized by phase
-  test-fixtures/     — Shared test data for cross-package contract tests```
+  test-fixtures/     — Shared test data for cross-package contract tests
+```
 
 ## Developer Setup
 
