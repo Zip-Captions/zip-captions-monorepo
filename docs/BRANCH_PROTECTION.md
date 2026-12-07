@@ -1,38 +1,85 @@
 # Branch Protection Rules
 
-Configure these rules in **GitHub Settings > Branches > Branch protection rules** for the Zip Captions repository.
+> **Last Updated:** 2026-12-07
+>
+> This document records what is configured, and how to check it. **The configuration is
+> the source of truth, not this file.** Read the values with the commands below before
+> acting on anything written here.
 
-## `main` branch
+Zip Captions uses GitHub **repository rulesets**, not the classic
+*Settings > Branches > Branch protection rules* screen. The two are separate systems: a
+ruleset does not appear in the classic branch-protection list, and editing the classic list
+will not change a ruleset.
 
-| Setting | Value |
-|---|---|
-| **Require a pull request before merging** | Yes |
-| Require approvals | 1 |
-| Dismiss stale pull request approvals when new commits are pushed | Yes |
-| **Require status checks to pass before merging** | Yes |
-| Status checks that are required | `CI` |
-| Require branches to be up to date before merging | Yes |
-| **Require conversation resolution before merging** | Yes |
-| **Do not allow bypassing the above settings** | Yes |
-| **Allow force pushes** | No |
-| **Allow deletions** | No |
+## Check the live configuration
 
-## `develop` branch
+```bash
+# List rulesets (ids and names only)
+gh api repos/Zip-Captions/zip-captions-monorepo/rulesets --jq '.[] | "\(.id) \(.name) \(.enforcement)"'
 
-| Setting | Value |
-|---|---|
-| **Require a pull request before merging** | Yes |
-| Require approvals | 1 |
-| Dismiss stale pull request approvals when new commits are pushed | Yes |
-| **Require status checks to pass before merging** | Yes |
-| Status checks that are required | `CI` |
-| Require branches to be up to date before merging | No |
-| **Allow force pushes** | No |
-| **Allow deletions** | No |
+# Read one ruleset's rules, including its review requirements
+gh api repos/Zip-Captions/zip-captions-monorepo/rulesets/<id>
+```
 
-## Notes
+The list endpoint returns `rules: null` and empty targets, so an individual ruleset must be
+fetched by id to see the rule parameters.
 
-- The `CI` status check name corresponds to the `name: CI` field in `.github/workflows/ci.yml`.
-- A `Build Verify` workflow (Android/iOS build checks) will be added once app platform scaffolding is in place. It can then be added as a required check.
-- Status checks only appear in the dropdown after the workflow has run at least once. Push a test PR to trigger the workflows before configuring branch protection.
-- `develop` does not require branches to be up to date, allowing merges without rebasing (reduces merge queue friction during active development).
+`GET .../branches/<branch>/protection` returns **403** for this repository's token and
+reports nothing useful. Use the rulesets endpoints instead.
+
+## Current state
+
+Both rulesets were read from the API on 2026-12-07.
+
+| Rule | `main` (ruleset `14392072`) | `develop` (ruleset `14392089`) |
+|---|---|---|
+| Enforcement | Active | Active |
+| Branch deletion | Disallowed | Disallowed |
+| Force pushes (`non_fast_forward`) | Disallowed | Disallowed |
+| Required approving reviews | **1** | **0** |
+| Dismiss stale reviews on push | Enabled | Enabled |
+| Code owner review | Not required | Not required |
+| Required conversation resolution | Not required | Not required |
+| Required reviewers | None | None |
+| Last-push approval required | No | No |
+| Approval for unattributed changes | Required | Required |
+| Allowed merge methods | Squash only | Squash only |
+| Bypass actors | None | None |
+
+**The `develop` ruleset requires zero approving reviews.** Nothing in GitHub prevents an
+account with admin or maintain permission from merging a `develop` pull request with no
+approval at all. The review gate on `develop` is therefore a **convention, not
+enforcement**. `CONTRIBUTING.md` Section 10 states the same values and the same caveat.
+
+`main` does require one approval, so the zero-approval statement above must never be
+generalised to the repository.
+
+## No required status checks
+
+Neither ruleset requires a status check. That is deliberate given how the workflows are
+triggered: `.github/workflows/ci.yml` and `build-verify.yml` are both path-filtered to
+`packages/**`, `pubspec.yaml`, `pubspec.lock` and `melos.yaml`, so a documentation-only pull
+request produces no checks at all. A required-check rule would block those pull requests
+permanently, because a check that never runs never reports success.
+
+`docs/03-roadmap.md` lists adding `analyze` and `test` as required status checks as future
+work. If that happens, add it to both rulesets and record it here with the exact check name
+as it appears in the workflow's `name:` field.
+
+## Changing this configuration
+
+Ruleset changes are made in **Settings > Rules > Rulesets**, or via
+`PATCH /repos/{owner}/{repo}/rulesets/{id}`. To make the `develop` review gate real, raise
+`required_approving_review_count` on ruleset `14392089`. Because a pull request author
+cannot approve their own pull request, that requires a second reviewer identity — a
+deliberate decision, not a settings tweak. See `CONTRIBUTING.md` Section 10.
+
+Whatever the setting, an automation in this repository must never be able to approve or
+merge. The OpenHands support assistant posts comments only; see `.agent/openhands-factory.md`.
+
+## History
+
+This file originally documented classic branch protection rules for both branches, with one
+required approval on each. That never matched the configuration: the repository is governed
+by rulesets, and `develop` has required zero approvals throughout. Rewritten on 2026-12-07
+to describe the rulesets that actually exist.

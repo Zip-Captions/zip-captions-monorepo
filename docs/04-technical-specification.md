@@ -300,10 +300,12 @@ apps share one implementation.
 ### Branching
 - `main` — stable, protected, requires PR review
 - `develop` — integration branch, PRs from feature branches
-- `feature/{phase}-{story-id}-{short-description}` — feature work
+- `feature/{short-description}` — feature work. The story id goes in the PR description, not the branch name; every merged branch in this repository follows that (`feature/zip-captions-viewer`, not `feature/phase2-S-19-viewer`).
 - `spike/{spike-id}-{short-description}` — research spikes
 - `fix/{description}` — bug fixes
 - `release/v{version}` — release preparation
+
+Branch names are governed by `CONTRIBUTING.md` Sections 3 and 5. This list is a summary.
 
 ### Commits
 - **Agents:** Conventional Commits required. `feat:`, `fix:`, `test:`, `docs:`, `chore:`, `refactor:`. Scope with package name: `feat(zip_core): add SttEngine interface`
@@ -314,8 +316,8 @@ apps share one implementation.
 - Every PR targets `develop` (not `main`)
 - PR template from ai-dlc — checklist must be completed
 - Required: description of changes, linked issue/story, test results
-- Required: passing CI (lint, analyze, test, coverage threshold)
-- Required: at least one human reviewer approval
+- Required: passing CI (lint, analyze, test, coverage threshold) on any PR that touches `packages/**`. A documentation-only PR triggers neither workflow, because both are path-filtered, so it has no checks to pass.
+- Required by convention on `develop`: at least one human reviewer approval. **This is convention, not enforcement** — the `develop` ruleset requires zero approving reviews. See `CONTRIBUTING.md` Section 10 and `docs/BRANCH_PROTECTION.md`. `main` does require one approval.
 - Agents may open PRs but never approve or merge them
 
 ### Code Review Requirements

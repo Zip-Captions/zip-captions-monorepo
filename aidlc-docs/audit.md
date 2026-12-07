@@ -5222,3 +5222,25 @@ Awaiting the owner's approval of the record.
 - Desktop tests lay the app out at a fixed size; fallback frames advance time; two assertions tightened.
 
 **Context**: Branch `feature/automated-test-suite`.
+
+---
+
+## Review contract adopted into project rules (issue #68)
+**Timestamp**: 2026-12-06
+**User Input** (James Petersen, verbatim): "recommendations are good, 67 merged"
+
+**AI Response** (Sonnet): recorded the decisions and applied them.
+- The reviewer contract (refute, ground in evidence, separate correctness from readiness) applies to every review: human, Claude Code self-review and automated. New file `aidlc-project-rules/common/review-contract.md`.
+- A clean review from CodeRabbit or the OpenHands assistant carries no gate weight.
+- The drift check runs at Documentation Refinement and on any PR that changes `CONTRIBUTING.md` or a ruleset.
+- No line added to `session-protocol.md`, and no `docs/` change: PR #67 had already fixed both drifts the issue cites.
+
+**Context**: Branch `docs/review-contract`, uncommitted.
+
+---
+
+## Issue #68 changes: commit and PR
+**Timestamp**: 2026-12-06
+**User Input** (James Petersen, verbatim): "do it"
+
+**AI Response** (Sonnet): added a pointer to the Drift Check in `CONTRIBUTING.md` Section 8, committed, pushed and opened the PR to `develop`.

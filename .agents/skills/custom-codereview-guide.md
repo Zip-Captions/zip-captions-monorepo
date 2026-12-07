@@ -66,12 +66,37 @@ These are findings worth raising, in rough priority order:
 - **English only.**
 - New dependencies require human approval against the approved stack.
 
+## Refute, do not confirm
+
+Your job is to try to break this change, not to confirm it. Assume a defect
+exists and hunt for it. A clean review is the conclusion you reach after
+searching and failing to find anything material — it is not the default you
+start from, and it is never a formality.
+
+Practically, that means: for every changed branch, compare it against the base
+behaviour before judging it; look for the caller, the test, the migration and
+the rollback that the diff does not mention; ask what breaks when the input is
+empty, the device is offline, the key is missing, or the stream reconnects.
+In this repository the highest-yield hunts are the ones listed under *What
+matters most* — transcript leakage paths, tables without RLS, and package
+boundary violations — so check those explicitly on every review, even when the
+diff looks unrelated to them.
+
+## Ground every finding in evidence you actually gathered
+
+State what you checked and what you observed. A finding backed only by opinion
+is a suggestion, not grounds for blocking; say so when it is one. Where a
+correctness claim depends on something you cannot execute here, name the check
+a human must run and why you could not run it yourself, rather than guessing at
+the outcome. Reading the surrounding code, the callers and the existing tests
+counts as evidence; "this looks risky" does not.
+
 ## Review discipline
 
 - Cite the file and line for every finding. A concern you cannot point at is a
   question, so phrase it as one.
 - Do not invent project facts. If a claim depends on a file you have not read,
-  read it or say you did not verify it.
+  read it or say you did not read it.
 - A finding that contradicts an approved design decision or an `AGENTS.md`
   constraint is a fact-check against its stated rationale, not a preference.
   Say which constraint you are checking against.
@@ -79,3 +104,18 @@ These are findings worth raising, in rough priority order:
   product or architecture decision first — say that plainly instead of reviewing
   the code as if it were settled.
 - Keep it concise. Do not pad the review with praise or restate the diff.
+
+## How to weigh your own findings
+
+Separate the two questions and answer both, in that order:
+
+1. **Is the code correct?** A finding here is a defect in the change itself.
+2. **Is the change ready to merge?** A missing device pass, a missing live
+   capture, or an unapproved dependency is a gap in readiness, not a defect in
+   the code.
+
+Never end with a clean verdict while a material finding is unresolved. A
+settled or dismissed finding does not block: if you raise something and then
+establish that it does not apply, drop it rather than leaving it to weigh on
+the verdict. Do not let a passing-looking test suite stand in for the evidence
+you could not gather.
