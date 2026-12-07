@@ -79,9 +79,7 @@ zip-captions-monorepo/
   docs/              — Specification documents
   scripts/           — Agent workflow scripts (claim stories, update status)
   stories/           — User stories organized by phase
-  test-fixtures/     — Shared test data for cross-package contract tests
-  ai-dlc/            — Agentic dev template (git submodule, reference only)
-```
+  test-fixtures/     — Shared test data for cross-package contract tests```
 
 ## Developer Setup
 
@@ -100,15 +98,13 @@ A pre-analyzed knowledge vault for this codebase lives at `~/Documents/ai-dlc-va
 **Use the vault to orient yourself at the start of every session:**
 
 1. Read `_vault_index.md` first — it maps the repo structure and explains how to navigate
-2. Use `search_by_tag` to find relevant notes — key tags are `dart`, `submodule`, `directory`, `documentation`, `yaml`
+2. Use `search_by_tag` to find relevant notes — key tags are `dart`, `directory`, `documentation`, `yaml`
 3. Use `search_notes` to find notes mentioning a specific class, function, or concept
 4. Use `read_note` to read a module summary before opening its source file
 
 **Vault-first policy:**
 - Before reading a source file to understand a module, read its vault note first
 - Only go to the source file directly when you need to make changes, verify current implementation details, or the vault note is insufficient
-- The `ai-dlc` submodule has its own section under `repo/ai-dlc/` — consult it before reading submodule source files
-
 **Staleness caveat:**
 Vault notes reflect the codebase at the time of analysis. For any file modified in the current session or recent PRs, prefer the source file over the vault note. When in doubt, check `git log --oneline -5` to see what has changed recently.
 
@@ -200,30 +196,21 @@ To build a specific known feature:
 Using AI-DLC, [describe what you want to build]
 ```
 
-### Keeping AI-DLC Up to Date
+### The AI-DLC Approach
 
-Before starting an inception session, ensure the `ai-dlc` submodule is current:
-
-```bash
-git submodule update --remote ai-dlc
-```
-
-If the pointer changed, commit it: `git commit -am "chore: update ai-dlc submodule to latest"`
-
-### Project-Specific AI-DLC Rules
-
-The standard AI-DLC rule details are in `.aidlc-rule-details/` (symlinked to the `ai-dlc` submodule). Project-specific rule additions and overrides live in `aidlc-project-rules/`. When loading a stage, check `aidlc-project-rules/` first — if a rule file exists there, use it instead of (or in addition to) the submodule version. This applies to both stage rule files and common rule files: before loading any file from `.aidlc-rule-details/common/`, check `aidlc-project-rules/common/` for a project override.
+`aidlc-project-rules/approach.md` defines how this project applies AI-DLC. Read it before any development work. The method is AI-DLC 2.0, read from the `ai-dlc` library on the docs-mcp server; nothing is installed. Project rules in `aidlc-project-rules/` win over the documentation.
 
 ### AI-DLC Phases
 
 **Inception Phase** — determines WHAT to build and WHY. Each stage requires explicit human approval before proceeding. Artifacts land in `aidlc-docs/inception/`.
 
-- Workspace Detection (always) — scans the codebase, checks for a prior session to resume
+- Reverse Engineering, Practices Discovery (conditional) — understand the existing codebase and how the team works
 - Requirements Analysis (always) — draws from the `docs/` directory (personas, ADRs, roadmap, technical specification) as the source of truth; no separate story format required
 - User Stories (conditional) — AI-DLC generates these when the work warrants it
-- Workflow Planning (always) — determines which construction stages are needed
-- Application Design (conditional) — defines new components and their interfaces
-- Units Generation (conditional) — decomposes work into parallel units of work
+- Refined Mockups, Domain Design (conditional) — UX detail, new components and their responsibilities
+- Units Generation (always) — decomposes work into units of work
+- Contract Design (conditional) — interfaces between units
+- Delivery Planning (always) — orders the units and determines which construction stages are needed
 
 **Construction Phase** — determines HOW to build it, executed per unit. Each stage requires explicit human approval.
 

@@ -67,15 +67,9 @@ dart pub global activate melos
 Clone the repository and initialise all packages in one step:
 
 ```bash
-git clone --recurse-submodules <repo-url>
+git clone <repo-url>
 cd zip-captions-monorepo
 melos bootstrap
-```
-
-If you cloned without `--recurse-submodules`, initialise the `ai-dlc` submodule manually:
-
-```bash
-git submodule update --init
 ```
 
 ### Common Commands

@@ -1,3 +1,0 @@
-[submodule "ai-dlc"]
-	path = ai-dlc
-	url = https://github.com/awslabs/aidlc-workflows
