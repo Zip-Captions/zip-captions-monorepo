@@ -5257,3 +5257,15 @@ Awaiting the owner's approval of the record.
 - Updated the Backlog entry. Unit tests for all three packages and 40 desktop tests on macOS pass.
 
 **Context**: Branch `feature/automated-test-suite`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: macOS CI failure in the frame keeper
+**Timestamp**: 2026-12-07T15:04:56Z
+**User Input** (James Petersen, verbatim): "Do we have these automated tests for zip captions as well as zip broadcast, or do we lack coverage for zip captions?"
+
+**AI Response** (Sonnet):
+- The synthetic frame timestamps added for review could run ahead of the engine clock (`elapsedInSeconds >= 0.0` on LIVE-8 in CI). They now run behind it; 40 desktop tests passed five times in a row on macOS.
+- Answered: Zip Captions has unit and widget tests only; app-level tests are the mobile part of Unit 14 Tier A, not started.
+
+**Context**: Branch `feature/automated-test-suite`.

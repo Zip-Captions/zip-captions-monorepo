@@ -18,18 +18,27 @@ void keepFramesComing({
   final binding = SchedulerBinding.instance;
   final sinceLastFrame = Stopwatch()..start();
   binding.addPersistentFrameCallback((_) => sinceLastFrame.reset());
+  // Timed apart from drawing: the engine's timestamp can move on a frame that
+  // is begun and never drawn.
+  var lastStamp = Duration.zero;
+  final sinceStamp = Stopwatch()..start();
   // The root zone: this timer belongs to the run, not to one test.
   Zone.root.run(() {
     Timer.periodic(patience, (_) {
+      if (binding.currentSystemFrameTimeStamp != lastStamp) {
+        lastStamp = binding.currentSystemFrameTimeStamp;
+        sinceStamp.reset();
+      }
       // Not gated on `hasScheduledFrame`: a hidden app has frame scheduling
       // turned off, which is exactly when a frame is needed.
       if (sinceLastFrame.elapsed > patience &&
           binding.schedulerPhase == SchedulerPhase.idle) {
-        // A timestamp that moves on, or animations never finish. It stays
-        // behind the engine's clock, so later real frames do not go back.
+        // A timestamp that moves on, or animations never finish. It runs
+        // behind the engine's clock, so a later real frame does not go back.
+        final behind = sinceStamp.elapsed - patience ~/ 2;
         binding
           ..handleBeginFrame(
-            binding.currentSystemFrameTimeStamp + sinceLastFrame.elapsed,
+            lastStamp + (behind.isNegative ? Duration.zero : behind),
           )
           ..handleDrawFrame();
       }
