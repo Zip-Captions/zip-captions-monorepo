@@ -52,6 +52,11 @@ convention into nothing, so the assistant is configured never to satisfy a merge
 Do not add an automation to this repository that can approve, merge, or satisfy a
 review requirement.
 
+Note the consequence for reading the guide: the assistant's prompt allows an `APPROVE`
+event when it finds nothing material, but the repository guide overrides that and the
+publication layer downgrades it to `COMMENT` for this repository. The guide is the
+authority here, not the generic prompt.
+
 ## What the assistant may and may not do
 
 | | Allowed |
@@ -97,3 +102,53 @@ Device and emulator verification stays a manual check, recorded as such.
 - `CONTRIBUTING.md` Section 10 — the live merge requirements.
 
 If you change the assistant's behaviour, update those files in the same change.
+
+## Why the assistant is not part of the AI-DLC ensemble
+
+AI-DLC's collaborators protocol assigns each support agent a contribution file under
+`aidlc-docs/construction/<unit>/<stage>/contributions/<agent-slug>.md`, and treats the
+presence and shape of those files as the deterministic evidence that a stage ran. That
+contract is worth respecting, and it is also the reason the assistant stays out of it.
+
+Three facts settle it:
+
+1. **This project runs AI-DLC by hand, with no engine.** `aidlc-project-rules/approach.md`
+   states that nothing is installed — no hooks, no runtime, no submodule — and that agents
+   read the documentation and apply it themselves. The contribution-file check in the
+   protocol is enforced by an engine that does not exist here. There is therefore no
+   machinery for an external agent to satisfy, and no gate that an extra file would open.
+2. **The stages that would use contribution files are not the active ones.** In the shipped
+   stage graph, contribution files appear on `subagent` and `mob` stages with non-empty
+   `support_agents` (`practices-discovery`, `user-stories`). This project skips
+   `user-stories`, and `code-generation` — the stage every unit actually runs — declares
+   `support_agents: []` with the lead working alone. Every Construction stage in use is
+   `mode: inline`, where perspectives are adopted in-context and no contribution files are
+   written at all.
+3. **The lead owns the artifacts.** The protocol is explicit that the lead alone edits the
+   stage's `produces[]` outputs, and that dissent stays in the artifact rather than in
+   transient return text. An external writer in that directory would be a second writer to
+   a file the lead is responsible for, with no validator to catch the disagreement.
+
+So the assistant's place beside AI-DLC is the reviewer's, not the ensemble's. It reads the
+artifacts a stage produced and reports what it found; it never writes into `aidlc-docs/`,
+never claims a stage ran, and never contributes to an approval gate.
+
+### What the reviewer protocol does contribute
+
+The AI-DLC reviewer contract is a better specification of this assistant's job than a
+generic code-review prompt, and three of its rules are adopted in
+`.agents/skills/custom-codereview-guide.md`:
+
+- **Refute, do not confirm.** The reviewer assumes defects exist and hunts for them; a
+  clean result is what remains after the search fails, not a starting assumption.
+- **Ground findings in evidence.** A finding backed only by opinion is a suggestion, not
+  grounds for blocking. The engine's version runs validation tools and quotes their
+  output; this assistant cannot, so the guide requires it to say plainly what a human must
+  run instead.
+- **Separate correctness from readiness, and judge the verdict from open findings only.**
+  A settled finding does not block, and a missing check is a readiness gap rather than a
+  code defect.
+
+The parts that do not transfer are the engine's: `READY`/`NOT-READY` verdict tokens,
+review receipts, iteration caps and the repair loop. This assistant's verdict is a GitHub
+review comment, published once per labeled event, and it is never an approval.
