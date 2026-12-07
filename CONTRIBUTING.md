@@ -114,11 +114,22 @@ git branch
 
 ### Naming Convention
 
+Section 5's Gitflow table is the authority on branch names. The short version:
+
 | Branch type | Pattern |
 |---|---|
-| Feature | `feature/<description>` |
-| Spike | `spike/<description>` |
+| Feature | `feature/<short-name>` |
+| Spike | `spike/<spike-id>-<short-name>` |
 | Bug fix | `fix/<description>` |
+| Release | `release/v<version>` |
+| Hotfix | `hotfix/<description>` |
+
+The story id belongs in the PR description and the commit trail, not the branch name. That
+is what every merged branch in this repository actually does — `feature/zip-captions-viewer`
+for S-19, `feature/popout-live-captions` for S-21, `feature/mobile-platform-readiness` for
+S-22 — and it is what keeps `git branch` readable: a `<story-id>-` prefix repeats information
+the PR already carries, and story ids are assigned late enough that a branch would
+otherwise be renamed mid-flight.
 
 One branch at a time, in the main checkout. No worktrees.
 
@@ -142,7 +153,7 @@ Refreshing the docs-mcp library changes the method that agents follow, so review
 |---|---|---|---|
 | `main` | Stable, production-ready code. Protected. | — | — |
 | `develop` | Integration branch. All feature work merges here. | `main` | `main` (via release) |
-| `feature/<story-id>-short-name` | One story's work. | `develop` | `develop` |
+| `feature/<short-name>` | One story's work. The story id goes in the PR description, not the branch name. | `develop` | `develop` |
 | `spike/<spike-id>-short-name` | Research/investigation. | `develop` | `develop` |
 | `fix/<description>` | Bug fixes. | `develop` | `develop` |
 | `release/v<version>` | Release stabilization. | `develop` | `main` + `develop` |
@@ -158,9 +169,9 @@ Refreshing the docs-mcp library changes the method that agents follow, so review
 ```bash
 git checkout develop
 git pull origin develop
-git checkout -b feature/P0-US-001-short-name
+git checkout -b feature/<short-name>
 # ... work ...
-# Open PR targeting develop
+# Open PR targeting develop, naming the story in the PR description
 ```
 
 ---
@@ -295,9 +306,10 @@ Consequences to keep in mind:
 - **Do not add an automation that can approve, merge, or satisfy a review requirement.**
   The assistant lanes in Section 2 are comment-and-issue only by design, and that should
   stay true if more are added.
-- **`docs/BRANCH_PROTECTION.md` describes classic branch protection rules and states that
-  one approval is required.** The live configuration is a *ruleset* with zero required
-  approvals. Treat the ruleset as the source of truth, and reconcile that document.
+- **`docs/BRANCH_PROTECTION.md` documents the rulesets behind this section** and carries the
+  same values, read from the same API on the same date. It also records that no status check
+  is required, which is why a documentation-only pull request can merge with no checks at all.
+  If you change a ruleset, change both documents in the same commit.
 - **This section describes `develop` only.** `main` has its own ruleset with **one** required
   approving review. The zero-approval statement above must never be generalised to
   repository-wide policy.
