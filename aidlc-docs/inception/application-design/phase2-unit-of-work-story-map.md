@@ -18,6 +18,7 @@
 | S-21 | Pop-out Live Captions (PiP) | U8.1 | Proto-15; `window_manager` record; Phase 6 DoD PiP parity; spans zip_broadcast + zip_captions; blocks the v2.0 RC |
 | S-22 | Mobile Captioning Alpha | U10, U11 | Added 2026-10-24 (mobile alpha). OQ-MA-1 before U10 NFR-R approval; U11's install from both test tracks is the Alpha 1 gate |
 | S-23 | Mobile Broadcast Viewer Alpha | U13 | Added 2026-10-24 (mobile alpha). Needs U12 (SR-05); the U13 Build and Test is the Alpha 2 gate |
+| S-24 | Captioning with an On-Device Model | U15 | Proposed 2026-12-06 (#59 + G10). Measurement spike gates U15 NFR-R; model choice is U15 Q2 |
 | SR-01 | OAuth Flow Approach Review | U2 (Functional Design) | Blocks U2 Code Generation |
 | SR-02 | RLS and Realtime Authorization Policy Review | U3 (Functional Design) | Blocks U3 Code Generation |
 | SR-03 | Server-Side Log Configuration Review | U4 (Infrastructure Design) | Blocks U4 Code Generation |
@@ -59,6 +60,8 @@
 | U11 | — (distribution) | — | Alpha 1 gate |
 | U12 | — (staging infrastructure) | NFR-3.1, 6.1 (via SR-05) | — (enabler for U13) |
 | U13 | FR-7 (on mobile) | NFR-1.3, NFR-8.2 | 1, 2, 3, 4, 5 on a phone; Alpha 2 gate |
+| U14 | — (test automation) | — | Tier A green in CI on every claimed platform |
+| U15 | Phase 1 FR-6 (default engine changes) | Phase 1 NFR-1.1 | Phase 1 exit criterion 1 with a local model on a phone; G10 closed on macOS |
 | Spike 2.2 | FR-10 | — | 7 |
 
 ## Persona Coverage by Unit
@@ -68,5 +71,9 @@
 | Jordan | U1, U2, U3, U4, U5, U6, U8, U8.1, U9 |
 | Sam | U1, U3, U5, U7, U9 |
 | Alex (regression) | U2, U8.1, U9 |
+
+**Coverage addendum (2026-12-06):** S-24 (proposed) maps to U15. U14 carries no story; it is regression protection for the stories already shipped.
+
+**Persona addendum (2026-12-06):** U15 covers Alex (on-device captioning on a phone) and Jordan (a Zip Broadcast engine on macOS).
 
 **Persona addendum (2026-10-24, mobile alpha):** Alex is covered by U10 and U11 (S-22, captioning on a phone), and Sam by U13 (S-23, viewing on a phone). U12 serves both through U13.
