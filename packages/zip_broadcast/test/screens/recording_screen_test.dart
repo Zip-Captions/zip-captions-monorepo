@@ -1,8 +1,10 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncData;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zip_broadcast/src/models/broadcast_session_state.dart';
 import 'package:zip_broadcast/src/providers/broadcast_recording_notifier.dart';
 import 'package:zip_broadcast/src/providers/obs_connection_notifier.dart';
+import 'package:zip_core/zip_core.dart' show deviceSecuredProvider;
 
 import '../helpers/fake_notifiers.dart';
 import '../helpers/zb_test_harness.dart';
@@ -125,6 +127,7 @@ void main() {
           overrides: [
             broadcastRecordingNotifierProvider
                 .overrideWith(() => stoppedNotifier),
+            deviceSecuredProvider.overrideWithValue(const AsyncData(true)),
             obsConnectionNotifierProvider
                 .overrideWith(FakeDisconnectedObsConnectionNotifier.new),
           ],

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:zip_captions/src/providers/device_auth_provider.dart';
 import 'package:zip_captions/src/services/transcript_export.dart';
 import 'package:zip_captions/src/widgets/export_format_sheet.dart';
 import 'package:zip_captions/src/widgets/transcript_segment_tile.dart';

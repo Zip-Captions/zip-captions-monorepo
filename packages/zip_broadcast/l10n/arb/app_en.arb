@@ -231,6 +231,14 @@
   "@settingsSaveTranscripts": {
     "description": "Label for the Save Transcripts toggle"
   },
+  "settingsSaveTranscriptsNeedsLock": "Requires a device password or biometrics to protect stored transcripts.",
+  "@settingsSaveTranscriptsNeedsLock": {
+    "description": "Shown under Save Transcripts when the device has no authentication"
+  },
+  "settingsSaveTranscriptsUnsupported": "Transcripts are not saved on Linux, because device security cannot be checked.",
+  "@settingsSaveTranscriptsUnsupported": {
+    "description": "Shown under Save Transcripts on Linux"
+  },
   "settingsKeepScreenOn": "Keep Screen On",
   "@settingsKeepScreenOn": {
     "description": "Label for the Keep Screen On wake-lock toggle"

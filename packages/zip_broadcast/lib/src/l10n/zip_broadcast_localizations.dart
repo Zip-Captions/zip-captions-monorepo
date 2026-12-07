@@ -409,6 +409,18 @@ abstract class ZipBroadcastLocalizations {
   /// **'Save Transcripts'**
   String get settingsSaveTranscripts;
 
+  /// Shown under Save Transcripts when the device has no authentication
+  ///
+  /// In en, this message translates to:
+  /// **'Requires a device password or biometrics to protect stored transcripts.'**
+  String get settingsSaveTranscriptsNeedsLock;
+
+  /// Shown under Save Transcripts on Linux
+  ///
+  /// In en, this message translates to:
+  /// **'Transcripts are not saved on Linux, because device security cannot be checked.'**
+  String get settingsSaveTranscriptsUnsupported;
+
   /// Label for the Keep Screen On wake-lock toggle
   ///
   /// In en, this message translates to:

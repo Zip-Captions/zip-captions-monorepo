@@ -5059,6 +5059,172 @@ The answers are recorded in `phase2-unit-of-work.md` (Unit 15). The scope is rew
 
 ---
 
+## CONSTRUCTION - Phase 2 Unit 14: started; Patrol SECURITY-10 record drafted
+**Timestamp**: 2026-12-06
+**User Input** (James Petersen, verbatim): "go"
+
+**AI Response** (Opus; this record is security work, per CLAUDE.local.md):
+- Created the branch `feature/automated-test-suite` off `develop` at `435a6d1` (PR #65 merged).
+- Drafted `construction/automated-test-suite/patrol-security-10.md`.
+  - **Versions:** `patrol` ^4.12.0 as a `zip_captions` dev dependency; `patrol_cli` pinned exactly to 4.10.0 as a host tool.
+  - **Provenance:** verified publisher `leancode.co`, Apache-2.0.
+  - **Lockfile:** a dry run adds exactly five packages (`patrol`, `patrol_finders`, `patrol_log`, `equatable`, `dispose_scope`) and moves no existing entry.
+- **Findings recorded:**
+  1. Patrol's Android plugin carries an on-device HTTP server (http4k/Ktor) and okhttp 2.7.5, and its own Gradle file says it should not be in release builds. A binding obligation now requires inspecting the release AAB/APK and IPA for Patrol code. Finding any is a blocking finding.
+  2. `patrol_cli` sends Google Analytics events by default, so `PATROL_ANALYTICS_ENABLED=false` is required in CI and locally.
+- **Vulnerability scanning verified, after correcting a first draft:** Dependabot alerts are enabled (HTTP 204) and the dependency graph tracks 268 pub packages. `dependabot.yml` covers only Actions version updates. Gradle libraries inside pub plugins are not scanned, which obligation 1 covers.
+
+Awaiting the owner's approval of the record.
+
+**Context**: Branch `feature/automated-test-suite`, uncommitted.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14: Patrol SECURITY-10 record approved
+**Timestamp**: 2026-12-06
+**User Input** (James Petersen, verbatim): "approved"
+
+**AI Response** (Opus): recorded the approval in `patrol-security-10.md` and `aidlc-state.md`. Its §5 obligations bind Code Generation and review. The next stage is Tier A Functional Design, on Sonnet (CLAUDE.md model selection).
+
+**Context**: Branch `feature/automated-test-suite`, uncommitted.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: Functional Design started (desktop)
+**Timestamp**: 2026-12-07T01:11:04Z
+**User Input** (James Petersen, verbatim): "Resume Unit 14 Tier A: start Functional Design, desktop first."
+
+**AI Response** (Sonnet): surveyed the `zip_broadcast` seams, test helpers and CI workflows. Wrote `construction/plans/automated-test-suite-functional-design-plan.md` with seven questions. Awaiting answers; no design artifacts written yet.
+
+**Context**: Branch `feature/automated-test-suite`, uncommitted.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: Functional Design answers (desktop)
+**Timestamp**: 2026-12-07T01:15:41Z
+**User Input** (James Petersen, verbatim): "done" (Questions 1 to 7 in the plan file all answered "A")
+
+**AI Response** (Sonnet): wrote `domain-entities.md`, `business-logic-model.md` and `business-rules.md` under `construction/automated-test-suite/functional-design/`. Read Q5 A as including OBS and browser source in the Q1 A scope. Amended the Unit 14 definition per Q6. Presented for approval.
+
+**Context**: Branch `feature/automated-test-suite`, uncommitted.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: Functional Design (desktop) APPROVED
+**Timestamp**: 2026-12-07T01:19:52Z
+**User Input** (James Petersen, verbatim): "approved, fix the bug in this unit"
+
+**AI Response** (Sonnet): recorded the approval. The browser source address bug is in scope, to be fixed test-first in Code Generation. Started NFR Requirements with four questions in `construction/plans/automated-test-suite-nfr-requirements-plan.md`.
+
+**Context**: Branch `feature/automated-test-suite`, uncommitted.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: NFR Requirements answers (desktop); bug plan approved
+**Timestamp**: 2026-12-07T01:24:49Z
+**User Input** (James Petersen, verbatim): "done, approve your bug plan"
+**Answers** (verbatim): Q1 "X - all three operating systems on pull requests to develop and main that touches the relevant folders. For example, a pull request to develop that's just documentation or ai-dlc process related docs should not trigger the CI"; Q2 "A"; Q3 "A and make a note to remember to check the state of the CI later once we've had a chance to run it a few times"; Q4 "A"
+
+**AI Response** (Sonnet): the browser source fix is approved (show `http://localhost:<port>/`, failing test first). Wrote `nfr-requirements.md` and `tech-stack-decisions.md`; added the CI follow-up to the Backlog. Presented for approval.
+
+**Context**: Branch `feature/automated-test-suite`, uncommitted.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: NFR Requirements (desktop) APPROVED
+**Timestamp**: 2026-12-07T01:25:53Z
+**User Input** (James Petersen, verbatim): "approved"
+
+**AI Response** (Sonnet): recorded the approval. Wrote the NFR Design plan (no questions, with reasons), `nfr-design-patterns.md` and `logical-components.md`. Recommended skipping a separate Infrastructure Design, since the one workflow file is specified in `logical-components.md`. Presented for approval.
+
+**Context**: Branch `feature/automated-test-suite`, uncommitted.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: NFR Design (desktop) APPROVED
+**Timestamp**: 2026-12-07T01:27:01Z
+**User Input** (James Petersen, verbatim): "approve continue"
+
+**AI Response** (Sonnet): recorded the approval, with Infrastructure Design skipped for desktop. Wrote `construction/plans/automated-test-suite-code-generation-plan.md` (19 steps, 34 flows). Approval requested for the plan.
+
+**Context**: Branch `feature/automated-test-suite`, uncommitted.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: Code Generation plan (desktop) APPROVED
+**Timestamp**: 2026-12-07T01:28:14Z
+**User Input** (James Petersen, verbatim): "you write the code, qwen on the spark is deprecated and no longer available. I agree to the split PRs"
+
+**AI Response** (Sonnet): recorded the plan as approved; amended the unit definition for the split PRs. Starting Part 2.
+
+**Context**: Branch `feature/automated-test-suite`, uncommitted.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: settings bug fix; desktop test hang
+**Timestamp**: 2026-12-07T02:38:41Z
+**User Input** (James Petersen, verbatim): "I corrected the other session, it is going to revert its changes to the ai-dlc submodule and do them in a worktree instead. Fix the saved broadcast settings bug. I disagree, macos is not slowing a window, it never moves past the starting tests screen. There's something broken in the actual test. Add the relevant libraries to the docs-mcp server so you can reference accurate information and fix it. Lockfile expanded dependencies are approved"
+
+**AI Response** (Sonnet):
+- Fixed the broadcast settings load in `zip_core`, failing tests first.
+- Indexed `flutter-integration-test-package` (3.47.9) and `flutter-test-bindings` in docs-mcp.
+- Hang: reproduced; the app sat idle inside `pump()`. Hiding the window froze the run and showing it resumed it. Added `support/frame_keeper.dart`. Hidden window: 3 of 3 hung without it, 8 of 8 passed with the final version. The settings bug was not the cause.
+- Not established: that this is the same symptom the owner saw on the starting screen.
+
+**Context**: Branch `feature/automated-test-suite`, uncommitted.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: Code Generation (desktop) complete
+**Timestamp**: 2026-12-07T03:54:28Z
+**User Input** (James Petersen, verbatim, over the course of generation): "what do you mean, \"once your run looks right\" - what do I run?"; (pasted passing run output); "The only thing I see in the app is \"test starting...\" in purple on a black screen"; "ok, I can see the UI doing all kinds of stuff now"; "include the fix"
+
+**AI Response** (Sonnet):
+- The blank window was the harness overriding the view's physical size; it now changes only the pixel ratio (confirmed by the owner).
+- Found that Zip Broadcast never saved transcripts; fixed on the owner's instruction. Recorded the missing device security check in the Backlog.
+- 39 desktop tests pass three times in a row on macOS (about 2 minutes of tests). `melos run analyze` and `melos run test` pass.
+- Presented for approval; push and pull request await the owner.
+
+**Context**: Branch `feature/automated-test-suite`, uncommitted.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: Code Generation (desktop) APPROVED
+**Timestamp**: 2026-12-07T03:55:14Z
+**User Input** (James Petersen, verbatim): "continue"
+
+**AI Response** (Sonnet): recorded the approval. Committing, pushing and opening the pull request to `develop`.
+
+**Context**: Branch `feature/automated-test-suite`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: desktop CI failures on PR 69 fixed
+**Timestamp**: 2026-12-07T04:19:30Z
+**User Input** (James Petersen, verbatim): "pr 69 is blocked"; "yes, switch branches, and continue"
+
+**AI Response** (Sonnet):
+- The navigation drawer overflowed in short windows; it now scrolls. Added `zb_nav_drawer_test.dart`.
+- The test helper `tapOn` tapped before late content settled; it now scrolls until the target stays still.
+- 39 desktop tests pass on macOS, both at the committed window sizes and with the wide window at CI height. NAV-3 passes at the Linux CI height. `flutter analyze` and `flutter test` pass for zip_broadcast.
+- Commit and push await the owner.
+
+**Context**: Branch `feature/automated-test-suite`, uncommitted.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: PR 69 review changes
+**Timestamp**: 2026-12-07T04:41:23Z
+**User Input** (James Petersen, verbatim): "commit and push"; "implement code rabbit's requested changes. include the check in this pr."; "make sure to checkout and pull the branch"; "develop has moved forward, so right after we commit our fixes, we should merge in the latest from develop so that we don't introduce merge conflicts in the pr, but resolve them here first"
+
+**AI Response** (Sonnet):
+- Device security check now gates the transcript writer in `zip_core` for both apps; Zip Broadcast's Settings switch is disabled with an explanation on an unsecured device. `local_auth` (already shipped by Zip Captions) declared in `zip_core`.
+- Desktop tests lay the app out at a fixed size; fallback frames advance time; two assertions tightened.
+
+**Context**: Branch `feature/automated-test-suite`.
+
+---
+
 ## Review contract adopted into project rules (issue #68)
 **Timestamp**: 2026-12-06
 **User Input** (James Petersen, verbatim): "recommendations are good, 67 merged"
@@ -5078,3 +5244,56 @@ The answers are recorded in `phase2-unit-of-work.md` (Unit 15). The scope is rew
 **User Input** (James Petersen, verbatim): "do it"
 
 **AI Response** (Sonnet): added a pointer to the Drift Check in `CONTRIBUTING.md` Section 8, committed, pushed and opened the PR to `develop`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: PR 69 second review round
+**Timestamp**: 2026-12-07T14:17:33Z
+**User Input** (James Petersen, verbatim): "check again for more feedback as another comment from our openhands factory, then let's fix all the defects"
+
+**AI Response** (Sonnet):
+- The device check runs before each session start and resume, and on app focus.
+- Zip Broadcast's Save Transcripts switch can always be turned off; Linux has its own explanation.
+- Updated the Backlog entry. Unit tests for all three packages and 40 desktop tests on macOS pass.
+
+**Context**: Branch `feature/automated-test-suite`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: macOS CI failure in the frame keeper
+**Timestamp**: 2026-12-07T15:04:56Z
+**User Input** (James Petersen, verbatim): "Do we have these automated tests for zip captions as well as zip broadcast, or do we lack coverage for zip captions?"
+
+**AI Response** (Sonnet):
+- The synthetic frame timestamps added for review could run ahead of the engine clock (`elapsedInSeconds >= 0.0` on LIVE-8 in CI). They now run behind it; 40 desktop tests passed five times in a row on macOS.
+- Answered: Zip Captions has unit and widget tests only; app-level tests are the mobile part of Unit 14 Tier A, not started.
+
+**Context**: Branch `feature/automated-test-suite`.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: PR 69 third review round
+**Timestamp**: 2026-12-07T16:10:24Z
+**User Input** (James Petersen, verbatim): "Fix the openhands feedback while we're waiting on the openhands review. Openhands agent is in flight, so it should land in the next 10 or 15 minutes"
+
+**AI Response** (Sonnet):
+- Read as the open review points (CodeRabbit's two on `bd0f324`, matching OpenHands' two major findings): nothing is stored while a device check runs, and a session keeps one writer and timeline when security changes.
+- Unit tests for all three packages and 40 desktop tests on macOS pass.
+
+**Context**: Branch `feature/automated-test-suite`.
+
+## Unit 14 Tier A: PR #69 review fixes on c348294
+**Timestamp**: 2026-12-07T19:50:02Z
+**User Input**: "check"
+**AI Response**: Fixed the open CodeRabbit and OpenHands findings: queued speech writes wait for a running device check and are dropped if it fails; recording screens decide by the last device answer; the Zip Captions Save Transcripts switch can be turned off on an unsecured device. Linux wording unchanged (local_auth has no Linux implementation).
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A: PR #69 review fix on af9ff3f
+**Timestamp**: 2026-12-07T20:16:49Z
+**User Input**: "we got feedback from coderabbit"
+**AI Response**: Fixed the finding: writes waiting on a device check are now dropped when their session stops.
+**Context**: Construction, Unit 14
+
+---

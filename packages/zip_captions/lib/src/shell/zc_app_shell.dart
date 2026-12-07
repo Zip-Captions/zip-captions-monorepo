@@ -32,6 +32,8 @@ class ZcAppShell extends ConsumerStatefulWidget {
 class _ZcAppShellState extends ConsumerState<ZcAppShell> {
   static const _desktopBreakpoint = 768.0;
 
+  late final AppLifecycleListener _deviceCheck;
+
   late final PopOutCaptionTarget _popOutTarget;
 
   /// The loaded copy, cached for the pop-out toggle's label.
@@ -46,6 +48,10 @@ class _ZcAppShellState extends ConsumerState<ZcAppShell> {
   @override
   void initState() {
     super.initState();
+    // Authentication can be removed while the app is in the background.
+    _deviceCheck = AppLifecycleListener(
+      onResume: () => unawaited(ref.refresh(deviceSecuredProvider.future)),
+    );
     _registry = ref.read(captionOutputTargetRegistryProvider);
     _popOutTarget = PopOutCaptionTarget(
       controller: ref.read(popOutWindowControllerProvider),
@@ -139,6 +145,7 @@ class _ZcAppShellState extends ConsumerState<ZcAppShell> {
 
   @override
   void dispose() {
+    _deviceCheck.dispose();
     unawaited(_popOutEvents?.cancel());
     _popOutEvents = null;
     if (_popOutEnabled) {

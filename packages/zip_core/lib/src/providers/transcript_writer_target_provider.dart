@@ -5,6 +5,7 @@ import 'package:zip_core/src/models/caption_event.dart';
 import 'package:zip_core/src/models/recording_state.dart';
 import 'package:zip_core/src/output/transcript_writer_target.dart';
 import 'package:zip_core/src/providers/caption_output_target_registry_provider.dart';
+import 'package:zip_core/src/providers/device_auth_provider.dart';
 import 'package:zip_core/src/providers/recording_state_notifier.dart';
 import 'package:zip_core/src/providers/session_stop_callback_provider.dart';
 import 'package:zip_core/src/providers/transcript_providers.dart';
@@ -19,6 +20,7 @@ import 'package:zip_core/src/providers/transcript_save_outcome_provider.dart';
 /// Kept alive for the app lifetime. Rebuilds when [TranscriptSettingsNotifier]
 /// changes (e.g. user toggles "Save transcripts"); on each rebuild the
 /// previous target is disposed and deregistered before the new one is created.
+/// The target stores speech only while [deviceSecuredProvider] answers true.
 ///
 /// Requires [transcriptRepositoryProvider] to already be in
 /// `AsyncValue.data` state when this provider is first read — call
@@ -55,6 +57,15 @@ final transcriptWriterTargetProvider = Provider<void>((ref) {
       );
     },
   );
+  // The writer outlives changes in device security, so that one session
+  // keeps one timeline. It is told the answer instead.
+  ref.listen(
+    deviceSecuredProvider,
+    (_, next) => target.setDeviceSecured(
+      secured: next.isLoading ? null : next.value ?? false,
+    ),
+    fireImmediately: true,
+  );
   registry.add(target);
 
   // Register finalize callback so RecordingStateNotifier can await it.
@@ -87,3 +98,12 @@ final transcriptWriterTargetProvider = Provider<void>((ref) {
     stopCallback.callback = null;
   });
 });
+
+/// Checks the device again before a session's engine starts or resumes, so
+/// that removed authentication is noticed. Does nothing when nothing has asked
+/// about the device.
+Future<void> recheckDeviceSecurity(Ref ref) async {
+  if (!ref.exists(deviceSecuredProvider)) return;
+  // The writer is listening for the answer; only the wait matters here.
+  final _ = await ref.refresh(deviceSecuredProvider.future);
+}

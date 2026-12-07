@@ -12,7 +12,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zip_captions/src/l10n/zc_strings.dart';
-import 'package:zip_captions/src/providers/device_auth_provider.dart';
 import 'package:zip_captions/src/providers/external_link_provider.dart';
 import 'package:zip_captions/src/screens/settings_screen.dart';
 import 'package:zip_core/zip_core.dart';
@@ -93,17 +92,14 @@ void main() {
       );
     });
 
-    testWidgets('toggle is off when device has no screen lock', (tester) async {
+    testWidgets('a stored choice can still be turned off', (tester) async {
       await _pump(tester, deviceSecured: false, captureEnabled: true);
 
       final toggle = tester.widget<SwitchListTile>(
         find.widgetWithText(SwitchListTile, 'Save transcripts'),
       );
-      expect(
-        toggle.value,
-        isFalse,
-        reason: 'value is always false when device is not secured',
-      );
+      expect(toggle.value, isTrue);
+      expect(toggle.onChanged, isNotNull);
     });
 
     testWidgets('shows explanation subtitle when device has no screen lock', (
