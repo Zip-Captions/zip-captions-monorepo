@@ -67,6 +67,21 @@ For each identified change:
 
 ---
 
+### Drift Check
+
+Run this here, and also on any pull request that changes `CONTRIBUTING.md` or a GitHub
+ruleset.
+
+- [ ] Branch protection statements (`docs/BRANCH_PROTECTION.md`, `CONTRIBUTING.md`) match
+      the live rulesets. Read each ruleset by id, as `docs/BRANCH_PROTECTION.md` describes.
+- [ ] `CONTRIBUTING.md` sections do not duplicate or contradict each other, and references
+      to section numbers still point at the right section.
+
+Each fix cites the live ruleset or the section it resolves. Changes to `docs/` still need
+per-change approval.
+
+---
+
 ## Step 4: Organize aidlc-docs Directory
 
 After cleanup, ensure the `aidlc-docs/` directory is well-organized for future reference:
