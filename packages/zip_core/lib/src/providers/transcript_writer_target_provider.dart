@@ -5,6 +5,7 @@ import 'package:zip_core/src/models/caption_event.dart';
 import 'package:zip_core/src/models/recording_state.dart';
 import 'package:zip_core/src/output/transcript_writer_target.dart';
 import 'package:zip_core/src/providers/caption_output_target_registry_provider.dart';
+import 'package:zip_core/src/providers/device_auth_provider.dart';
 import 'package:zip_core/src/providers/recording_state_notifier.dart';
 import 'package:zip_core/src/providers/session_stop_callback_provider.dart';
 import 'package:zip_core/src/providers/transcript_providers.dart';
@@ -12,7 +13,7 @@ import 'package:zip_core/src/providers/transcript_save_outcome_provider.dart';
 
 /// Registers a [TranscriptWriterTarget] with
 /// [captionOutputTargetRegistryProvider] whenever transcript capture is
-/// enabled, and wires [sessionStopCallbackProvider] so that
+/// enabled on a secured device, and wires [sessionStopCallbackProvider] so that
 /// [RecordingStateNotifier.stop] can await finalization before emitting
 /// [StoppedState].
 ///
@@ -26,7 +27,7 @@ import 'package:zip_core/src/providers/transcript_save_outcome_provider.dart';
 /// before reading this provider.
 final transcriptWriterTargetProvider = Provider<void>((ref) {
   final settings = ref.watch(transcriptSettingsNotifierProvider);
-  if (!settings.captureEnabled) {
+  if (!ref.watch(transcriptSavingActiveProvider)) {
     ref.read(sessionStopCallbackProvider).callback = null;
     return;
   }

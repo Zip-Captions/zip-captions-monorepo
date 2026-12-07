@@ -120,7 +120,7 @@ void settingsFlows() {
       await waitFor(
         tester,
         'the stored password',
-        () => fieldText(tester, l10n.settingsObsPassword).isNotEmpty,
+        () => fieldText(tester, l10n.settingsObsPassword) == 'not-a-secret',
       );
       await world.close(tester);
     });

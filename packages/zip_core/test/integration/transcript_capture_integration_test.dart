@@ -18,6 +18,7 @@ import 'package:zip_core/src/models/stt_result.dart';
 import 'package:zip_core/src/models/wake_lock_settings.dart';
 import 'package:zip_core/src/output/transcript_repository.dart';
 import 'package:zip_core/src/providers/base_settings_notifier.dart';
+import 'package:zip_core/src/providers/device_auth_provider.dart';
 import 'package:zip_core/src/providers/recording_state_notifier.dart';
 import 'package:zip_core/src/providers/resolved_locale_id_provider.dart';
 import 'package:zip_core/src/providers/session_stop_callback_provider.dart';
@@ -53,6 +54,9 @@ void main() {
   late TranscriptRepository repo;
   late MockWakeLockService mockWakeLock;
 
+  var deviceSecured = true;
+  tearDown(() => deviceSecured = true);
+
   setUp(() async {
     final db = await buildTestDatabase();
     repo = TranscriptRepository(db);
@@ -77,17 +81,37 @@ void main() {
         wakeLockServiceProvider.overrideWithValue(mockWakeLock),
         resolvedLocaleIdProvider.overrideWithValue('en-US'),
         transcriptRepositoryProvider.overrideWith((_) async => repo),
+        deviceSecuredProvider.overrideWith((_) async => deviceSecured),
       ],
     );
 
     container.read(sttEngineRegistryProvider).register(mockEngine);
     await container.read(transcriptRepositoryProvider.future);
+    await container.read(deviceSecuredProvider.future);
     container.read(transcriptWriterTargetProvider);
   });
 
   tearDown(() async {
     container.dispose();
     await repo.dispose();
+  });
+
+  group('device security', () {
+    test('nothing is saved on a device without authentication', () async {
+      deviceSecured = false;
+      container.invalidate(deviceSecuredProvider);
+      await container.read(deviceSecuredProvider.future);
+      container.read(transcriptWriterTargetProvider);
+      final notifier = container.read(recordingStateNotifierProvider.notifier);
+
+      await notifier.start();
+      mockEngine.emitResult(_finalResult());
+      await Future<void>.delayed(Duration.zero);
+      await notifier.stop();
+      await Future<void>.delayed(Duration.zero);
+
+      expect(await repo.getSessions(), isEmpty);
+    });
   });
 
   group('transcript capture — full session lifecycle', () {

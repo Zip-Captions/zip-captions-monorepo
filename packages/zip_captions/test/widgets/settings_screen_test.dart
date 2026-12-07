@@ -12,7 +12,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zip_captions/src/l10n/zc_strings.dart';
-import 'package:zip_captions/src/providers/device_auth_provider.dart';
 import 'package:zip_captions/src/providers/external_link_provider.dart';
 import 'package:zip_captions/src/screens/settings_screen.dart';
 import 'package:zip_core/zip_core.dart';

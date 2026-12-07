@@ -15,16 +15,16 @@
 | Zip Broadcast never saved transcripts | The shell watches `transcriptWriterTargetProvider` | CAP-3 |
 | The navigation drawer overflowed in short windows, hiding Settings | The drawer scrolls, with Settings still pinned when there is room | `zb_nav_drawer_test.dart`, NAV-3 |
 
-## Open: device security
+## Device security
 
-Zip Broadcast has no device authentication check. With saving now working, it saves transcripts on a device without a password or biometrics, against the constraint in `AGENTS.md`. Needs an approved approach.
+The transcript writer in `zip_core` saves only when the device reports authentication (`deviceSecuredProvider`, moved from Zip Captions). This enforces the `AGENTS.md` constraint in both apps; Zip Captions previously only disabled the Settings switch. Linux cannot be checked, so it does not save; on Windows the check requires Windows Hello.
 
 ## Harness lessons
 
-- Do not override the test view's physical size: the window then never shows the app. Change the device pixel ratio.
+- Do not override the test view's physical size: the window then never shows the app. Lay the app out at a fixed size and scale it to the window.
 - macOS delivers no frames to a window that is not displayed, so `pump()` stalls: `support/frame_keeper.dart`.
 - Keep scrolling to a target until it is still before tapping: late content can push it off screen, and Home and Settings share labels during transitions.
 
 ## Not yet proven
 
-- Linux and Windows: the first CI run failed NAV-3 (both) and AUD-1, AUD-2 (Linux). Fixed and reproduced on macOS at the CI window heights; awaiting a CI rerun.
+- Linux and Windows: the first CI run failed NAV-3 (both) and AUD-1, AUD-2 (Linux). Fixed; all three platforms passed on the rerun.

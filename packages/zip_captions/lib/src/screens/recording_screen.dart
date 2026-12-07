@@ -184,9 +184,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
         // `LateInitializationError`. BR-U10-60: only nothing recognised and a
         // failed save have a notice, and only with capture on. Once per
         // session.
-        final captureOn = ref
-            .read(transcriptSettingsNotifierProvider)
-            .captureEnabled;
+        final captureOn = ref.read(transcriptSavingActiveProvider);
         final read = ref.read(transcriptSaveOutcomeProvider);
         TranscriptSaveResult? outcome;
         if (captureOn &&

@@ -31,9 +31,7 @@ void main() {
       'broadcast.autoStartCaptioning': true,
     });
 
-    container.read(broadcastSettingsNotifierProvider);
-    await pumpEventQueue();
-
+    // No pump: callers rely on the stored values being there at once.
     expect(
       container.read(broadcastSettingsNotifierProvider),
       const BroadcastSettings(

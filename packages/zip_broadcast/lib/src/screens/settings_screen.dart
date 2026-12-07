@@ -432,18 +432,27 @@ class _TranscriptsDetail extends ConsumerWidget {
         ref.watch(transcriptSettingsNotifierProvider);
     final wakeLock = ref.watch(wakeLockSettingsNotifierProvider);
 
+    final deviceSecured = ref.watch(deviceSecuredProvider).value;
+    final secured = deviceSecured ?? false;
+
     final l10n = ZipBroadcastLocalizations.of(context)!;
     return ListView(
       key: const ValueKey('transcripts'),
       children: [
         SwitchListTile(
           title: Text(l10n.settingsSaveTranscripts),
-          value: transcriptSettings.captureEnabled,
-          onChanged: (v) => unawaited(
-            ref
-                .read(transcriptSettingsNotifierProvider.notifier)
-                .setCaptureEnabled(value: v),
-          ),
+          // Not shown while the check is still running.
+          subtitle: deviceSecured == false
+              ? Text(l10n.settingsSaveTranscriptsNeedsLock)
+              : null,
+          value: transcriptSettings.captureEnabled && secured,
+          onChanged: secured
+              ? (v) => unawaited(
+                  ref
+                      .read(transcriptSettingsNotifierProvider.notifier)
+                      .setCaptureEnabled(value: v),
+                )
+              : null,
         ),
         SwitchListTile(
           title: Text(l10n.settingsKeepScreenOn),

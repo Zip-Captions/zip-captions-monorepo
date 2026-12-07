@@ -29,6 +29,33 @@ const narrowWindow = 600.0;
 
 final l10n = ZipBroadcastLocalizationsEn();
 
+/// The logical height of the app, whatever the shape of the runner's window.
+const windowHeight = 800.0;
+
+/// Lays the app out at [size] and scales it to fit the real window.
+///
+/// The view's own size cannot be overridden: the app then renders frames that
+/// do not match the window, which never shows them.
+class _FixedWindow extends StatelessWidget {
+  const _FixedWindow({required this.size, required this.child});
+
+  final Size size;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return FittedBox(
+      child: SizedBox.fromSize(
+        size: size,
+        child: MediaQuery(
+          data: MediaQuery.of(context).copyWith(size: size),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
 /// Everything outside the app, faked, for one test.
 class TestWorld {
   TestWorld._(this.prefs, this.browserSourcePort, this.auth);
@@ -72,6 +99,9 @@ class TestWorld {
   /// The latest engine built for each audio input id.
   final engines = <String, MockSttEngine>{};
 
+  /// Whether the device reports a password or biometrics.
+  bool deviceSecured = true;
+
   /// Input ids whose engine fails to initialise.
   final failingInit = <String>{};
 
@@ -82,19 +112,18 @@ class TestWorld {
 
   /// Starts the app as `main.dart` composes it.
   Future<void> launch(WidgetTester tester, {double width = wideWindow}) async {
-    // Only the pixel ratio changes. Overriding the physical size makes the app
-    // render frames that do not match the real window, which then never shows
-    // them: it stays on "Test starting...".
-    tester.view.devicePixelRatio = tester.view.physicalSize.width / width;
     zbRouter.go('/');
     // Without this, `enterText` has no keyboard to type into on a live device.
     tester.testTextInput.register();
     await tester.pumpWidget(
-      ProviderScope(
+      _FixedWindow(
+        size: Size(width, windowHeight),
+        child: ProviderScope(
         key: UniqueKey(),
         retry: noProviderRetry,
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
+          deviceSecuredProvider.overrideWith((ref) async => deviceSecured),
           authServiceProvider.overrideWithValue(auth),
           captioningStarterProvider.overrideWith(
             BroadcastCaptioningStarter.new,
@@ -128,6 +157,7 @@ class TestWorld {
           ),
         ],
         child: const ZipBroadcastApp(),
+        ),
       ),
     );
     await waitForFinder(tester, find.text(l10n.homeStartBroadcast));
@@ -137,7 +167,6 @@ class TestWorld {
   Future<void> close(WidgetTester tester) async {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 300));
-    tester.view.reset();
   }
 
   /// Emits one scripted result from the engine of input [id].

@@ -10,6 +10,7 @@ export 'src/models/models.dart';
 export 'src/output/on_screen_caption_target.dart';
 export 'src/output/transcript_repository.dart';
 export 'src/output/transcript_writer_target.dart';
+export 'src/providers/device_auth_provider.dart';
 export 'src/providers/providers.dart';
 export 'src/services/services.dart';
 export 'src/stt/stt.dart';

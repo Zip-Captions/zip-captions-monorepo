@@ -25,8 +25,12 @@ void keepFramesComing({
       // turned off, which is exactly when a frame is needed.
       if (sinceLastFrame.elapsed > patience &&
           binding.schedulerPhase == SchedulerPhase.idle) {
+        // A timestamp that moves on, or animations never finish. It stays
+        // behind the engine's clock, so later real frames do not go back.
         binding
-          ..handleBeginFrame(null)
+          ..handleBeginFrame(
+            binding.currentSystemFrameTimeStamp + sinceLastFrame.elapsed,
+          )
           ..handleDrawFrame();
       }
     });

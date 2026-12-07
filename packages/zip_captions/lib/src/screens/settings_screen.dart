@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:zip_captions/src/l10n/zc_strings.dart';
-import 'package:zip_captions/src/providers/device_auth_provider.dart';
 import 'package:zip_captions/src/providers/external_link_provider.dart';
 import 'package:zip_captions/src/providers/settings_notifier.dart';
 import 'package:zip_core/zip_core.dart';

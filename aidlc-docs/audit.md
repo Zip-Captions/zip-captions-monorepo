@@ -5210,3 +5210,15 @@ Awaiting the owner's approval of the record.
 - Commit and push await the owner.
 
 **Context**: Branch `feature/automated-test-suite`, uncommitted.
+
+---
+
+## CONSTRUCTION - Phase 2 Unit 14 Tier A: PR 69 review changes
+**Timestamp**: 2026-12-07T04:41:23Z
+**User Input** (James Petersen, verbatim): "commit and push"; "implement code rabbit's requested changes. include the check in this pr."; "make sure to checkout and pull the branch"; "develop has moved forward, so right after we commit our fixes, we should merge in the latest from develop so that we don't introduce merge conflicts in the pr, but resolve them here first"
+
+**AI Response** (Sonnet):
+- Device security check now gates the transcript writer in `zip_core` for both apps; Zip Broadcast's Settings switch is disabled with an explanation on an unsecured device. `local_auth` (already shipped by Zip Captions) declared in `zip_core`.
+- Desktop tests lay the app out at a fixed size; fallback frames advance time; two assertions tightened.
+
+**Context**: Branch `feature/automated-test-suite`.

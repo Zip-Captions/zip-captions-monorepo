@@ -161,6 +161,7 @@ Future<void> _pump(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         recordingStateNotifierProvider.overrideWith(() => notifier),
+        deviceSecuredProvider.overrideWithValue(const AsyncData(true)),
         onScreenCaptionTargetProvider.overrideWith(
           (ref) => const Stream.empty(),
         ),
@@ -289,6 +290,7 @@ void main() {
               await SharedPreferences.getInstance(),
             ),
             recordingStateNotifierProvider.overrideWith(() => notifier),
+            deviceSecuredProvider.overrideWithValue(const AsyncData(true)),
             onScreenCaptionTargetProvider.overrideWith(
               (ref) => const Stream.empty(),
             ),

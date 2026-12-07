@@ -77,7 +77,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
         ref.read(broadcastRecordingNotifierProvider.notifier);
     final obsStatus = ref.watch(obsConnectionNotifierProvider);
     final outputSettings = ref.watch(outputTargetSettingsNotifierProvider);
-    final transcriptSettings = ref.watch(transcriptSettingsNotifierProvider);
+    final savingTranscripts = ref.watch(transcriptSavingActiveProvider);
     final hasAudioInputs = ref.watch(audioInputConfigNotifierProvider).isNotEmpty;
 
     ref.listen<BroadcastSessionState>(
@@ -86,7 +86,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
         if (!context.mounted) return;
         if (next is BroadcastStoppedState) {
           ref.invalidate(transcriptSessionListProvider(''));
-          final goToHistory = transcriptSettings.captureEnabled;
+          final goToHistory = savingTranscripts;
           // Reset to idle now — this screen's initState only clears a
           // stale stopped session on re-entry, which never happens when
           // navigating home, leaving Home's Start button stuck disabled.

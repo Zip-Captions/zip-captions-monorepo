@@ -97,6 +97,23 @@ void captioningFlows() {
       await world.close(tester);
     });
 
+    testWidgets('CAP-4 an unsecured device saves no transcript', (
+      tester,
+    ) async {
+      final world = await TestWorld.create()
+        ..deviceSecured = false;
+      await world.launch(tester);
+      await startCaptioning(tester, world);
+      world.say('marker-1');
+      await waitForFinder(tester, _marker(1));
+
+      await tapOn(tester, find.byTooltip(l10n.recordingControlsStop));
+
+      await waitForFinder(tester, find.byType(HomeScreen));
+      expect((await world.transcripts.getSessions()).length, 0);
+      await world.close(tester);
+    });
+
     for (final failure in ['initialise', 'start listening']) {
       testWidgets('CAP-5 an engine that fails to $failure shows an error', (
         tester,

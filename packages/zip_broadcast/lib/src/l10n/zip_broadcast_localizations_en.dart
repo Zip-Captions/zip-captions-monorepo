@@ -186,6 +186,10 @@ class ZipBroadcastLocalizationsEn extends ZipBroadcastLocalizations {
   String get settingsSaveTranscripts => 'Save Transcripts';
 
   @override
+  String get settingsSaveTranscriptsNeedsLock =>
+      'Requires a device password or biometrics to protect stored transcripts.';
+
+  @override
   String get settingsKeepScreenOn => 'Keep Screen On';
 
   @override
