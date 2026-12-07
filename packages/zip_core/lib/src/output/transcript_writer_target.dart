@@ -142,6 +142,17 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
     });
   }
 
+  /// Drops speech still waiting on a check, held or queued: its session is
+  /// over, or no answer can arrive.
+  void _dropUnchecked() {
+    _held.clear();
+    if (_check case final check?) {
+      _refuseQueuedWrites();
+      check.complete();
+      _check = null;
+    }
+  }
+
   void _handleResult(SttResultEvent event, int at) {
     if (event.result.isFinal) {
       _handleFinalResult(event, at);
@@ -190,7 +201,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
         : _now().millisecondsSinceEpoch - _sessionStartMs!;
     _lastFinalBySource.clear();
     _pendingStartBySource.clear();
-    _held.clear();
+    _dropUnchecked();
     _sessionId = null;
     _sessionStartAt = null;
     _sessionStartMs = null;
@@ -226,15 +237,9 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
 
   @override
   void dispose() {
-    // No answer can arrive any more, so nothing still waiting is written.
-    if (_check case final check?) {
-      _refuseQueuedWrites();
-      check.complete();
-      _check = null;
-    }
     _lastFinalBySource.clear();
     _pendingStartBySource.clear();
-    _held.clear();
+    _dropUnchecked();
     _sessionId = null;
     _sessionStartAt = null;
     _sessionStartMs = null;
@@ -428,7 +433,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
         _sessionStartMs = _sessionStartAt!.millisecondsSinceEpoch;
         _lastFinalBySource.clear();
         _pendingStartBySource.clear();
-        _held.clear();
+        _dropUnchecked();
         _row = null;
         _log.fine(
           'session started: sessionId=${state.sessionId}',
@@ -441,7 +446,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
         _sessionStartMs = null;
         _lastFinalBySource.clear();
         _pendingStartBySource.clear();
-        _held.clear();
+        _dropUnchecked();
         _row = null;
       case PausedState() || ReconnectingState():
         break;
@@ -459,7 +464,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
       );
       _lastFinalBySource.clear();
       _pendingStartBySource.clear();
-      _held.clear();
+      _dropUnchecked();
       _sessionId = null;
       _sessionStartAt = null;
       _sessionStartMs = null;
@@ -483,7 +488,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
     });
     _lastFinalBySource.clear();
     _pendingStartBySource.clear();
-    _held.clear();
+    _dropUnchecked();
     _sessionId = null;
     _sessionStartAt = null;
     _sessionStartMs = null;

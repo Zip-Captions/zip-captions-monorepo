@@ -5289,3 +5289,11 @@ Awaiting the owner's approval of the record.
 **Context**: Construction, Unit 14
 
 ---
+
+## Unit 14 Tier A: PR #69 review fix on af9ff3f
+**Timestamp**: 2026-12-07T20:16:49Z
+**User Input**: "we got feedback from coderabbit"
+**AI Response**: Fixed the finding: writes waiting on a device check are now dropped when their session stops.
+**Context**: Construction, Unit 14
+
+---

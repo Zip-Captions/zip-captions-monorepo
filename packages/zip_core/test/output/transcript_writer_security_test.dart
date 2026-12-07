@@ -94,6 +94,19 @@ void main() {
     expect(await saved(), [('one', 10000)]);
   });
 
+  test(
+    'writes waiting on a check are dropped when the session stops',
+    () async {
+      say('one', atSecond: 10);
+      writer.setDeviceSecured(secured: null);
+      final stopped = writer.finalizeCurrentSession();
+      writer.setDeviceSecured(secured: true);
+      await stopped;
+
+      expect(await repo.getSegments('s'), isEmpty);
+    },
+  );
+
   test('a row dropped before it was created is asked for again', () async {
     writer.setDeviceSecured(secured: null);
     say('held', atSecond: 10);
