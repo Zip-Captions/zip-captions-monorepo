@@ -95,9 +95,6 @@ class _ZbAppShellState extends ConsumerState<ZbAppShell> {
     _overlayEvents = _overlayTarget.events.listen(_onOverlayEvent);
     _popOutEvents = _popOutTarget.events.listen(_onPopOutEvent);
 
-    // Register transcript target (always active).
-    ref.read(transcriptWriterTargetProvider);
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _syncTargets(ref.read(outputTargetSettingsNotifierProvider));
@@ -437,6 +434,10 @@ class _ZbAppShellState extends ConsumerState<ZbAppShell> {
 
   @override
   Widget build(BuildContext context) {
+    // Watched, not read: the writer registers only once the transcript
+    // repository has opened, and again when Save Transcripts changes.
+    ref.watch(transcriptWriterTargetProvider);
+
     ref.listen<OutputTargetSettings>(
       outputTargetSettingsNotifierProvider,
       (prev, next) => _syncTargets(next),
