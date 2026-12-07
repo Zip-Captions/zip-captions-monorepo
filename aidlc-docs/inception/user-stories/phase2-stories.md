@@ -729,6 +729,65 @@ Then no caption text appears in the logs
 
 ---
 
+### S-24: Captioning with an On-Device Model (PROPOSED 2026-12-06)
+**Feature Area:** Speech recognition | **FR:** none new. It changes which engine Phase 1 FR-6 uses by default | **NFR:** Phase 1 NFR-1.1 (< 1 s perceived latency) | **Packages:** zip_core, zip_captions, zip_broadcast
+**Personas:** Alex (Zip Captions on a phone), Jordan (Zip Broadcast on a Mac)
+
+> As a Zip Captions user on a phone, or a broadcaster on a Mac, I caption with a speech model that runs on my own device, without setting up the operating system's dictation and without my audio leaving the device.
+
+**Brownfield note:** Proposed 2026-12-06 from issue #59 (owner MVP policy) and gap G10. Unit 15 delivers it (`phase2-unit-of-work.md`). It supersedes Phase 1 Unit 7's default engine and Unit 10 Amendment 03's engine choice. The platform recogniser stays as the mobile fallback. **The model is chosen by a bake-off between Nemotron 3.5 and Whistle (Unit 15 Q2).** The criteria below hold for either. If a bundled model wins, the download criteria apply only to an optional larger model.
+
+**Acceptance Criteria:**
+
+```gherkin
+Given Zip Captions on an iPhone or Android phone with the local model available
+When the user starts captioning and speaks English or French
+Then live captions appear from the local model, with no Apple Dictation or keyboard setup required
+And captioning works with the device in airplane mode
+
+Given Zip Captions on a phone with no local model installed for the session's language
+When the user starts captioning
+Then the app offers the model download with its size before using any download allowance
+And until the model is installed, captioning uses the device recogniser, clearly labelled as the fallback
+
+Given Zip Broadcast on a desktop with no local model installed
+When the broadcaster starts captioning or goes live with captions
+Then the app offers the model download with its size, shows its progress, and starts captioning once the model is installed
+And no platform recogniser is used in the meantime
+
+Given the engine picker in Settings
+When the user opens it
+Then it lists Automatic (the default), each installed local model, and, on a phone, Device recogniser
+And the engine in use is always shown during a session
+
+Given the silence setting (enabled flag and minutes, default 5)
+When no speech is recognised for the set number of minutes
+Then Zip Captions (enabled by default) stops the session with its notice
+And Zip Broadcast (disabled by default, when enabled) pauses captioning while the broadcast stays live, viewers see the captions-paused state, and the broadcaster resumes by hand
+
+Given the local engine fails to start (a missing, corrupt or unverifiable model, or not enough memory)
+When the user starts captioning
+Then the app falls back to the device recogniser, labelled, or shows a failure with a way forward; it never shows a blank caption screen
+
+Given a model file whose checksum does not match the catalog
+When the app prepares the engine
+Then the file is not used, and the user is offered a fresh download
+
+Given Zip Broadcast on macOS with the local model available
+When the broadcaster goes live with one or more audio inputs
+Then each input is captioned by the local model, the model is loaded into memory once, and macOS asks for microphone access the first time
+
+Given any session with the local engine
+When captions are produced
+Then no recognised text is written to logs, telemetry or test output (SECURITY-03)
+```
+
+**Verification:** a physical pass on the Pixel 6, the iPhone 11 Pro and this Mac, through the app's own flows. A captions run counts only with recognised text on screen, a segment count above 0, the expected locale and no toast. Host-side real-recognition tests use bundled clips and assert counts and states, never words.
+
+**Dependencies:** S-22 (Alpha 1 builds); Unit 14 Tier A (regression net, Unit 15 Q1).
+
+---
+
 ## Security Review Stories
 
 Each review produces an approach document in the relevant unit's design folder and needs explicit human approval. The listed implementation stories cannot start Code Generation until their review is approved.

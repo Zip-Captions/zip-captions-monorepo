@@ -170,3 +170,23 @@ Where Unit 9 (and the multilingual STT unit) fall relative to Units 10 and 11 is
 | Signing keys, `key.properties`, CI signing secrets | U10 (handling policy), U11 (CI lanes) | U13 | Never in git; GitHub Actions secrets only (Security Baseline) |
 | Staging `--dart-define` values (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `ICE_SERVER_URLS`, `BROADCAST_BASE_URL`) | U12 | U13, U11's release lanes | Staging only; kept separate from Phase 6 production infrastructure |
 | Virtual-device QA procedure (`flutter-agent-lens`) | U10 | U11, U12, U13 | Defined in `phase2-unit-of-work.md`, "Virtual-device development and QA"; extended, not forked
+
+## Units 14 and 15, appended 2026-12-06
+
+| Unit | Depends on | Notes |
+|---|---|---|
+| U14 Automated Test Suite (Tier A approved 2026-12-06) | U10 (merged) | Tier A desktop first, then Tier A mobile. Tier B is still proposed |
+| U15 Local-Model Speech Engine (proposed) | U11 (merged), U14 Tier A (Q1 = A) | Not U9 or U12: local captioning needs no backend. The measurement spike runs before U15's NFR Requirements is approved |
+
+```
+U14 Tier A desktop ──► U14 Tier A mobile ──► U15 Local-Model Speech Engine ──► (Zip Broadcast macOS alpha: distribution, U12, U13)
+```
+
+**Text alternative:** Unit 14's Tier A runs first, desktop then mobile. Unit 15 follows, so the engine swap lands with app-level regression tests in place. The Zip Broadcast macOS alpha work comes after Unit 15: macOS distribution (no unit yet), then Units 12 and 13. Unit 15 closes G10, the desktop engine that alpha needs.
+
+The parked on-device multilingual unit (Parakeet, simulated streaming) stays unnumbered. Under Unit 15 Q12 = A it is "Unit B" of its own 2026-10-25 revision proposal, revisited only if the measurements show the chosen model's accuracy is short for nl, pl or de.
+
+| Resource | Owner unit | Consumers | Coordination |
+|---|---|---|---|
+| Shared PCM capture service (16 kHz mono PCM16) | U15 | any later local engine | One capture path in `zip_core`; no second recorder |
+| Local-model catalog (rows, SHA-256 pins) | U15 | the parked "Unit B" | Additive rows only; a pin mismatch blocks use

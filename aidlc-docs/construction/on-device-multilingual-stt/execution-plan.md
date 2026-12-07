@@ -1,5 +1,7 @@
 # Execution Plan: On-Device Multilingual STT
 
+> **Update 2026-12-06**: the "Unit A" of the 2026-10-25 revision proposal (below) is now **proposed as Unit 15: Local-Model Speech Engine** (`aidlc-docs/inception/application-design/phase2-unit-of-work.md`), from issue #59 and gap G10. Its Q12 recommends that this unit stays parked as "Unit B" (Parakeet, an optional accuracy tier); that question was not yet answered at the time of writing. The model shortlist was refreshed in `../spikes/stt-model-survey-2026-12-06.md`: Nemotron 3.5 streaming and Cactus Whistle, with Parakeet Redux, at 328 MB, as a smaller option for this unit. Nothing else in this file is changed.
+
 **Date**: 2026-10-20
 **Status**: PARKED (human decision, recorded 2026-10-21). OQ-1/OQ-2/OQ-3 RESOLVED (all option A). Functional Design plan answers collected 2026-10-20 (14/14, all option A; Q1 refined in review for the streaming-caption premise — the engine's decode strategy is sherpa-onnx's documented **simulated-streaming** pattern: interim re-decodes while the user speaks + final on VAD end-of-speech). The four FD artifacts + handoff summary are **written and committed, awaiting the human FD-approval gate** — that gate has NOT been passed. Pickup path: Section "Parking and Pickup" below and the unit `README.md`.
 **Unit number**: unassigned — see Open Question OQ-1 (roadmap placement is a human decision; this plan deliberately does not edit `docs/` or the inception unit-of-work artifacts).

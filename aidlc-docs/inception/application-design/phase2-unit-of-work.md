@@ -444,7 +444,7 @@ Rules for this table:
 
 ### Unit 14: Automated Test Suite (Device QA + Regression Coverage)
 
-**Raised**: 2026-10-30 by James Petersen during the Unit 10 physical-device pass ("is there any way to define these tests in code so that we can re-run the entire suite with an automation rather than requiring an active LLM session?"), and recorded in the Backlog (`aidlc-state.md`). **Rescoped same day by James Petersen**: "The intent of this unit we're describing is to cover the software with high quality tests that can help us during the remainder of the build. We are not going to restrict it to only zip-captions nor restrict it to only on-device tests. I want to ensure that we are using a solid testing approach to cover the platform, so that future automated builds can check quality." The unit is therefore the project's automated quality suite: both apps, all shipped platforms, run by the automated build and available for PR review. **Unit definition PROPOSED 2026-10-30 (rescoped), awaiting James Petersen's approval.** Unit numbers stay James Petersen's to assign (the Units 10-13 precedent): if the parked on-device multilingual STT unit is approved before this one, the numbers are swapped.
+**Raised**: 2026-10-30 by James Petersen during the Unit 10 physical-device pass ("is there any way to define these tests in code so that we can re-run the entire suite with an automation rather than requiring an active LLM session?"), and recorded in the Backlog (`aidlc-state.md`). **Rescoped same day by James Petersen**: "The intent of this unit we're describing is to cover the software with high quality tests that can help us during the remainder of the build. We are not going to restrict it to only zip-captions nor restrict it to only on-device tests. I want to ensure that we are using a solid testing approach to cover the platform, so that future automated builds can check quality." The unit is therefore the project's automated quality suite: both apps, all shipped platforms, run by the automated build and available for PR review. **Unit definition PROPOSED 2026-10-30 (rescoped). Tier A APPROVED 2026-12-06 by James Petersen** ("Let's also approve the unit 14 CI tests"). Tier A is the CI suite on virtual devices and desktop below. The unit number 14 is confirmed with it. **Tier B (the physical-device suite) stays PROPOSED**, awaiting its own approval. Tier A can be built and merged without Tier B. The approval does not cover the new dev dependencies: `patrol` and `patrol_cli` still need their SECURITY-10-style record before Code Generation (see Dependencies). The desktop `integration_test` tier needs no pub.dev dependency.
 
 **Packages**: zip_captions (`patrol_test/` — Patrol 4's test directory, not `integration_test/` — and app-level desktop tests), zip_broadcast (app-level desktop tests), CI (`.github/workflows/`), both `pubspec.yaml` files (dev dependencies only). `zip_core` is not changed. Production code is not changed except where a test genuinely cannot reach a flow through the UI, which is a stop-and-ask, not a workaround.
 
@@ -496,11 +496,128 @@ For Functional Design: Patrol's native permission handling on iOS works only whe
 
 **Devices**: Pixel 6, adb serial `25071FDF600953`, Android 17, cleared for this project. iOS: a physical iPhone with Developer Mode and a signing team, device to be named by James Petersen (the Simulator cannot substitute for Tier B: `simctl privacy` cannot pre-grant speech recognition, OQ-MA-1).
 
+**Branch (updated 2026-12-06)**: `feature/mobile-device-test-suite` carried only this definition, merged as PR #46. Construction starts on a fresh branch from `develop`. That branch is not rebased.
+
 **Dependencies**: Unit 10 (decided 2026-10-30), merged to `develop` on 2026-10-31 as `008fd8a` (PR #44). `feature/mobile-device-test-suite` was rebased onto `develop` after that merge. All tiers share that one base (James Petersen: "we will be working from that state once that PR is merged"). `patrol`, `patrol_cli` and any audio-playback package are new dev dependencies and need James Petersen's approval with a SECURITY-10-style record before Code Generation (the Unit 8.1 `window_manager` precedent). `integration_test` is an SDK package, so no pub.dev dependency, but it needs a `pubspec.yaml` entry in each app.
 
 **Verification**: a Tier B test counts as passing only when it has run on the device. A Tier A test counts as passing only when it has run green in CI on the virtual device or platform it claims. The unit's Build and Test is the full Tier A suite green in CI plus the Tier B suite (including the long-running tag) passing on the Pixel 6 (and on the iPhone once one is assigned) during this unit's own run; afterwards Tier B runs on demand, not on a schedule.
 
 **Sequencing** (James Petersen, 2026-10-30: "as soon as possible so that we can leverage it during the remaining build phases"): all three tiers are built on the one branch off `develop`, in this order: Tier A desktop (`zip_broadcast`) first, which is usable for PR review straight away; then Tier A mobile (`zip_captions` on the emulator and Simulator); then Tier B on the physical phones. Unit 10 has merged, so nothing waits on it.
+
+---
+
+### Unit 15: Local-Model Speech Engine (APPROVED 2026-12-06)
+
+**Raised**: 2026-12-06 by James Petersen, from GitHub issue #59 (high priority), opened during the iOS TestFlight gate session. The owner's MVP policy is that **sherpa-onnx local models are the primary speech engine on iOS and Android, and the platform recogniser is a fallback only**. On 2026-12-06 James Petersen directed that this unit **also covers G10**, the desktop engine for Zip Broadcast. **Status: APPROVED 2026-12-06 by James Petersen** ("approved, commit and pr"), including the number 15. Q1-Q12 and C1-C4b are answered. The shaping decisions are in `aidlc-docs/construction/plans/local-model-stt-unit-definition-questions.md`. **Answered 2026-12-06 by James Petersen** (`local-model-stt-unit-definition-questions.md`):
+
+| Q | Answer |
+|---|---|
+| Q1 | A: Unit 15, after Unit 14 Tier A |
+| Q2 (revised) | A: a bake-off between Nemotron 3.5 and Whistle |
+| Q3 | A: a measurement spike gates NFR Requirements |
+| Q4 | A "for all environments, not only iOS, but android, mac, windows and linux as well" |
+| Q5 | A |
+| Q6 | B "and ensure the design allows us to spec multiple options that the user can choose from" |
+| Q7 | A |
+| Q8 | A |
+| Q9 | A "but let's include an option that users can enable for an automatic pause-after-silence and a configurable time input with a default of 5 that sets the number of minutes of silence before automatic pause" |
+| Q10 | A |
+| Q11 | A |
+| Q12 | A |
+
+**Clarifications, all answered A on 2026-12-06** (`local-model-stt-unit-definition-clarification-questions.md`):
+
+| C | Answer |
+|---|---|
+| C1 | On the desktop, Q4 applies to **Zip Broadcast** (macOS, Windows, Linux). Zip Captions' desktop builds share the `zip_core` flow but stay non-product; the 2026-10-31 platform decision is unchanged |
+| C2 | **No device-recogniser fallback on the desktop.** Captioning or going live with captions waits until the model is installed, with the download's progress shown. The device fallback is mobile only. A bundled winner (Whistle) removes the wait |
+| C3 | **Design for several local models; ship one** (the bake-off winner). Models are a list in the catalog and the picker; the runner-up is a follow-up |
+| C4a | An automatic pause is **resumed by hand** from the Zip Broadcast dashboard. Viewers see the existing "captions paused" state (FR-7.4); the dashboard says the pause was automatic |
+| C4b | **Zip Captions gets the configurable setting too**: one `zip_core` setting (enabled flag, minutes, default 5). Zip Captions defaults to enabled and **stops** (today's Amendment 05 behaviour); Zip Broadcast defaults to disabled and **pauses** |
+
+**Q2 (the model)** is settled by a bake-off in the measurement spike (`aidlc-docs/construction/spikes/stt-model-survey-2026-12-06.md`) between **Nemotron 3.5 streaming** (sherpa-onnx, 475 MB download) and **Whistle** (Cactus, 16.9 MB, bundleable, a first-party `dart:ffi` plugin). If a bundled model wins, Q4's first-run download only offers an optional larger model; the spike report records that.
+
+**What it supersedes** (recorded additively; completed units are not reopened):
+- Phase 1 Unit 7's default (`PlatformSttEngine` primary, sherpa user-switchable), `phase1-unit-of-work.md`.
+- Unit 10 Amendment 03's engine choice (device recognition primary on both mobile platforms). Amendment 03's other decisions stand: D-1 below Android 13 and the Q-2/Q-3/Q-4 behaviours. The `SegmentedSpeechEngine` and `PlatformSttEngine` stay as the fallback engines.
+- The parked multilingual unit's 2026-10-25 revision proposal: this unit is its "Unit A" (Q12). The Parakeet path ("Unit B") stays parked.
+
+**Why the work is real, not a switch** (verified against `develop` at `6da82ec`, 2026-12-06):
+- `SherpaOnnxSttEngine.initialize()` is a placeholder (`sherpa_onnx_stt_engine.dart:71`). `feedAudio()` has no caller.
+- No raw PCM capture exists. `record` is declared in `zip_core` (locked 5.2.1) but imported nowhere, and the root `pubspec.yaml` pins `record_platform_interface: 1.2.0` as a workaround.
+- Neither app constructs a sherpa engine. `SherpaModelCatalogNotifier` says registration "is handled at app startup", and no startup code does it.
+- `sherpa_onnx` is locked at 1.12.36. The Nemotron models need 1.13.5 or later, and the latest is 2.0.3 (2026-11-22).
+- Zip Broadcast: `sttEngineFactory` returns the fake in debug and throws in release. The macOS runner has no `com.apple.security.device.audio-input` entitlement and no `NSMicrophoneUsageDescription`.
+
+**Packages**:
+- `zip_core`: the PCM capture service, the production local engine, recogniser sharing, the catalog, the readiness check, the engine-selection policy and the silence setting.
+- `zip_captions`: registration, the first-run download and model management, the engine picker, fallback labelling and ARB strings.
+- `zip_broadcast`: the factory override, the macOS entitlement and usage string, model management, the engine picker, and the pause-after-silence setting and dashboard state.
+- `pubspec.yaml` files: dependency changes only.
+
+**Stories**: S-24 (new, proposed: "Captioning with an on-device model", `phase2-stories.md`).
+
+**Scope** (final, from Q1-Q12 and C1-C4b):
+1. **Shared PCM capture service** in `zip_core`. It uses `record` 7.x with `startStream` PCM16 at 16 kHz mono, which is supported on Android, iOS, macOS, Windows and Linux according to the `record` 7.2.0 platform matrix. Input-device selection on desktop. The app plays no audio, and the screen stays on while captioning (project constraint).
+2. **The production local engine**, whichever Q2 picks. If it is Nemotron (sherpa-onnx):
+   - `SherpaOnnxSttEngine.initialize()` builds the recogniser from an installed catalog model;
+   - the capture service feeds `feedAudio`;
+   - sherpa endpoint rules produce final results;
+   - the per-stream language option (`OnlineStream.setOption`) carries the session locale.
+
+   If it is Whistle (Cactus):
+   - a new `SttEngine` implementation over a first-party `dart:ffi` plugin linking Cactus 4.0.0's `libcactus.a`;
+   - committed words become final `SttResult`s and the pending tail becomes interim results.
+
+   Either way: no transcript text in logs (SECURITY-03), and `SttEngine` and `SttResult` stay unchanged.
+3. **Model catalog and distribution**: the bake-off winner ships (C3). The catalog is a list of local models, each with an engine id, languages, size, licence and pinned hashes, so a second model is a row plus an engine registration. Every downloaded file's SHA-256 is pinned and verified before use (Q10), and the existing 100 MB confirmation gate applies. A bundled model (Whistle) ships inside the app and is verified at build time instead.
+4. **First run** (Q4, C1, C2), on every platform each app ships on: download onboarding with the size shown and Wi-Fi recommended. On mobile, the device recogniser captions meanwhile, labelled as the fallback. On the desktop (Zip Broadcast) there is no fallback: captioning, or going live with captions, waits for the model, with the download's progress shown. A bundled winner skips this step.
+5. **Engine selection** (Q5, Q6, C3). A Settings picker in both apps offers **Automatic** (the default), each installed local model, and on mobile **Device recogniser**. It is built as a list, so more models appear without a redesign.
+   - **Automatic**: use a local model that covers the session's locale; on mobile, fall back to the device recogniser only when none is installed or the local engine fails to initialise. The fallback stays fail-closed on-device (Unit 10 Amendment 02).
+   - **The active engine is always shown.** A mid-session local-engine failure stops the session with a notice; engines are never switched silently.
+   - What happens when an explicitly chosen engine is unavailable is settled in Functional Design.
+6. **Readiness check**, the local-model counterpart of `OnDeviceSupportChecker`: the model is present, its hash verifies and it loads.
+7. **Zip Broadcast (G10)**:
+   - one shared recogniser per loaded model, with one stream per input (Q7);
+   - the macOS microphone entitlement and usage string;
+   - macOS verified, Windows and Linux compiled in CI (Q8).
+8. **Silence handling** (Q9, C4a, C4b). One `zip_core` setting has an enabled flag and a number of minutes (default 5) and replaces the fixed `speechInactivityTimeout` value. Each app gets its own default and action:
+   - **Zip Captions**: enabled by default; **stops** the session, as Amendment 05 does today.
+   - **Zip Broadcast**: disabled by default. When enabled, the recording is **paused** after the set minutes without a recognition result. The broadcast stays live, and viewers see the existing "captions paused" state (FR-7.4). The dashboard says the pause was automatic, and the broadcaster **resumes by hand**.
+   - Amendment 05's own note ("to become a user setting in a future release") is delivered here.
+9. **Dependency upgrades** (Q11): `sherpa_onnx` 1.12.36 to 2.0.x and `record` 5.2.1 to 7.x, each with a SECURITY-10-style record. Both releases ship a `Package.swift`, which closes two of the four plugins in #57. If Whistle wins Q2, the Cactus runtime is a new native dependency and needs its own SECURITY-10 record. `sherpa_onnx` then stays only if a sherpa model remains in the catalog.
+
+**Out of scope**:
+- Parakeet/simulated streaming (parked "Unit B").
+- Shipping the bake-off runner-up (a follow-up, C3).
+- A device-recogniser fallback on the desktop (C2).
+- Automatic resume after a silence pause (C4a).
+- Zip Captions as a desktop product (C1).
+- Web.
+- System-audio capture (Spike 1.2).
+- Word timestamps on `SttResult`.
+
+**Contracts**: system-audio capture (Spike 1.2); word timestamps on `SttResult`. The `SttEngine` and `SttResult` contracts stay unchanged; a needed change is a stop-and-ask (AGENTS.md).
+
+**Stages**:
+1. Measurement spike (Q3), throwaway, gating NFR Requirements approval.
+2. Functional Design.
+3. NFR Requirements: latency against Phase 1 NFR-1.1 (< 1 s), RAM, thermals, download size and app size, and the Security Baseline for model integrity.
+4. NFR Design.
+5. Infrastructure Design: model hosting and the catalog's source.
+6. Code Generation.
+7. Build and Test.
+
+Builder per the owner's choice at Code Generation.
+
+**Closes**: #59; G10 (Backlog); Backlog BR-U10-54 (Zip Broadcast's silence rule: an optional pause, C4a). It also delivers Amendment 05's "user setting" note (C4b), and makes #58 moot on the primary path (the chime stays on the fallback). It also closes the `sherpa_onnx_ios` and `record_darwin` entries of #57.
+
+**Testing**:
+- Unit 14 Tier A keeps the debug fake engine (determinism principle).
+- New in this unit: a host-side real-recognition test. A small sherpa model decodes a bundled WAV clip on the macOS CI runner, asserting counts and states, never words.
+- The physical pass covers the Pixel 6, the iPhone 11 Pro and this Mac, with real speech through the app's own flows. A captions run counts only with recognised text on screen, `segmentCount` > 0, the expected locale and no toast.
+
+**Dependencies**: Unit 11 merged (done). Unit 14 Tier A first (Q1 = A). Not Unit 9 or Unit 12: local captioning needs no backend.
 
 ---
 
@@ -523,4 +640,5 @@ For Functional Design: Patrol's native permission handling on iOS works only whe
 | 11 Internal Alpha Distribution | — | yes | — | yes | yes | Alpha 1: install from both test tracks and complete a session |
 | 12 Staging Backend | — | yes | — | yes (SR-05) | yes | SR-05 before CG; runs after Unit 9 |
 | 13 Mobile Viewer Verification | — | yes | — | — | yes, then Build and Test | Alpha 2: a tester on each platform views a live session; runs after Unit 9 |
-| 14 Automated Test Suite (definition pending) | yes | yes | yes | yes | yes, then Build and Test | `patrol`/`patrol_cli` + audio-playback dependency record (SECURITY-10) before CG; a Tier B test counts as passing only when it has run on the device, a Tier A test only when green in CI on the platform it claims |
+| 14 Automated Test Suite (Tier A approved 2026-12-06; Tier B proposed) | yes | yes | yes | yes | yes, then Build and Test | `patrol`/`patrol_cli` + audio-playback dependency record (SECURITY-10) before CG; a Tier B test counts as passing only when it has run on the device, a Tier A test only when green in CI on the platform it claims |
+| 15 Local-Model Speech Engine (approved 2026-12-06) | yes | yes | yes | yes (model distribution) | yes, then Build and Test | Measurement spike before NFR-R approval (Q3); `sherpa_onnx`/`record` upgrade records (SECURITY-10) before CG; model files SHA-256-verified; physical pass on the Pixel 6, iPhone 11 Pro and this Mac |

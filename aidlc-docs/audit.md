@@ -4947,3 +4947,112 @@ Start by reading the files above. Then tell me in a few lines what Unit 9 must p
 - Nothing was committed.
 
 **Context**: Main checkout, branch `feature/internal-alpha-distribution`.
+
+---
+
+## Post-Alpha 1: status review, housekeeping, Unit 14 Tier A approval, Unit 15 proposed
+**Timestamp**: 2026-12-06
+**Note**: the Unit 11 completion sessions of 2026-12-03 to 12-06 are recorded in `aidlc-state.md` and `construction/internal-alpha-distribution/code/unit11-overnight-report.md`, not in this file.
+
+**User Input** (James Petersen, verbatim, 1): "Read the current state of the repo, use the libraries in the docs-mcp server, and read the open issues on the github repostory, and then tell me where we're at with the project, and what our next steps are."
+
+**AI Response** (Opus): a status report. Alpha 1 had been declared on both platforms. Open issues: #54-#59. The report recommended:
+1. housekeeping (the stale state-file header, Dependabot PRs #60-#63, dead local branches);
+2. the #59 design discussion on Opus;
+3. a decision on Unit 14;
+4. the Zip Broadcast macOS alpha path;
+5. one toolchain window for #54, #57 and the AGP 9 Backlog item.
+
+**User Input** (James Petersen, verbatim, 2): "let's do your recommendations, then design a unit for #59 that covers G10. Let's also approve the unit 14 CI tests, and check into how much work it would be to address the open issues for the package updates. For #65, we are going to use the same assets as exist in ~/Documents/zip-captions, as this is a v2 of that project."
+
+**User Input** (James Petersen, verbatim, 3, mid-turn): "let's make sure we're on the right branch for what we're working on, too"
+
+**AI Response** (Opus):
+- **Dependabot**
+  - #61 (upload-artifact 7.0.2) and #62 (setup-java 6.3.0) were squash-merged after a check of their breaking notes. checkout v7's breaking change only concerns `pull_request_target`, which no workflow here uses.
+  - #60 (checkout 7.0.1) and #63 (cache 6.1.0) were refused: the `gh` token lacks the `workflow` scope. They are left for the owner.
+- **Local branches**
+  - Six merged local branches were checked: each local tip equals its merged PR head.
+  - Their deletion was denied by the permission prompt, so they are left for the owner.
+- **Branch**: `feature/local-model-stt-definition`, cut from `origin/develop` at `6da82ec`. This branch is docs only. The branding (#56) and dependency-hygiene work get their own branches later.
+- **Unit 14**: Tier A recorded as APPROVED (unit number 14 confirmed). Tier B stays proposed. The `patrol`/`patrol_cli` SECURITY-10 record is still a gate before Code Generation.
+- **Unit 15**: proposed as "Local-Model Speech Engine", covering #59 and G10.
+  - Gaps verified against `develop`:
+    - the placeholder `SherpaOnnxSttEngine.initialize()`;
+    - no PCM capture and an unimported `record`;
+    - no app constructs a sherpa engine;
+    - `sherpa_onnx` 1.12.36;
+    - the Zip Broadcast macOS runner has no audio-input entitlement and no microphone usage string.
+  - New story S-24 (proposed).
+  - The story map, the dependency file and the parked multilingual unit's execution plan (pointer note) were updated.
+  - Questions: `construction/plans/local-model-stt-unit-definition-questions.md` (Q1-Q12).
+- **Q2 (model)**: the owner answered D ("let's check huggingface for new models and options that have the featureset we need. Cactus-compute are doing interesting things.").
+  - The refresh is `construction/spikes/stt-model-survey-2026-12-06.md`.
+  - A revised Q2 was added: a bake-off between Nemotron 3.5 streaming (sherpa-onnx) and Whistle (Cactus, 16.9 MB, Apache-2.0, a first-party `dart:ffi` plugin).
+- **Answers recorded so far** (the owner was still answering): Q1 A, Q3 A, Q4 A "for all environments, not only iOS, but android, mac, and everywhere", Q5 A, Q6 B (in progress). The final answers are logged when the owner confirms the file is complete.
+- **Branding (#56)**: the owner's "#65" is taken to mean #56, the branding issue (no #65 exists). Decision recorded: reuse the v1 assets from the owner's v1 Zip Captions repository. The inventory and the work are in `aidlc-state.md`, Backlog.
+- **Package-update effort** (#54, #57, the AGP 9 Backlog item): assessed and recorded in `aidlc-state.md`, Backlog.
+
+**Context**: Branch `feature/local-model-stt-definition`. Nothing is committed (owner's rule: commit only before a PR or a branch switch).
+
+---
+
+## Unit 15 definition: questions answered; clarifications raised
+**Timestamp**: 2026-12-06
+**User Input** (James Petersen, verbatim): "I've answered all the questions"
+
+**Answers in the file** (verbatim):
+- Q1 "A"
+- Q2 "D - let's check huggingface for new models and options that have the featureset we need. Cactus-compute are doing interesting things."
+- Q2 (revised) "A"
+- Q3 "A"
+- Q4 "A for all environments, not only iOS, but android, mac, windows and linux as well."
+- Q5 "A"
+- Q6 "B, and ensure the design allows us to spec multiple options that the user can choose from"
+- Q7 "A"
+- Q8 "A"
+- Q9 "A, but let's include an option that users can enable for an automatic pause-after-silence and a configurable time input with a default of 5 that sets the number of minutes of silence before automatic pause."
+- Q10 "A"
+- Q11 "A"
+- Q12 "A"
+
+**AI Response** (Opus): the answers were checked for contradictions and ambiguities (question-format-guide). Four ambiguities were found and written to `construction/plans/local-model-stt-unit-definition-clarification-questions.md`:
+1. Q4 on the desktop conflicts with the 2026-10-31 decision that Zip Captions ships on iOS and Android only.
+2. Q4/Q5's device-recogniser fallback has no recogniser on Linux (`speech_to_text` platforms are ios, android, macos, windows and web), an unverified on-device status on Windows, and no multi-input support for Zip Broadcast.
+3. Q6's "multiple options" could mean designing for several models or shipping both bake-off candidates.
+4. Q9's pause cannot hear speech resume, and Zip Captions' fixed 5-minute stop (Amendment 05) could share the new setting.
+
+The answers are recorded in `phase2-unit-of-work.md` (Unit 15). The scope is rewritten after the clarifications.
+
+**Context**: Branch `feature/local-model-stt-definition`, uncommitted.
+
+---
+
+## Unit 15 definition: clarifications answered; scope finalised
+**Timestamp**: 2026-12-06
+**User Input** (James Petersen, verbatim): "done"
+
+**Answers in the clarification file** (verbatim): C1 "A", C2 "A", C3 "A", C4a "A", C4b "A".
+
+**AI Response** (Opus):
+- Re-checked the answers for contradictions: none.
+- Rewrote Unit 15's scope in `phase2-unit-of-work.md`:
+  - first run per platform, with no device fallback on the desktop;
+  - an engine picker built as a list, with Automatic as the default;
+  - one winning model shipped, with the catalog built for several;
+  - one `zip_core` silence setting (Zip Captions on and stop, Zip Broadcast off and pause, resumed by hand);
+  - the out-of-scope list and Closes updated.
+- Extended S-24's acceptance criteria with the desktop first run, the picker and the silence setting.
+- Unit 15 status: DEFINED, awaiting the owner's approval of the definition and the number 15.
+
+**Context**: Branch `feature/local-model-stt-definition`, uncommitted.
+
+---
+
+## Unit 15 definition approved
+**Timestamp**: 2026-12-06
+**User Input** (James Petersen, verbatim): "approved, commit and pr"
+
+**AI Response** (Opus): recorded the approval, including the number 15, in `phase2-unit-of-work.md` and `aidlc-state.md`. Committed this branch's docs, excluding `opencode.json` and `packages/zip_broadcast/android/`. Pushed and opened the PR to `develop`.
+
+**Context**: Branch `feature/local-model-stt-definition`.
