@@ -3,4 +3,8 @@
 data/
 # Probe build output.
 whistle_probe
+# Harness copies of the Cactus runtime and Whistle model (prepare_native.sh).
+harness/android/app/src/main/jniLibs/
+harness/native/
+harness/assets/whistle.cact
 *.pyc

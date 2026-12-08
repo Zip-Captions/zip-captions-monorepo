@@ -1,0 +1,5 @@
+#include "Generated.xcconfig"
+
+// Spike harness: link the Cactus runtime whole and keep its C API exported,
+// so Dart can find it with DynamicLibrary.process() after dead stripping.
+OTHER_LDFLAGS = $(inherited) -force_load $(PROJECT_DIR)/../native/ios/libcactus.a -lc++ -Xlinker -exported_symbol -Xlinker _cactus_*
