@@ -78,8 +78,12 @@ melos run analyze --no-select 2>&1 | tee "$logs/analyze.log" || fail "analyze"
 
 step "Unit tests"
 melos run test --no-select 2>&1 | tee "$logs/unit-tests.log" || fail "unit tests"
-unit_summary=$(grep -aE '\+[0-9]+.*All tests passed' "$logs/unit-tests.log" |
-  sed -E 's/.*(\+[0-9]+[^:]*): All tests passed.*/\1/' | paste -sd, - | sed 's/,/, /g')
+# melos prefixes each package's lines with "[package]: "; flutter test ends
+# with "mm:ss +passed ~skipped: All tests passed!".
+unit_summary=$(sed -nE 's/^\[([^]]+)\]: .*\+([0-9]+)( ~([0-9]+))?: All tests passed.*/\1 \2 \4/p' \
+  "$logs/unit-tests.log" |
+  awk '{ s = $1 " " $2 " passed"; if ($3 != "") s = s ", " $3 " skipped"; print s }' |
+  paste -sd';' - | sed 's/;/; /g')
 
 # --- 3. App tests on a device this script starts -----------------------------
 
