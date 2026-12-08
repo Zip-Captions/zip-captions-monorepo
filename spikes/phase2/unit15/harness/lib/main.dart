@@ -20,6 +20,9 @@ const _nemotronFiles = ['encoder.int8.onnx', 'decoder.int8.onnx', 'joiner.int8.o
 
 void main() => runApp(const MaterialApp(home: Harness()));
 
+// Top level, so the isolate closure captures only the spec, not widget state.
+Future<Map<String, Object?>> _runInIsolate(RunSpec spec) => Isolate.run(() => runEngine(spec));
+
 class Harness extends StatefulWidget {
   const Harness({super.key});
   @override
@@ -94,7 +97,7 @@ class _HarnessState extends State<Harness> {
           });
           Map<String, Object?> result;
           try {
-            result = await Isolate.run(() => runEngine(spec));
+            result = await _runInIsolate(spec);
           } catch (e) {
             result = {'error': '$e'};
           }

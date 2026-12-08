@@ -49,7 +49,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if not m:
             self.send_error(404)
             return
-        body = self.rfile.read(int(self.headers["Content-Length"]))
+        if self.headers.get("Transfer-Encoding", "").lower() == "chunked":
+            body = b""
+            while True:  # Dart's HttpClient sends chunked bodies
+                size = int(self.rfile.readline().strip().split(b";")[0], 16)
+                if size == 0:
+                    self.rfile.readline()
+                    break
+                body += self.rfile.read(size)
+                self.rfile.readline()
+        else:
+            body = self.rfile.read(int(self.headers["Content-Length"]))
         (RESULTS / m.group(1)).write_bytes(body)
         print(f"result stored: {m.group(1)} ({len(body)} bytes)", flush=True)
         self.send_response(204)
