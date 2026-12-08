@@ -2,44 +2,66 @@
 
 ## Added
 
-- `packages/zip_captions/patrol_test/`: 11 tests (NAV-1, PERM-1 to 3, CAP-1 to 6, SET-1 and 2) and their support code.
+- `packages/zip_captions/patrol_test/`: 13 tests (NAV-1, PERM-1 to 4, EXP-1, CAP-1 to 6, SET-1 and 2) and their support code. 11 run on each platform: PERM-2 and 3 are Android only, PERM-4 and EXP-1 iOS only.
 - Android test runner: Patrol, AndroidX Test Orchestrator 1.6.1, `clearPackageData`, `MainActivityTest.java`.
-- `patrol` as a dev dependency (now 5.0.0-dev.2); the lockfile gained exactly the five recorded packages.
-- `.github/workflows/mobile-tests.yml`, `.github/workflows/release-check.yml`, `tool/check_release_has_no_patrol.sh`.
+- iOS: `RunnerUITests` target and Podfile entry, `tool/run_ios_app_tests.sh`.
+- `patrol` 5.0.0-dev.2 as a dev dependency.
+- `.github/workflows/mobile-tests.yml`, `.github/workflows/release-check.yml`, `tool/check_release_has_no_patrol.sh`, `tool/android_test_failures.py`.
 - The generated macOS plugin registrant for Zip Captions now lists `patrol`. That app does not ship on macOS.
 
 No code under `lib/` changed.
 
-## Run locally
+## Runbook
 
-API 34 emulator in English, then from `packages/zip_captions`:
+Once: `dart pub global activate patrol_cli 5.0.0-dev.2`, and `export PATROL_ANALYTICS_ENABLED=false`.
+
+Android (API 34 emulator in English), from `packages/zip_captions`:
 
 ```
-dart pub global activate patrol_cli 5.0.0-dev.2
-PATROL_ANALYTICS_ENABLED=false patrol test --device <emulator-id>
+patrol test --device <emulator-id>
 ```
 
 Always pass `--device`, so an attached phone is never used.
 
-## Results (2026-12-07, local emulator)
+iOS (Simulator in English, already booted), from the repository root:
 
-11 of 11 passed in three consecutive runs, about 3.5 minutes each. The release check rejects the debug build.
+```
+bash tool/run_ios_app_tests.sh <simulator-udid>
+```
+
+iOS tests run locally only (owner, 2026-12-08). Run them before merging a change to Zip Captions or its dependencies.
+
+Before an iOS release: run `flutter clean`, then `flutter build ios --release`. The app must hold no Patrol code beyond the empty `PatrolPlugin`, no `patrol_*` bundle with content and no XCTest link:
+
+```
+app=build/ios/iphoneos/Runner.app
+find $app -iname '*patrol*'
+nm $app/Runner | grep -i patrol | grep -v PatrolPlugin
+otool -L $app/Runner | grep -i xctest
+```
+
+All three print nothing.
+
+## Results
+
+- Android, local emulator: 11 of 11 (three runs on 4.12.0, one on 5.0.0-dev.2).
+- iOS Simulator: 11 of 11, about 6 minutes.
+- iOS release check (2026-12-08): passes on 5.0.0-dev.2. On 4.12.0 it failed, because Flutter puts dev dependencies into iOS release builds (flutter/flutter#163874); leancodepl/patrol#3475 fixes it.
+
+## CI record
+
+- On 4.12.0: system-dialog and Back steps failed on the hosted emulator (`Invalid response: 404`), 10 of 11. Cause not found.
+- First run on 5.0.0-dev.2: 9 passed, CAP-6 and PERM-3 reported nothing and the job failed. Cause unknown.
+- Second run: 11 of 11. `tool/android_test_failures.py` now names failures from Gradle's reports.
+
+## Open
+
+- CI stability: one clean run out of two. If it keeps failing at random, make the job non-required and use a local run as the merge gate.
+- Move to `patrol` 5.0.0 when it is released.
+- "Open settings" reaching the app's own page needs a real iPhone; the Simulator lands on Settings' first page.
 
 ## Harness lessons
 
 - Clearing app data does not reset the Settings app: a test that opens it must back out of it.
 - The app restarts a failed engine once; only a second error stops the session.
-
-## iOS (Group D, in progress)
-
-`RunnerUITests` target and Podfile entry added. `--full-isolation` hangs on iOS 26, so `tool/run_ios_app_tests.sh` runs each fresh-permission test alone (owner chose option A, 2026-12-07). All 11 iOS tests passed locally in about 6 minutes. The Simulator's "Open settings" lands on Settings' first page; the app's own page needs a real device.
-
-## iOS release check (obligation 1): passes on Patrol 5.0.0-dev.2
-
-With `patrol` 4.12.0 the iOS release build contained Patrol (flutter/flutter#163874 puts dev dependencies into iOS release builds). Patrol 5.0.0-dev.2 (leancodepl/patrol#3475) leaves only an empty `PatrolPlugin`, which the plugin registrant needs. Checked 2026-12-08 on a release build made after a test run: no other Patrol symbols, no Patrol bundle, no `GCDAsyncSocket`, no XCTest link. An incremental build can keep an old `patrol_PatrolImpl.bundle` from 4.x.
-
-Upgrade changes: `skip:` uses `patrolTargetPlatform`; `RunnerUITests.m` includes the generated tests; generated files ignored. All 11 tests pass on the iOS Simulator and on the local Android emulator. The Android release check on 5.0 is left to CI.
-
-## CI (PR #74)
-
-First emulator run: Maven Central 429 before testing. Rerun: tests ran, but `grantPermissionWhenInUse` found no dialog button (404). Not yet diagnosed.
+- `--full-isolation` hangs on iOS 26, so the script runs each fresh-permission test alone.

@@ -28,15 +28,15 @@
 ## Group D: iOS (after Android is green in CI)
 
 - [x] D1. `RunnerUITests` target and Podfile or SwiftPM link, for the test target only
-- [x] D2. EXP-1, PERM-1, PERM-4 and the shared flows on a local Simulator with `--full-isolation`
+- [x] D2. EXP-1, PERM-1, PERM-4 and the shared flows on a local Simulator (one at a time; `--full-isolation` hangs)
 - [x] D3. Run the manual iOS release check and record it (failed on Patrol 4.12.0; passes on 5.0.0-dev.2)
-- [ ] D4. Measure a CI Simulator run; the owner decides whether it stays
+- [x] D4. CI Simulator run not measured: the owner kept iOS tests local (2026-12-08)
 
 ## Group E: close
 
 - [x] E1. `analyze` and unit tests for all packages
-- [ ] E2. `code/mobile-code-summary.md` and the local runbook
-- [ ] E3. Pull request to `develop`
+- [x] E2. `code/mobile-code-summary.md` and the local runbook
+- [x] E3. Pull request to `develop`
 
 ## Local needs
 
