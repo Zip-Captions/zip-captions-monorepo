@@ -1,0 +1,78 @@
+# Zip Captions — the Android release build carries no test-only code
+# (patrol-security-10.md, obligation 1). Signs with a throwaway key made here;
+# the upload key is never available to CI.
+# Actions are pinned by commit SHA (SECURITY-10).
+
+name: Release Check
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+      - develop
+    paths:
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "packages/*/pubspec.yaml"
+      - "packages/zip_captions/android/**"
+      - "tool/check_release_has_no_patrol.sh"
+      - ".github/workflows/release-check.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.47.9"
+
+jobs:
+  android-release:
+    name: Android release has no test code
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Flutter SDK
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+        working-directory: packages/zip_captions
+
+      - name: Make a throwaway signing key
+        run: |
+          pass=$(openssl rand -hex 16)
+          keytool -genkeypair -keystore "$RUNNER_TEMP/throwaway.jks" -alias check \
+            -keyalg RSA -keysize 2048 -validity 1 -dname "CN=release-check" \
+            -storepass "$pass" -keypass "$pass"
+          printf 'keyAlias=check\nkeyPassword=%s\nstorePassword=%s\nstoreFile=%s\n' \
+            "$pass" "$pass" "$RUNNER_TEMP/throwaway.jks" > "$RUNNER_TEMP/key.properties"
+          echo "ZIP_CAPTIONS_UPLOAD_KEY_PROPERTIES=$RUNNER_TEMP/key.properties" >> "$GITHUB_ENV"
+
+      - name: Build the release APK
+        run: flutter build apk --release
+        working-directory: packages/zip_captions
+
+      - name: Check for test-only code
+        run: |
+          out=packages/zip_captions/build/app/outputs
+          mapping=$out/mapping/release/mapping.txt
+          args=("$out/flutter-apk/app-release.apk")
+          if [ -f "$mapping" ]; then args+=("$mapping"); fi
+          bash tool/check_release_has_no_patrol.sh "${args[@]}"

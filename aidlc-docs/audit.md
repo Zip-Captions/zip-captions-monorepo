@@ -5297,3 +5297,75 @@ Awaiting the owner's approval of the record.
 **Context**: Construction, Unit 14
 
 ---
+
+## Unit 14 Tier A (mobile): Functional Design questions
+**Timestamp**: 2026-12-07T22:05:58Z
+**User Input**: "ok, let's clean up our local branches, then start on the next task"
+**AI Response**: Merged local branches deleted; created feature/mobile-app-tests from develop (ed9ab09). Wrote the mobile Functional Design plan with five questions.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): Functional Design answers and artifacts
+**Timestamp**: 2026-12-07T22:17:26Z
+**User Input**: "all a"
+**AI Response**: Recorded A for Q1-Q5; wrote the mobile domain entities, flow catalogue and business rules; presented for approval.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): Functional Design approved; NFR Requirements questions
+**Timestamp**: 2026-12-07T22:39:43Z
+**User Input**: "approve continue"
+**AI Response**: Mobile Functional Design approved. Wrote the mobile NFR Requirements plan with four questions.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): NFR Requirements answers and artifacts
+**Timestamp**: 2026-12-07T23:50:02Z
+**User Input**: "all A"
+**AI Response**: Recorded A for Q1-Q4 (Q3 approves the emulator action); wrote the mobile NFR requirements and tech stack decisions; presented for approval.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): NFR Requirements approved; NFR Design written
+**Timestamp**: 2026-12-07T23:54:38Z
+**User Input**: "approve"
+**AI Response**: Mobile NFR Requirements approved. Wrote the mobile NFR design (Android orchestrator, iOS full isolation, release check, pins); presented for approval, including the test-only androidx.test:orchestrator dependency.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): NFR Design approved; Code Generation plan
+**Timestamp**: 2026-12-07T23:57:40Z
+**User Input**: "approve contine"
+**AI Response**: Mobile NFR Design approved (includes test-only androidx.test:orchestrator). Wrote the mobile Code Generation plan; presented for approval.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): Code Generation plan approved
+**Timestamp**: 2026-12-08T00:01:02Z
+**User Input**: "approved, start building"
+**AI Response**: Starting Code Generation Part 2, Group A.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): Android harness, flows and CI built
+**Timestamp**: 2026-12-08T02:38:08Z
+**User Input**: "yes" (to writing the three files with the file tool, testing the check on the debug build only, and leaving the release build to CI)
+**AI Response**: Groups A and B and step C2 complete; the release check rejects the debug build. 11/11 Patrol tests passed three times locally; analyze and unit tests pass.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): commit and pull request approved
+**Timestamp**: 2026-12-08T02:38:42Z
+**User Input**: "yes" (to commit, push feature/mobile-app-tests and open a PR to develop)
+**AI Response**: Committing, pushing and opening the PR.
+**Context**: Construction, Unit 14
+
+---

@@ -43,8 +43,17 @@ dev_dependencies:
   drift: ^2.20.0
   flutter_test:
     sdk: flutter
+  patrol: ^4.12.0
   riverpod_generator: ^4.0.9
   very_good_analysis: ^10.0.0
+
+patrol:
+  app_name: Zip Captions
+  test_directory: patrol_test
+  android:
+    package_name: app.zipcaptions.captions
+  ios:
+    bundle_id: app.zipcaptions.captions
 
 flutter:
   uses-material-design: true
