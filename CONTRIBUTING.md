@@ -58,7 +58,7 @@ A weekly documentation drift audit was also designed, to file a single issue whe
 
 **A review is a comment, never an approval.** The assistant authenticates as the owner's account, and a pull request author cannot approve their own pull request. So its verdict is always published as a comment. This is deliberate: it keeps the human review gate real rather than letting automation stand in for it.
 
-Labels are added and removed by humans only — the assistant never applies or removes a label, and never edits an issue body.
+A human adds `oh-review` to request a review; the assistant removes that label once the review it completed has actually been published, and never adds one. It also never edits an issue body. To ask for another review of a head the assistant has already reviewed, comment on the pull request asking for one.
 
 Full detail, including the interaction rules for Claude Code sessions, is in `.agent/openhands-factory.md`.
 
