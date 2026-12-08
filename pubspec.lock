@@ -992,18 +992,18 @@ packages:
     dependency: transitive
     description:
       name: patrol
-      sha256: "502271abc5499663e38ba8f51da00d252f723fd3df1bf512dddf1b2626b1411a"
+      sha256: "1154ac0d7cc156b8ddd4d5bc4a0466998f6dc0d16fd7bfd223dff4a59af33861"
       url: "https://pub.dev"
     source: hosted
-    version: "4.12.0"
+    version: "5.0.0-dev.2"
   patrol_finders:
     dependency: transitive
     description:
       name: patrol_finders
-      sha256: e8ea4cecb135e00e9a41b398384a8f9f963576fcd08b0808cc688807f4f2b391
+      sha256: e34f926810805ecd939c517189be746ec953a90afe6e37c33c405578eafbad7f
       url: "https://pub.dev"
     source: hosted
-    version: "3.7.1"
+    version: "4.0.0-dev.1"
   patrol_log:
     dependency: transitive
     description:

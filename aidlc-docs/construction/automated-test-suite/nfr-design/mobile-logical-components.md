@@ -12,7 +12,7 @@
 ## Pins
 
 - `ReactiveCircus/android-emulator-runner` at `a421e43855164a8197daf9d8d40fe71c6996bb0d` (v2.38.0).
-- `patrol_cli` 4.10.0.
+- `patrol_cli` 5.0.0-dev.2.
 - `androidx.test:orchestrator`, test-only, exact version chosen at Code Generation from Google's Maven repository.
 
 No infrastructure is provisioned: Infrastructure Design is skipped for mobile, as for desktop.

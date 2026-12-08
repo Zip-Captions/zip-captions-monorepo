@@ -24,9 +24,9 @@
 | NFR-U14-MREL-02 | No automatic retries. A newer commit cancels the older run. |
 | NFR-U14-MOBS-01 | A failed run keeps the test log only. |
 | NFR-U14-MSEC-01 | No secrets; read-only repository permissions; `PATROL_ANALYTICS_ENABLED=false`. |
-| NFR-U14-MSEC-02 | Flutter and `patrol_cli` (4.10.0) versions are exact. Actions in this workflow are pinned by commit SHA. |
+| NFR-U14-MSEC-02 | Flutter and `patrol_cli` (5.0.0-dev.2) versions are exact. Actions in this workflow are pinned by commit SHA. |
 | NFR-U14-MSEC-03 | CI checks that the Android release build holds no Patrol code or its libraries, whenever dependencies or Android build files change. |
-| NFR-U14-MSEC-04 | The same check on the iOS release build is run by hand and recorded before this unit merges. |
+| NFR-U14-MSEC-04 | The same check on the iOS release build is run by hand and recorded before this unit merges. An empty `PatrolPlugin` (the registrant needs it) is allowed; any other Patrol code, resource or XCTest link fails the check. |
 
 ## Not applicable
 

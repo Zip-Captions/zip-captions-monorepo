@@ -5369,3 +5369,27 @@ Awaiting the owner's approval of the record.
 **Context**: Construction, Unit 14
 
 ---
+
+## Unit 14 Tier A (mobile): iOS harness; full isolation fails on iOS 26
+**Timestamp**: 2026-12-08T02:55:18Z
+**User Input**: "we don't need to wait for ci to pass to start the ios work." and "is there any tooling we could add that would facilitate this work? For example, are there any claude integrations for xcode or simulator?"
+**AI Response**: Started Group D; answered the tooling question; found --full-isolation hangs on the iOS 26 Simulator and raised it (BR-U14-12). Reran the Android CI job after a Maven 429.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): iOS flows pass; iOS release check fails
+**Timestamp**: 2026-12-08T03:28:47Z
+**User Input**: "A"
+**AI Response**: Implemented option A; 11/11 iOS tests pass locally. The iOS release build contains Patrol: blocking finding, nothing pushed, raised with the owner. Android CI rerun failed on the permission dialog.
+**Context**: Construction, Unit 14
+
+---
+
+## Code Generation (mobile): Patrol 5.0 preview trial
+**Timestamp**: 2026-12-08T14:19:49Z
+**User Input**: "yes"
+**AI Response**: Trialled patrol and patrol_cli 5.0.0-dev.2. iOS release check passes (only an empty PatrolPlugin remains); 11 tests pass on the iOS Simulator and the local Android emulator. Android release check left to CI. Nothing committed or pushed.
+**Context**: Construction, Unit 14 Tier A mobile
+
+---

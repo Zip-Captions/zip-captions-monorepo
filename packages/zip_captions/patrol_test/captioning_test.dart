@@ -65,7 +65,8 @@ void main() {
 
   patrolTest('CAP-5 silence stops the session with one notice', ($) async {
     final world = await TestWorld.create()
-      ..inactivityTimeout = const Duration(seconds: 3);
+      // Longer than the wait for an iOS dialog while starting.
+      ..inactivityTimeout = const Duration(seconds: 8);
     await launchAndRecord($, world);
 
     await $(SnackBar).waitUntilVisible();

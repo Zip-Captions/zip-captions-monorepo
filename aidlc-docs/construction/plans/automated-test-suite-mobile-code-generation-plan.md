@@ -22,14 +22,14 @@
 
 ## Group C: CI and release check
 
-- [ ] C1. `tool/check_release_has_no_patrol.sh`; prove it fails on a build that has Patrol (the test build) and passes on the release build (rejects the test build: done; release build: first proven in CI)
+- [x] C1. `tool/check_release_has_no_patrol.sh`; prove it fails on a build that has Patrol (the test build) and passes on the release build (rejects the test build: done; release build: first proven in CI)
 - [x] C2. `.github/workflows/mobile-tests.yml`: emulator job and release check job
 
 ## Group D: iOS (after Android is green in CI)
 
-- [ ] D1. `RunnerUITests` target and Podfile or SwiftPM link, for the test target only
-- [ ] D2. EXP-1, PERM-1, PERM-4 and the shared flows on a local Simulator with `--full-isolation`
-- [ ] D3. Run the manual iOS release check and record it
+- [x] D1. `RunnerUITests` target and Podfile or SwiftPM link, for the test target only
+- [x] D2. EXP-1, PERM-1, PERM-4 and the shared flows on a local Simulator with `--full-isolation`
+- [x] D3. Run the manual iOS release check and record it (failed on Patrol 4.12.0; passes on 5.0.0-dev.2)
 - [ ] D4. Measure a CI Simulator run; the owner decides whether it stays
 
 ## Group E: close

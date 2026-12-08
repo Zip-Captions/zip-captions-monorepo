@@ -7,8 +7,7 @@ import 'support/actions.dart';
 import 'support/test_world.dart';
 
 Future<void> _openSettings(PatrolIntegrationTester $) async {
-  await $(Icons.menu).tap();
-  await $(Drawer).$('Settings').tap();
+  await openFromMenu($, 'Settings');
   await $('Save transcripts').waitUntilVisible();
 }
 
@@ -37,9 +36,9 @@ void main() {
     await world.launch($);
     await _openSettings($);
     await $('Save transcripts').tap();
-    await $.platform.android.pressBack();
+    await openFromMenu($, 'Home');
 
-    await startAndAllow($);
+    await startRecording($, world);
     world.engine.say('marker-one');
     await $(caption('marker-one')).waitUntilVisible();
     await stop($);

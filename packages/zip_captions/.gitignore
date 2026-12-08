@@ -48,3 +48,6 @@ app.*.map.json
 patrol_test/test_bundle.dart
 ios/RunnerUITests/PatrolGeneratedTests*
 .patrol.env
+PatrolGeneratedTests.inc
+PatrolGeneratedTests.java
+PatrolGeneratedTests_*.java
