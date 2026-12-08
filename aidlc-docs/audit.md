@@ -5459,3 +5459,11 @@ Awaiting the owner's approval of the record.
 **Context**: Construction Phase 2, Unit 15 (definition addition)
 
 ---
+
+## Model recommendation and customisation: user stories drafted
+**Timestamp**: 2026-12-08T22:10:47Z
+**User Input**: "We can document that need and flesh out the user stories around it. I'm specifically thinking about zip broadcast, where users may actually start to play with different models, or perhaps go through a process to customise a model with specific key words or pronounciations or something."
+**AI Response**: Added the Unit 15 recommendation criteria to S-24 (Automatic filters by hard limits and language and shows a one-line reason; a banner where no engine can run; plain-language labels). Drafted PROPOSED stories S-25 (model finder), S-26 (try models in Zip Broadcast), S-27 (word lists), S-28 (spelling corrections), S-29 (bring your own tuned model, exploratory, security review needed) and S-30 (opt-in benchmark sharing, later), with Gherkin criteria; added S-24 and S-25 to S-30 to the traceability matrix; linked them from the Backlog entry. Both bake-off candidates support word lists (Whistle keywords; sherpa-onnx hotwords with modified_beam_search).
+**Context**: Construction Phase 2, Inception artefacts for a proposed unit
+
+---

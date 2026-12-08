@@ -786,6 +786,186 @@ Then no recognised text is written to logs, telemetry or test output (SECURITY-0
 
 **Dependencies:** S-22 (Alpha 1 builds); Unit 14 Tier A (regression net, Unit 15 Q1).
 
+**Additional acceptance criteria (2026-12-08, James Petersen: model recommendation, the part Unit 15 delivers):**
+
+```gherkin
+Given the catalog lists several local models
+When Automatic chooses the engine for a session
+Then it considers only models whose hard limits (platform, architecture, minimum OS, memory, storage) this device meets and that cover the session's language
+And it shows a one-line reason for its choice, in plain language (for example "Fits this phone and covers English and French")
+
+Given a device that no catalog model can run on (for example an Intel Mac when the chosen engine has no Intel build)
+When the user opens Zip Broadcast
+Then a banner says that no speech engine is available on this computer
+And the app never offers a model that cannot run here
+
+Given a model entry in the catalog
+When the user looks at it in the engine picker
+Then it shows plain-language labels derived from measurements (accuracy for the user's language, how quickly captions appear, download size), not raw benchmark figures
+```
+
+---
+
+### S-25: Find the Right Model for My Needs (PROPOSED 2026-12-08)
+**Feature Area:** Model recommendation | **FR:** none yet | **NFR:** none yet | **Packages:** none in the apps; a public web page reading the model catalog
+**Personas:** Jordan (choosing for an event or a venue), Alex (choosing for a phone)
+
+> As someone choosing a speech model, I answer a few questions about my device, my language and what matters most to me, and I get a clear recommendation with the reasons, without needing to understand how speech models are measured.
+
+**Brownfield note:** Raised 2026-12-08 by James Petersen. Part of the proposed, unnumbered **Model recommendation** unit (Backlog). Reads the same versioned catalog as the apps (Unit 15). Host decided later.
+
+**Acceptance Criteria:**
+
+```gherkin
+Given the public model finder
+When the user picks a language, a device (or a platform and its age) and a priority (accuracy, speed, small download, or works offline from the first launch)
+Then the page recommends one model, says why in plain language, and lists the alternatives that also fit with their trade-offs
+
+Given a combination that no model fits
+When the user applies it
+Then the page says so and suggests the nearest fit (for example a different priority), never an empty list
+
+Given a recommendation
+When the user follows it
+Then the page says how to select that model in the app
+
+Given any use of the page
+When it runs
+Then it needs no account and sends nothing about the user anywhere
+```
+
+---
+
+### S-26: Try Different Models in Zip Broadcast (PROPOSED 2026-12-08)
+**Feature Area:** Model recommendation | **FR:** none yet | **NFR:** Phase 1 NFR-1.1 | **Packages:** zip_core, zip_broadcast
+**Personas:** Jordan
+
+> As a broadcaster, I try the installed models on my own microphone and my own kind of speech before an event, compare how they do, and choose the one I will go live with.
+
+**Brownfield note:** Raised 2026-12-08 by James Petersen ("in zip broadcast, users may actually start to play with different models"). Builds on Unit 15's engine picker and catalog. A trial is a local preview; it never reaches viewers.
+
+**Acceptance Criteria:**
+
+```gherkin
+Given Zip Broadcast with two or more local models installed and no live broadcast
+When the broadcaster starts a model trial
+Then they can speak or play audio into the chosen input and see each model's captions, and how quickly they appear, side by side or one after the other
+And nothing from the trial is sent to viewers, saved to history or written to logs (SECURITY-03)
+
+Given a trial has finished
+When the broadcaster picks a model
+Then that model becomes the engine for the next broadcast, and the dashboard shows which model is in use
+
+Given a live broadcast
+When the broadcaster opens the engine picker
+Then the model cannot be switched silently mid-broadcast; any change follows the rule settled in Unit 15 Functional Design
+
+Given a model this computer cannot run well (for example not enough memory)
+When the broadcaster selects it for a trial
+Then the app warns before loading it, and a failure never affects a live broadcast
+```
+
+---
+
+### S-27: Teach the Captions My Words (PROPOSED 2026-12-08)
+**Feature Area:** Model customisation | **FR:** none yet | **NFR:** none yet | **Packages:** zip_core, zip_broadcast (Zip Captions later, if wanted)
+**Personas:** Jordan (speaker names, course or event vocabulary)
+
+> As a broadcaster, I give the captions a list of names and terms for my event, so that they are spelled correctly instead of being misheard.
+
+**Brownfield note:** Raised 2026-12-08 by James Petersen ("customise a model with specific key words"). Both bake-off candidates support it: Whistle takes a keyword list per call, and sherpa-onnx supports hotwords for transducer models such as Nemotron (with `modified_beam_search`, at some decoding cost). Spike 1.4's Q4 planned to measure the effect but never ran.
+
+**Acceptance Criteria:**
+
+```gherkin
+Given a word list (names, places, technical terms) entered or imported by the broadcaster
+When they broadcast with a model that supports word lists
+Then recognised speech that matches a listed term is written with the listed spelling more often than without the list, and other words are not noticeably worse
+
+Given several events with different vocabularies
+When the broadcaster prepares a broadcast
+Then they can keep a named list per event or profile and choose which one applies
+
+Given a model that does not support word lists
+When the broadcaster attaches a list
+Then the app says the list will not apply to this model
+
+Given any word list
+When it is stored or used
+Then it stays on the device; exporting it is the broadcaster's own action
+```
+
+---
+
+### S-28: Correct How Words Are Written (PROPOSED 2026-12-08)
+**Feature Area:** Model customisation | **FR:** none yet | **NFR:** Phase 1 NFR-1.1 | **Packages:** zip_core, zip_broadcast
+**Personas:** Jordan
+
+> As a broadcaster, when the captions keep writing a word the wrong way (a name, an acronym, a word in another language), I add a correction once, and the captions use it from then on.
+
+**Brownfield note:** Raised 2026-12-08 by James Petersen ("pronunciations or something"). Two mechanisms exist: a text replacement applied to results (engine-independent), and sherpa-onnx's homophone replacer, which maps a pronunciation to a spelling. Which one, or both, is a design decision for the unit.
+
+**Acceptance Criteria:**
+
+```gherkin
+Given a correction "when the captions write A, write B" (or "when it sounds like A, write B")
+When A is recognised during a broadcast
+Then viewers see B, in interim and final captions alike, with no added delay a viewer would notice
+
+Given a correction that would change ordinary words (for example a very short or common A)
+When the broadcaster saves it
+Then the app warns that it may change other words
+
+Given corrections in place
+When the broadcaster reviews them
+Then they can see, edit, disable and remove each one, and corrections stay on the device
+```
+
+---
+
+### S-29: Bring My Own Tuned Model (PROPOSED 2026-12-08, exploratory)
+**Feature Area:** Model customisation | **FR:** none yet | **NFR:** Security Baseline (model integrity) | **Packages:** zip_core, zip_broadcast
+**Personas:** Jordan (an organisation with its own fine-tuned model)
+
+> As a broadcaster whose organisation has tuned a speech model for its vocabulary or accent, I load that model into Zip Broadcast and caption with it.
+
+**Brownfield note:** Raised 2026-12-08 by James Petersen ("go through a process to customise a model"). Whistle can be fine-tuned with LoRA adapters into a new `.cact` file; sherpa-onnx models can be exported from NeMo. A model that does not come from the catalog has no published hash, so this story needs its own security review: where the file comes from, how it is checked, and how it is labelled. Exploratory: kept for the design discussion, not committed scope.
+
+**Acceptance Criteria (draft):**
+
+```gherkin
+Given a model file the broadcaster supplies, for an engine the app supports
+When they add it
+Then the app checks that it loads, records its SHA-256, labels it "your model" (never as a catalog model), and keeps it on this device
+
+Given a user-supplied model that fails to load or changes on disk
+When the app prepares the engine
+Then it is not used, and the broadcaster is told why
+```
+
+---
+
+### S-30: Share My Device's Benchmark Results (PROPOSED 2026-12-08, later)
+**Feature Area:** Model recommendation | **FR:** none yet | **NFR:** Security Baseline; privacy review required | **Packages:** zip_core, both apps
+**Personas:** Jordan, Alex
+
+> As a user who wants better recommendations for devices like mine, I choose to share my device's model benchmark results with the project.
+
+**Brownfield note:** Owner, 2026-12-08: "We can allow users to opt in to an automatic data share via telemetry once we reach a point where that makes sense." A local "test this device" benchmark comes first; sharing is a later step with its own privacy and Security Baseline review.
+
+**Acceptance Criteria (draft):**
+
+```gherkin
+Given the "test this device" benchmark
+When it runs
+Then it uses a bundled public clip, never the user's own audio, and shows the results only on the device by default
+
+Given the user has opted in to sharing
+When a benchmark completes
+Then only the device model, OS, model id and the measured figures are sent; never audio, recognised text or anything identifying the user
+And the user can see exactly what is sent and turn sharing off at any time
+```
+
 ---
 
 ## Security Review Stories
@@ -1018,6 +1198,8 @@ And the browser source still serves the caption overlay page
 | S-21 | (none new — Phase 6 DoD PiP parity) | NFR-5.1 | Jordan, Alex | M-S2.2, M-S2.3 | — (v2.0 RC gate) |
 | S-22 | (none new — verifies Phase 1 FR-6.1, 6.3 on mobile) | Phase 1 NFR-1.1 | Alex | — (Alpha 1 gate) | Phase 1 criterion 1; 9 on mobile |
 | S-23 | FR-7 (on mobile) | NFR-1.3, 8.2 | Sam | — (Alpha 2 gate) | 1, 2, 3, 4, 5 on a phone |
+| S-24 | (none new — changes Phase 1 FR-6's default engine) | Phase 1 NFR-1.1 | Alex, Jordan | — (Unit 15) | — |
+| S-25 to S-30 | (none yet — proposed 2026-12-08, model recommendation and customisation) | (to be set) | Jordan, Alex | — (proposed unit, unnumbered) | — |
 | SR-01 | FR-1.7 | NFR-3.8 | — | Blocks S-15 | — |
 | SR-02 | FR-2, FR-3.3 | NFR-3.4, 3.5 | — | Blocks S-11, S-13 | — |
 | SR-03 | — | NFR-3.1, 6.1 | — | Blocks S-12 | — |
