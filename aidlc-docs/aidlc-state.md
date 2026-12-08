@@ -340,6 +340,11 @@ every construction artifact follow RQ-1 A: **`window_manager` appears nowhere** 
 dependency delta or the steps.
 
 #### Backlog (Deferred Scope)
+- **Model recommendation: a proposed unit, unnumbered (raised 2026-12-08 by James Petersen).** Recommend the best speech model for each user's hardware and needs, since users will not know how to assess one. Unit 15 delivers the catalog schema and the in-app Automatic ranking (`phase2-unit-of-work.md`, Unit 15, "Addition (2026-12-08)"). This later unit covers:
+  - **a public model-finder page** that filters the same catalog by language, device and priorities and explains its recommendation. It may live outside the app. **Host: decided later** (owner);
+  - **a repeatable benchmark pipeline**: HF model scout (#75) → benchmark harness (from the Unit 15 spike's probes and Statistics Canada test set) → reviewed catalog entry → app and page;
+  - **a "test this device" benchmark** in the app, shown locally;
+  - **opt-in, automatic sharing of benchmark results through telemetry, "once we reach a point where that makes sense"** (owner). Benchmark metrics only, never audio or text; it needs its own privacy and Security Baseline review when scheduled.
 - **Branding (#56): reuse the v1 assets (decided 2026-12-06 by James Petersen**, "we are going to use the same assets as exist in ~/Documents/zip-captions, as this is a v2 of that project"; his "#65" refers to #56). It runs on its own small branch, after the Unit 15 docs PR.
   - **Inventory (read 2026-12-06)** from the v1 repository's `docs/assets/`:
     - `platforms/ios/`: every iOS size 16-1024 px. The 1024 px master is the white bolt on blue and has **no alpha channel** (`sips`), so App Store Connect accepts it.

@@ -5451,3 +5451,11 @@ Awaiting the owner's approval of the record.
 **Context**: Construction Phase 2, Unit 15 measurement spike
 
 ---
+
+## Model recommendation raised; split between Unit 15 and a proposed later unit
+**Timestamp**: 2026-12-08T22:02:42Z
+**User Input**: "while we're waiting, I think we need to consider how we collect an surface this information about models to our userbase. They will likely not be aware of how to assess a model for their needs, and I'd like to be able to offer a simple, easy to use UX that recommends the best model that fits their hardware and their requirements. In future, when we expand the functionality to allow selecting from multiple models, we'll need a way to surface the list of models as well as some guidance on how to select a model. This doesn't need to be a part of the actual app, it could be an associated web page that provides users with a tool to filter a list to find the best match. Ideally, we would be able to provide users with the best model that works for their needs." Answers: web page host "Decide later"; scope "Schema + Automatic (Recommended)"; benchmarks "We can allow users to opt in to an automatic data share via telemetry once we reach a point where that makes sense."
+**AI Response**: Proposed one catalog behind two surfaces (in-app Automatic, public model finder) fed by scout → benchmark → catalog. Recorded an addition to the Unit 15 definition (catalog fields: hard limits, measured results per language and device class, plain labels; Automatic ranking with a one-line reason) and a proposed, unnumbered Backlog unit (model-finder page, benchmark pipeline, "test this device", opt-in telemetry sharing later, with its own privacy review).
+**Context**: Construction Phase 2, Unit 15 (definition addition)
+
+---
