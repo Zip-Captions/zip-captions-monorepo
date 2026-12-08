@@ -5411,3 +5411,19 @@ Awaiting the owner's approval of the record.
 **Context**: Construction, Unit 14 Tier A mobile
 
 ---
+
+## State review and Unit 14 Tier A close-out after the PR #74 merge
+**Timestamp**: 2026-12-08T19:58:09Z
+**User Input**: "Review the current state of our ai-dlc docs, check the docs-mcp library, read the open issues, and let's determine the most impactful next steps we can take." Then: "Okay, let's update our local so that it's all correctly documented as to the current state, and let's remove that untracked ai-dlc at the repo root. Then, we can proceed with your recommended order"
+**AI Response**: Reviewed the state, issues #54-#77 and docs-mcp coverage. Recommended order: close out Unit 14 Tier A in the docs, #76, the Unit 15 measurement spike (with #77 folded in), a docs PR for #72, triage #58. Updated `aidlc-state.md` (header, Unit 14 entry, a new 2026-12-08 Current Stage block, #72 finding 7 applied after verifying it) and `mobile-code-summary.md` (full Android CI record on 5.0.0-dev.2, the emulator popup and apt mirror fixes). The untracked `ai-dlc/` was a clean, leftover submodule checkout of awslabs/aidlc-workflows; the agent's delete was denied by permissions, so the owner was given the commands.
+**Context**: Construction Phase 2, between units
+
+---
+
+## #76 plan approved and rescoped: pre-release test validation, not a release script
+**Timestamp**: 2026-12-08T20:03:06Z
+**User Input**: Bundle check: "Read the bundle (Recommended)". Plan: "Build it, but the name is incorrect, as it does not actually script the release, it's the pre-release test validation". Then: "Let's make sure we're not relying on a script to do the releases, issue 76 is meant to be a replacement for the flaky CI runners that github fails to provision, not a full automated release process."
+**AI Response**: Rescoped the plan to `tool/prerelease_tests.sh android|ios`: preconditions, analyze, unit tests and app tests on a device the script starts itself. No build, signing or upload; the build-number argument and the upload-key check are dropped. The release check reads app bundles with `dexdump`, CI's Release Check builds a bundle, and `docs/RELEASING.md` calls the script for its Gates step. Plan: `construction/plans/prerelease-tests-plan.md`. Branch renamed `feature/prerelease-tests`.
+**Context**: Construction Phase 2, between units; #76
+
+---

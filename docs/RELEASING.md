@@ -52,7 +52,12 @@ build number is never reused. Record the row in the release log after a successf
      `zip_captions`, or you assess each open alert in the release-log row.
    - Check the `flutter/flutter` and `dart-lang/sdk` security advisories for anything newer
      than the last log row.
-4. **Gates**: `melos run analyze`, then `melos run test`. Both pass.
+4. **Gates**: `tool/prerelease_tests.sh android` (iOS: `tool/prerelease_tests.sh ios`). It
+   checks steps 1 and 2 again, runs analyze and the unit tests, then the app tests on an
+   emulator or Simulator it starts itself, and stops at the first failure. Hosted CI is
+   not the gate for a release: GitHub often provides no Mac runner, and the Android
+   emulator job fails at random. The script builds, signs and uploads nothing. Copy the
+   summary it prints into the log row's Gates column.
 5. **Build number**: N from the rule above.
 6. **Build**: in `packages/zip_captions`, with `ZIP_CAPTIONS_UPLOAD_KEY_PROPERTIES` set in
    that Terminal window only to the absolute path of the upload-key properties file (the
@@ -65,10 +70,20 @@ build number is never reused. Record the row in the release log after a successf
 
    The version name (`0.1.0`) comes from `pubspec.yaml`. The bundle is written to
    `build/app/outputs/bundle/release/` and stays on this Mac.
-7. **Upload**: Play Console > Test and release > Testing > Internal testing > create a
+7. **No test code in the bundle**: from the repository root,
+
+   ```bash
+   out=packages/zip_captions/build/app/outputs
+   tool/check_release_has_no_patrol.sh $out/bundle/release/app-release.aab \
+     $out/mapping/release/mapping.txt
+   ```
+
+   It prints "No test-only code" or stops the release (`patrol-security-10.md`,
+   obligation 1).
+8. **Upload**: Play Console > Test and release > Testing > Internal testing > create a
    release, upload the bundle, add short release notes, then review and roll out.
-8. **Log**: add a row to `release-log.md`.
-9. **Clean-up** (optional): once Play shows the release, you may delete the local bundle.
+9. **Log**: add a row to `release-log.md`.
+10. **Clean-up** (optional): once Play shows the release, you may delete the local bundle.
 
 ## Per-release runbook (iOS)
 
@@ -79,20 +94,34 @@ and the export-compliance answer ships in the build: `DEVELOPMENT_TEAM` is set f
 None of this is a signing step — the values are the maintainer's, held in his accounts, and
 no signed build is produced by any workflow.
 
-1. Steps 1 to 5 as in the Android runbook above.
-2. In `packages/zip_captions`:
+1. Steps 1 to 5 as in the Android runbook above, with `tool/prerelease_tests.sh ios` as
+   the gate.
+2. In `packages/zip_captions`, from clean (Flutter can otherwise carry dev dependencies
+   into an iOS release build, flutter/flutter#163874):
 
    ```bash
+   flutter clean
    flutter build ipa --release --build-name 0.1.0 --build-number N
    ```
 
-3. Open the archive from `build/ios/archive/` in Xcode, choose **Validate App**, then
+3. **No test code in the app**: still in `packages/zip_captions`,
+
+   ```bash
+   app=build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app
+   find $app -iname '*patrol*'
+   nm $app/Runner | grep -i patrol | grep -v PatrolPlugin
+   otool -L $app/Runner | grep -i xctest
+   ```
+
+   All three print nothing. The app may hold only the empty `PatrolPlugin` (Patrol 5.0;
+   `automated-test-suite/code/mobile-code-summary.md`). Anything else stops the release.
+4. Open the archive from `build/ios/archive/` in Xcode, choose **Validate App**, then
    **Distribute App** to App Store Connect. Or drag the `.ipa` from `build/ios/ipa/` into
    Transporter.
-4. In App Store Connect, confirm the export-compliance answer took for the build — with
+5. In App Store Connect, confirm the export-compliance answer took for the build — with
    `ITSAppUsesNonExemptEncryption` in the build it should already be answered, so verify
    rather than answer — then add it to the internal group.
-5. Add a row to `release-log.md`.
+6. Add a row to `release-log.md`.
 
 ## After upload
 
