@@ -1,0 +1,6 @@
+# Test audio and transcripts are fetched locally and never committed
+# (unit15-measurement-spike-plan.md, Method, Audio).
+data/
+# Probe build output.
+whistle_probe
+*.pyc

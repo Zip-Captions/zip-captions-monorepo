@@ -1,0 +1,71 @@
+{
+  "note": "Unit 15 spike test audio (S0). Fetched locally by fetch_audio.py into data/, never committed. Statistics Canada podcasts under the Statistics Canada Open Licence (https://www.statcan.gc.ca/en/reference/licence). Source notice: Source: Statistics Canada, <episode title>, <release date>. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. sha256 is recorded on first fetch and checked after.",
+  "clips": [
+    {
+      "id": "en-ep33-wildfires",
+      "language": "en-CA",
+      "title": "Eh Sayers, Episode 33: Orange Skies, Smoky Air and Billions at Risk of Going Up in Smoke",
+      "released": "2026-07-06",
+      "style": "interview, host and two guests",
+      "audio": "https://media.transistor.fm/d5449252/f95c9e86.mp3",
+      "transcript": "https://www.statcan.gc.ca/en/sc/podcasts/eh-sayers-ep33",
+      "duration_s": 1577,
+      "sha256": "68903c9d87d5d53f1f0ba60dd7626d803ef2deb9d937454a6abd6cf6683e33ab"
+    },
+    {
+      "id": "en-ep32-aging",
+      "language": "en-CA",
+      "title": "Eh Sayers, Episode 32: The Grey Anatomy of Canada: The story behind Canada's aging population",
+      "released": "2026-05-15",
+      "style": "interview, host and guest",
+      "audio": "https://media.transistor.fm/ad0a8045/4eab8cb0.mp3",
+      "transcript": "https://www.statcan.gc.ca/en/sc/podcasts/eh-sayers-ep32",
+      "duration_s": 1169,
+      "sha256": "422d3b5b5d601aa11e90550f086f238753bc69d15169d10d29df214a988911b9"
+    },
+    {
+      "id": "en-ep30-gdp",
+      "language": "en-CA",
+      "title": "Eh Sayers, Episode 30: GDP Explained Without Putting You to Sleep (We Promise!)",
+      "released": "2026-02-02",
+      "style": "explainer, host and guest",
+      "audio": "https://media.transistor.fm/a6d79eb5/67a1e5f0.mp3",
+      "transcript": "https://www.statcan.gc.ca/en/sc/podcasts/eh-sayers-ep30",
+      "duration_s": 679,
+      "sha256": "013e6915dee35ce2c28acd3e1af71cd22d2085ba1606006dd20b096d2af6344c"
+    },
+    {
+      "id": "fr-ep33-feux",
+      "language": "fr-CA",
+      "title": "Hé-coutez bien!, épisode 33 : Un ciel orange, une atmosphère enfumée et des millions de dollars menacés de partir en fumée",
+      "released": "2026-07-06",
+      "style": "entrevue, animateur et invités",
+      "audio": "https://media.transistor.fm/4a43e341/e322f062.mp3",
+      "transcript": "https://www.statcan.gc.ca/fr/rb/balados/he-coutez-bien-ep33",
+      "duration_s": 1357,
+      "sha256": "c04ef5cd9898b55f33c9c0b32a5767ffdbd9128389f3ef551f1caf452c67a6bd"
+    },
+    {
+      "id": "fr-ep32-vieillissement",
+      "language": "fr-CA",
+      "title": "Hé-coutez bien!, épisode 32 : Retour vers le troisième âge : la population vieillissante du Canada",
+      "released": "2026-05-15",
+      "style": "entrevue, animateur et invité",
+      "audio": "https://media.transistor.fm/5290dd38/2e6af5e7.mp3",
+      "transcript": "https://www.statcan.gc.ca/fr/rb/balados/he-coutez-bien-ep32",
+      "duration_s": 1293,
+      "sha256": "394fa3401ec26fbe684923119bc319a3bb4933e40b98cdc92ffc2bec9a8b4af8"
+    },
+    {
+      "id": "fr-ep30-pib",
+      "language": "fr-CA",
+      "title": "Hé-coutez bien!, épisode 30 : Tout sur le PIB… sans vous endormir, promis!",
+      "released": "2026-02-02",
+      "style": "vulgarisation, animateur et invité",
+      "audio": "https://media.transistor.fm/b0f63e8c/a57dc27d.mp3",
+      "transcript": "https://www.statcan.gc.ca/fr/rb/balados/he-coutez-bien-ep30",
+      "duration_s": 832,
+      "sha256": "ae74cb7aee728c52478e731a9373b0ffa5afd46785a7a077c821d73370829e78"
+    }
+  ]
+}
