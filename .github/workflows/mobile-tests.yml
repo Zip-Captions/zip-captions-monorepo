@@ -90,4 +90,6 @@ jobs:
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
           disable-animations: true
           working-directory: packages/zip_captions
-          script: patrol test --device emulator-5554
+          # On failure, show which window has focus and any "not responding"
+          # reports. Window names only: no app content (SECURITY-03).
+          script: patrol test --device emulator-5554 || { adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'; adb logcat -d -s ActivityManager:E | grep -E 'ANR in|Reason:' | head -20; exit 1; }
