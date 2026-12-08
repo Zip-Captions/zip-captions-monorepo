@@ -1,0 +1,95 @@
+# Zip Captions — app tests on an Android emulator (Unit 14, Tier A).
+# Runs the real app with a scripted speech engine; permission dialogs are the
+# system's own. No secrets; read-only token.
+# Actions are pinned by commit SHA (SECURITY-10).
+
+name: Mobile Tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+      - develop
+    paths:
+      - "packages/zip_captions/**"
+      - "packages/zip_core/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "melos.yaml"
+      - ".github/workflows/mobile-tests.yml"
+      - "tool/ci_android_app_tests.sh"
+      - "tool/android_test_failures.py"
+      - "!**/*.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.47.9"
+  PATROL_CLI_VERSION: "5.0.0-dev.2"
+  PATROL_ANALYTICS_ENABLED: "false"
+
+jobs:
+  android:
+    name: android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Flutter SDK
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Restore pub and Gradle caches
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.pub-cache
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: mobile-${{ runner.os }}-${{ hashFiles('**/pubspec.lock', 'packages/zip_captions/android/**/*.gradle.kts') }}
+          restore-keys: |
+            mobile-${{ runner.os }}-
+
+      - name: Get dependencies
+        run: flutter pub get
+        working-directory: packages/zip_captions
+
+      - name: Install patrol_cli
+        run: |
+          dart pub global activate patrol_cli "$PATROL_CLI_VERSION"
+          echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run app tests on the emulator
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          disable-animations: true
+          working-directory: packages/zip_captions
+          script: bash ../../tool/ci_android_app_tests.sh

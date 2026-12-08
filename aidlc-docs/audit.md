@@ -5307,3 +5307,107 @@ Awaiting the owner's approval of the record.
 **Context**: Construction, Unit 14
 
 ---
+
+## Unit 14 Tier A (mobile): Functional Design questions
+**Timestamp**: 2026-12-07T22:05:58Z
+**User Input**: "ok, let's clean up our local branches, then start on the next task"
+**AI Response**: Merged local branches deleted; created feature/mobile-app-tests from develop (ed9ab09). Wrote the mobile Functional Design plan with five questions.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): Functional Design answers and artifacts
+**Timestamp**: 2026-12-07T22:17:26Z
+**User Input**: "all a"
+**AI Response**: Recorded A for Q1-Q5; wrote the mobile domain entities, flow catalogue and business rules; presented for approval.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): Functional Design approved; NFR Requirements questions
+**Timestamp**: 2026-12-07T22:39:43Z
+**User Input**: "approve continue"
+**AI Response**: Mobile Functional Design approved. Wrote the mobile NFR Requirements plan with four questions.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): NFR Requirements answers and artifacts
+**Timestamp**: 2026-12-07T23:50:02Z
+**User Input**: "all A"
+**AI Response**: Recorded A for Q1-Q4 (Q3 approves the emulator action); wrote the mobile NFR requirements and tech stack decisions; presented for approval.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): NFR Requirements approved; NFR Design written
+**Timestamp**: 2026-12-07T23:54:38Z
+**User Input**: "approve"
+**AI Response**: Mobile NFR Requirements approved. Wrote the mobile NFR design (Android orchestrator, iOS full isolation, release check, pins); presented for approval, including the test-only androidx.test:orchestrator dependency.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): NFR Design approved; Code Generation plan
+**Timestamp**: 2026-12-07T23:57:40Z
+**User Input**: "approve contine"
+**AI Response**: Mobile NFR Design approved (includes test-only androidx.test:orchestrator). Wrote the mobile Code Generation plan; presented for approval.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): Code Generation plan approved
+**Timestamp**: 2026-12-08T00:01:02Z
+**User Input**: "approved, start building"
+**AI Response**: Starting Code Generation Part 2, Group A.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): Android harness, flows and CI built
+**Timestamp**: 2026-12-08T02:38:08Z
+**User Input**: "yes" (to writing the three files with the file tool, testing the check on the debug build only, and leaving the release build to CI)
+**AI Response**: Groups A and B and step C2 complete; the release check rejects the debug build. 11/11 Patrol tests passed three times locally; analyze and unit tests pass.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): commit and pull request approved
+**Timestamp**: 2026-12-08T02:38:42Z
+**User Input**: "yes" (to commit, push feature/mobile-app-tests and open a PR to develop)
+**AI Response**: Committing, pushing and opening the PR.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): iOS harness; full isolation fails on iOS 26
+**Timestamp**: 2026-12-08T02:55:18Z
+**User Input**: "we don't need to wait for ci to pass to start the ios work." and "is there any tooling we could add that would facilitate this work? For example, are there any claude integrations for xcode or simulator?"
+**AI Response**: Started Group D; answered the tooling question; found --full-isolation hangs on the iOS 26 Simulator and raised it (BR-U14-12). Reran the Android CI job after a Maven 429.
+**Context**: Construction, Unit 14
+
+---
+
+## Unit 14 Tier A (mobile): iOS flows pass; iOS release check fails
+**Timestamp**: 2026-12-08T03:28:47Z
+**User Input**: "A"
+**AI Response**: Implemented option A; 11/11 iOS tests pass locally. The iOS release build contains Patrol: blocking finding, nothing pushed, raised with the owner. Android CI rerun failed on the permission dialog.
+**Context**: Construction, Unit 14
+
+---
+
+## Code Generation (mobile): Patrol 5.0 preview trial
+**Timestamp**: 2026-12-08T14:19:49Z
+**User Input**: "yes"
+**AI Response**: Trialled patrol and patrol_cli 5.0.0-dev.2. iOS release check passes (only an empty PatrolPlugin remains); 11 tests pass on the iOS Simulator and the local Android emulator. Android release check left to CI. Nothing committed or pushed.
+**Context**: Construction, Unit 14 Tier A mobile
+
+---
+
+## Code Generation (mobile): close-out
+**Timestamp**: 2026-12-08T15:15:40Z
+**User Input**: "yes, do it all"
+**AI Response**: iOS tests stay local. Wrote the summary and runbook, updated the plan, state and PR #74, and requested review.
+**Context**: Construction, Unit 14 Tier A mobile
+
+---

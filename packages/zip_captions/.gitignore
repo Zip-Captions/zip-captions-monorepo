@@ -43,3 +43,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Patrol generated files
+patrol_test/test_bundle.dart
+ios/RunnerUITests/PatrolGeneratedTests*
+.patrol.env
+PatrolGeneratedTests.inc
+PatrolGeneratedTests.java
+PatrolGeneratedTests_*.java
