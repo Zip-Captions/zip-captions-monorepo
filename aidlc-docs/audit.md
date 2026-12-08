@@ -5059,6 +5059,16 @@ The answers are recorded in `phase2-unit-of-work.md` (Unit 15). The scope is rew
 
 ---
 
+## Unit 15 pre-spike research note added
+**Timestamp**: 2026-12-07
+**User Input** (James Petersen, verbatim): "make this available to the claude session"
+
+**AI Response** (OpenHands support assistant, not the build agent): added `construction/spikes/stt-model-survey-2026-12-07-license-and-loading-corrections.md`, a correction and completion pass over the 2026-12-06 survey. Discharges the licence half of spike exit item 7a (OpenMDW-1.1 read, compatible; Whistle Apache-2.0 confirmed from the shipped `LICENSE`). Verifies the survey's unverified Vosk claim (loads via sherpa's 2026 `kaldi` path, offline-only, never bundleable). Corrects two survey claims (a Cactus Flutter plugin exists but fails Q10 = A; Nemotron ships five chunk sizes, not two). Changes no decision, answers no question, and is not an approval. Pointed to from `aidlc-state.md` (the Unit 15 bullet and the ordered next-steps list); the 2026-12-06 survey carries two blockquote corrections.
+
+**Context**: support-agent research, committed on a docs-only branch for owner review. Not an approval and does not start Unit 15.
+
+---
+
 ## CONSTRUCTION - Phase 2 Unit 14: started; Patrol SECURITY-10 record drafted
 **Timestamp**: 2026-12-06
 **User Input** (James Petersen, verbatim): "go"

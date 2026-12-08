@@ -258,6 +258,7 @@
     - **Supersedes** Phase 1 Unit 7's default engine and Unit 10 Amendment 03's engine choice.
     - **Definition**: `phase2-unit-of-work.md`, Unit 15. **Questions**: `construction/plans/local-model-stt-unit-definition-questions.md`.
     - **All 12 questions answered 2026-12-06.** Q2 is a bake-off between Nemotron 3.5 streaming and Cactus Whistle (`construction/spikes/stt-model-survey-2026-12-06.md`). Q4 A applies on every platform. Q6 B: a user picker that can hold several options. Q9 A plus an optional, configurable pause-after-silence (default 5 minutes). The rest are A.
+    - **Pre-spike research input, 2026-12-07**: `construction/spikes/stt-model-survey-2026-12-07-license-and-loading-corrections.md` (OpenHands support note, not the build agent). Reads the OpenMDW-1.1 licence text and confirms Whistle's Apache-2.0 model licence from the shipped artifact — spike exit item 7a's licence half is discharged. Verifies the 2026-12-06 survey's one unverified claim (Vosk loads via sherpa's 2026 `kaldi` path, but offline-only and never bundleable). Corrects two survey claims: a Cactus Flutter plugin *does* exist (unusable here because model discovery needs a vendor network call, which Q10 = A rules out), and Nemotron ships five chunk sizes, not two. Changes no decision and answers no question.
     - **Clarifications C1-C4b all answered A** (`construction/plans/local-model-stt-unit-definition-clarification-questions.md`):
       - on the desktop, Q4 means Zip Broadcast; Zip Captions stays mobile-only;
       - no device fallback on the desktop;
@@ -272,7 +273,7 @@
 - **Branch**: `feature/automated-test-suite`, off `develop` at `435a6d1` (PR #65). **Uncommitted**: the approved `patrol` SECURITY-10 record, this state file and `audit.md`. Never commit `opencode.json` or `packages/zip_broadcast/android/`.
 - **Resume here:** read the Unit 14 definition (`inception/application-design/phase2-unit-of-work.md`) and `construction/automated-test-suite/patrol-security-10.md` (its section 5 obligations are binding). Then write the Tier A Functional Design plan and questions file, **desktop first** (`zip_broadcast`, SDK `integration_test`, existing fakes), then mobile (`zip_captions`, Patrol).
 - **After Unit 14 Tier A:**
-  1. the Unit 15 measurement spike, then Unit 15's stages (definition approved 2026-12-06);
+  1. the Unit 15 measurement spike, then Unit 15's stages (definition approved 2026-12-06). Pre-spike research input: `construction/spikes/stt-model-survey-2026-12-07-license-and-loading-corrections.md` (see the Unit 15 bullet above);
   2. branding (#56), on its own branch;
   3. dependency hygiene, then the toolchain window (Backlog, "Package updates").
 - G1 (the full Unit 10 physical-iPhone list) stays open.
