@@ -5435,3 +5435,19 @@ Awaiting the owner's approval of the record.
 **Context**: Construction Phase 2, between units; #76
 
 ---
+
+## Unit 15: model issue review, owner decisions, measurement spike plan drafted
+**Timestamp**: 2026-12-08T21:24:25Z
+**User Input**: "add the package names, then review all the open issues for models because those may impact unit 15". Then: "index record, for intel macs we can include a warning that no fallback engine is available as a banner in the UI. We can drop the requirement for hashes if they're not available. The parakeet model appears to be unilingual, so until it's able to handle multiple languages, we don't really want to bother with it, especially as an initial piece of work. you can run the spike plan in opus, since it involves research. There's a huggingface mcp that I've configured with openhands, if it would be of use we can configure it here too"
+**AI Response**: Package names added to the pre-release summary (PR #78, `f10e6be`). Reviewed #75 (both scout reports), #59, #77, #55, #57, #54 and #58 against the Unit 15 definition. Indexed `record` 7.2.0 in docs-mcp. Recorded three owner decisions: an Intel Mac banner when the engine has no Intel build; pin hashes when upstream publishes them, otherwise drop the requirement; Parakeet models out until multilingual. Found that both candidates publish SHA-256s (GitHub release digests for Nemotron, HF LFS and the Cactus manifest for Whistle), so Q10 pinning applies to both. Confirmed `OnlineStream.setOption` in `sherpa_onnx` 2.0.3's Dart API. Found that Cactus has no native macOS x86-64 library. Drafted `construction/spikes/unit15-measurement-spike-plan.md` (S1-S7) and added a correction note to the 12-06 survey (Parakeet Unified vs Nemotron-Labs Unified). The HF MCP is not needed: the public HF API answers the spike's questions. Model: Opus (owner).
+**Context**: Construction Phase 2, Unit 15 measurement spike (planning)
+
+---
+
+## Unit 15 measurement spike plan approved; test audio source set
+**Timestamp**: 2026-12-08T21:27:42Z
+**User Input**: Audio: "We need to find public domain audio or video, possibly from the national film board of canada, or the canadian government, or other official canadian sources, which include a transcript as well as the audio, so that we can measure accurately". Plan: "Approved, run it".
+**AI Response**: Read the reuse terms. House of Commons proceedings (Speaker's permission) and canada.ca content allow reproduction for non-commercial purposes only; NFB films are copyrighted. The plan now uses those sources for internal measurement only: no audio or transcript is committed, the spike branch holds a manifest and a fetch script, and a new first task (S0) selects the clips for owner approval. Plan marked APPROVED.
+**Context**: Construction Phase 2, Unit 15 measurement spike
+
+---
