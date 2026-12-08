@@ -18,6 +18,7 @@ on:
       - "pubspec.lock"
       - "melos.yaml"
       - ".github/workflows/desktop-tests.yml"
+      - "tool/ci_apt_install.sh"
       - "!**/*.md"
 
 permissions:
@@ -51,9 +52,7 @@ jobs:
 
       - name: Install Linux build and display dependencies
         if: matrix.device == 'linux'
-        run: |
-          sudo apt-get update -y
-          sudo apt-get install -y ninja-build libgtk-3-dev libsecret-1-dev xvfb
+        run: bash tool/ci_apt_install.sh ninja-build libgtk-3-dev libsecret-1-dev xvfb
 
       - name: Setup Flutter SDK
         uses: subosito/flutter-action@v2.23.0

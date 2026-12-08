@@ -54,8 +54,12 @@ void main() {
 
     // The app restarts the engine once; a second failure stops the session.
     world.engine.fail(SttEngineErrorKind.restartCapReached);
+    // The Pause button may not have left yet, so wait for the second start.
+    for (var wait = 0; wait < 50 && world.engine.starts < 2; wait++) {
+      await $.pump(const Duration(milliseconds: 100));
+    }
+    expect(world.engine.starts, 2);
     await waitForRecording($);
-    expect(world.engine.listening, isTrue);
     world.engine.fail(SttEngineErrorKind.restartCapReached);
 
     await $(TranscriptSessionTile).waitUntilVisible();

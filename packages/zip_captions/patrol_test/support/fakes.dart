@@ -11,6 +11,9 @@ class ScriptedSttEngine with SttErrorSource implements SttEngine {
   /// Whether the app has started listening and not since stopped or paused.
   bool listening = false;
 
+  /// How many times the app has started listening.
+  int starts = 0;
+
   @override
   String get engineId => 'platform';
   @override
@@ -38,6 +41,7 @@ class ScriptedSttEngine with SttErrorSource implements SttEngine {
   }) async {
     _onResult = onResult;
     listening = true;
+    starts++;
     return true;
   }
 

@@ -18,6 +18,8 @@ on:
       - "pubspec.lock"
       - "melos.yaml"
       - ".github/workflows/mobile-tests.yml"
+      - "tool/ci_android_app_tests.sh"
+      - "tool/android_test_failures.py"
       - "!**/*.md"
 
 permissions:
@@ -90,6 +92,4 @@ jobs:
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
           disable-animations: true
           working-directory: packages/zip_captions
-          # On failure, show which window has focus and any "not responding"
-          # reports. Window names only: no app content (SECURITY-03).
-          script: patrol test --device emulator-5554 || { adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'; adb logcat -d -s ActivityManager:E | grep -E 'ANR in|Reason:' | head -20; python3 ../../tool/android_test_failures.py build/app/outputs/androidTest-results; exit 1; }
+          script: bash ../../tool/ci_android_app_tests.sh

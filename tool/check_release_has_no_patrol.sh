@@ -9,7 +9,7 @@ set -euo pipefail
 apk=${1:?usage: $0 <apk> [mapping.txt]}
 mapping=${2:-}
 analyzer=${APKANALYZER:-${ANDROID_HOME:?set ANDROID_HOME}/cmdline-tools/latest/bin/apkanalyzer}
-banned='(pl\.leancode\.patrol|org\.http4k|io\.ktor|com\.squareup\.okhttp)\.'
+banned='(pl\.leancode\.patrol|org\.http4k|io\.ktor|com\.squareup\.okhttp|org\.junit|androidx\.test)\.'
 
 names=$("$analyzer" dex packages "$apk" | awk -F'\t' '{print $NF}')
 if [[ -n $mapping ]]; then
