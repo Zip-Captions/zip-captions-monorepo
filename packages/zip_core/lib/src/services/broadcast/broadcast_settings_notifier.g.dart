@@ -54,7 +54,7 @@ final class BroadcastSettingsNotifierProvider
 }
 
 String _$broadcastSettingsNotifierHash() =>
-    r'de4abc744444721522fb3c7c5679fecdede6f45d';
+    r'30776eb2656d1885dd4bd368df41abeae72ede11';
 
 /// Loads and persists [BroadcastSettings] (Phase 1 settings pattern — load
 /// on build, persist on update). Read by `BroadcastSetupScreen`

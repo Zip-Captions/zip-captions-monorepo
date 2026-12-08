@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:zip_core/src/models/broadcast_settings.dart';
 import 'package:zip_core/src/providers/base_settings_notifier.dart';
@@ -15,17 +13,23 @@ const _autoStartCaptioningKey = 'broadcast.autoStartCaptioning';
 /// the current settings; it never writes them).
 @Riverpod(keepAlive: true)
 class BroadcastSettingsNotifier extends _$BroadcastSettingsNotifier {
-  Future<void>? _loadFuture;
-
   @override
   BroadcastSettings build() {
-    _loadFuture = _loadAsync();
-    return const BroadcastSettings();
+    // Preferences are already loaded, so the stored values are returned
+    // directly. Assigning `state` from inside `build` would be overwritten
+    // by its return value.
+    final prefs = ref.read(sharedPreferencesProvider);
+    const defaults = BroadcastSettings();
+    return BroadcastSettings(
+      sessionName: prefs.getString(_sessionNameKey) ?? defaults.sessionName,
+      autoStartCaptioning:
+          prefs.getBool(_autoStartCaptioningKey) ??
+          defaults.autoStartCaptioning,
+    );
   }
 
   /// Updates and persists [sessionName].
   Future<void> updateSessionName(String sessionName) async {
-    await _loadFuture;
     state = state.copyWith(sessionName: sessionName);
     final prefs = ref.read(sharedPreferencesProvider);
     await prefs.setString(_sessionNameKey, sessionName);
@@ -35,18 +39,8 @@ class BroadcastSettingsNotifier extends _$BroadcastSettingsNotifier {
   Future<void> setAutoStartCaptioning({
     required bool autoStartCaptioning,
   }) async {
-    await _loadFuture;
     state = state.copyWith(autoStartCaptioning: autoStartCaptioning);
     final prefs = ref.read(sharedPreferencesProvider);
     await prefs.setBool(_autoStartCaptioningKey, autoStartCaptioning);
-  }
-
-  Future<void> _loadAsync() async {
-    final prefs = ref.read(sharedPreferencesProvider);
-    state = BroadcastSettings(
-      sessionName: prefs.getString(_sessionNameKey) ?? state.sessionName,
-      autoStartCaptioning:
-          prefs.getBool(_autoStartCaptioningKey) ?? state.autoStartCaptioning,
-    );
   }
 }

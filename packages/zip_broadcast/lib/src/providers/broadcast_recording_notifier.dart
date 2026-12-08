@@ -67,6 +67,8 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
 
       final perEngineStates = <String, EngineSessionState>{};
 
+      await recheckDeviceSecurity(ref);
+
       await Future.wait(
         configs.map((config) async {
           final engine = ref.read(sttEngineFactoryProvider(config.deviceId));
@@ -148,6 +150,10 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
   Future<void> resume() async {
     final current = state;
     if (current is! BroadcastPausedState) return;
+
+    await recheckDeviceSecurity(ref);
+    // Stopped or resumed while the device was being checked.
+    if (state != current) return;
 
     final localeId = ref.read(resolvedLocaleIdProvider);
     final configs = ref.read(audioInputConfigNotifierProvider);

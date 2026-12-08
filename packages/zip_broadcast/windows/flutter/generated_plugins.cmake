@@ -7,6 +7,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   desktop_multi_window
   flutter_secure_storage_windows
   flutter_webrtc
+  local_auth_windows
   permission_handler_windows
   record_windows
   screen_retriever_windows

@@ -19,6 +19,7 @@ import 'package:zip_core/src/providers/stop_finalise_timeout_provider.dart';
 import 'package:zip_core/src/providers/stt_engine_provider.dart';
 import 'package:zip_core/src/providers/stt_session_manager_provider.dart';
 import 'package:zip_core/src/providers/transcript_save_outcome_provider.dart';
+import 'package:zip_core/src/providers/transcript_writer_target_provider.dart';
 import 'package:zip_core/src/providers/wake_lock_service_provider.dart';
 import 'package:zip_core/src/services/caption/caption_bus.dart';
 import 'package:zip_core/src/services/stt/stt_session_manager.dart';
@@ -196,6 +197,8 @@ class RecordingStateNotifier extends _$RecordingStateNotifier {
         localeId ?? ref.read(resolvedLocaleIdProvider);
     final sessionId = _uuid.v4();
 
+    await recheckDeviceSecurity(ref);
+
     _captured = null;
     _capturing = true;
     var initialized = false;
@@ -360,6 +363,9 @@ class RecordingStateNotifier extends _$RecordingStateNotifier {
   }
 
   Future<void> _resumeSession(PausedState current) async {
+    await recheckDeviceSecurity(ref);
+    // Stopped while the device was being checked.
+    if (state is! PausedState) return;
     _captured = null;
     _capturing = true;
     try {

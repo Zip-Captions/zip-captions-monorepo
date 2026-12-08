@@ -11,5 +11,5 @@ part 'browser_source_url_provider.g.dart';
 String browserSourceUrl(Ref ref) {
   final settings = ref.watch(outputTargetSettingsNotifierProvider);
   if (!settings.browserSourceEnabled) return '';
-  return 'http://localhost:${settings.browserSourcePort}/captions';
+  return 'http://localhost:${settings.browserSourcePort}/';
 }

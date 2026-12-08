@@ -28,67 +28,76 @@ class ZbNavDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Drawer(
       child: SafeArea(
-        child: Column(
-          children: [
-            DrawerHeader(
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer,
-              ),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Zip Broadcast',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        color: Theme.of(context)
-                            .colorScheme
-                            .onPrimaryContainer,
+        // Scrolls when the window is too short for every entry; otherwise
+        // fills the height so that Settings stays at the bottom.
+        child: CustomScrollView(
+          slivers: [
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Column(
+                children: [
+                  DrawerHeader(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.primaryContainer,
+                    ),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        'Zip Broadcast',
+                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onPrimaryContainer,
+                            ),
                       ),
-                ),
+                    ),
+                  ),
+                  _DrawerTile(
+                    icon: Icons.home_outlined,
+                    label: 'Home',
+                    route: '/',
+                    currentLocation: currentLocation,
+                    onTap: onTap,
+                  ),
+                  _DrawerTile(
+                    icon: Icons.radio_outlined,
+                    label: 'Broadcast',
+                    route: '/recording',
+                    currentLocation: currentLocation,
+                    onTap: onTap,
+                    trailing: isBroadcastActive
+                        ? Badge(
+                            backgroundColor:
+                                Theme.of(context).colorScheme.error,
+                            smallSize: 8,
+                            child: const SizedBox.shrink(),
+                          )
+                        : null,
+                  ),
+                  _DrawerTile(
+                    icon: Icons.history_outlined,
+                    label: 'History',
+                    route: '/history',
+                    currentLocation: currentLocation,
+                    onTap: onTap,
+                  ),
+                  _DrawerTile(
+                    icon: Icons.podcasts_outlined,
+                    label: ZipBroadcastLocalizations.of(context)!.appTitleGoLive,
+                    route: '/broadcast',
+                    currentLocation: currentLocation,
+                    onTap: onTap,
+                  ),
+                  const Spacer(),
+                  _DrawerTile(
+                    icon: Icons.settings_outlined,
+                    label: 'Settings',
+                    route: '/settings',
+                    currentLocation: currentLocation,
+                    onTap: onTap,
+                  ),
+                ],
               ),
-            ),
-            _DrawerTile(
-              icon: Icons.home_outlined,
-              label: 'Home',
-              route: '/',
-              currentLocation: currentLocation,
-              onTap: onTap,
-            ),
-            _DrawerTile(
-              icon: Icons.radio_outlined,
-              label: 'Broadcast',
-              route: '/recording',
-              currentLocation: currentLocation,
-              onTap: onTap,
-              trailing: isBroadcastActive
-                  ? Badge(
-                      backgroundColor:
-                          Theme.of(context).colorScheme.error,
-                      smallSize: 8,
-                      child: const SizedBox.shrink(),
-                    )
-                  : null,
-            ),
-            _DrawerTile(
-              icon: Icons.history_outlined,
-              label: 'History',
-              route: '/history',
-              currentLocation: currentLocation,
-              onTap: onTap,
-            ),
-            _DrawerTile(
-              icon: Icons.podcasts_outlined,
-              label: ZipBroadcastLocalizations.of(context)!.appTitleGoLive,
-              route: '/broadcast',
-              currentLocation: currentLocation,
-              onTap: onTap,
-            ),
-            const Spacer(),
-            _DrawerTile(
-              icon: Icons.settings_outlined,
-              label: 'Settings',
-              route: '/settings',
-              currentLocation: currentLocation,
-              onTap: onTap,
             ),
           ],
         ),

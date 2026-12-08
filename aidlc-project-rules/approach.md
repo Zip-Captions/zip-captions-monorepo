@@ -67,6 +67,7 @@ These apply on top of the documentation and win where they differ.
 
 - [AGENTS.md](../AGENTS.md): constraints, boundaries, security pre-approval, branching
 - [common/session-protocol.md](common/session-protocol.md)
+- [common/review-contract.md](common/review-contract.md)
 - [construction/stage-handoff.md](construction/stage-handoff.md)
 - [construction/documentation-refinement.md](construction/documentation-refinement.md)
 - [extensions/security-baseline.md](extensions/security-baseline.md): blocking

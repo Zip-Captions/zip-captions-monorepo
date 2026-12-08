@@ -47,6 +47,8 @@ class ZbAppShell extends ConsumerStatefulWidget {
 class _ZbAppShellState extends ConsumerState<ZbAppShell> {
   static const _desktopBreakpoint = 768.0;
 
+  late final AppLifecycleListener _deviceCheck;
+
   late final BrowserSourceTarget _browserSourceTarget;
   late final CaptionOverlayTarget _overlayTarget;
   late final PopOutCaptionTarget _popOutTarget;
@@ -68,6 +70,10 @@ class _ZbAppShellState extends ConsumerState<ZbAppShell> {
   @override
   void initState() {
     super.initState();
+    // Authentication can be removed while the app is in the background.
+    _deviceCheck = AppLifecycleListener(
+      onResume: () => unawaited(ref.refresh(deviceSecuredProvider.future)),
+    );
     _browserSourceTarget = BrowserSourceTarget(
       server: BrowserSourceServer(),
     );
@@ -94,9 +100,6 @@ class _ZbAppShellState extends ConsumerState<ZbAppShell> {
     // controller waits for the saved display to come back.
     _overlayEvents = _overlayTarget.events.listen(_onOverlayEvent);
     _popOutEvents = _popOutTarget.events.listen(_onPopOutEvent);
-
-    // Register transcript target (always active).
-    ref.read(transcriptWriterTargetProvider);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -257,6 +260,7 @@ class _ZbAppShellState extends ConsumerState<ZbAppShell> {
 
   @override
   void dispose() {
+    _deviceCheck.dispose();
     unawaited(_overlayEvents?.cancel());
     _overlayEvents = null;
     unawaited(_popOutEvents?.cancel());
@@ -437,6 +441,10 @@ class _ZbAppShellState extends ConsumerState<ZbAppShell> {
 
   @override
   Widget build(BuildContext context) {
+    // Watched, not read: the writer registers only once the transcript
+    // repository has opened, and again when Save Transcripts changes.
+    ref.watch(transcriptWriterTargetProvider);
+
     ref.listen<OutputTargetSettings>(
       outputTargetSettingsNotifierProvider,
       (prev, next) => _syncTargets(next),

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -432,18 +433,33 @@ class _TranscriptsDetail extends ConsumerWidget {
         ref.watch(transcriptSettingsNotifierProvider);
     final wakeLock = ref.watch(wakeLockSettingsNotifierProvider);
 
+    final deviceSecured = ref.watch(deviceSecuredProvider).value;
+    final secured = deviceSecured ?? false;
+
     final l10n = ZipBroadcastLocalizations.of(context)!;
     return ListView(
       key: const ValueKey('transcripts'),
       children: [
         SwitchListTile(
           title: Text(l10n.settingsSaveTranscripts),
+          // Not shown while the check is still running.
+          subtitle: deviceSecured == false
+              ? Text(
+                  defaultTargetPlatform == TargetPlatform.linux
+                      ? l10n.settingsSaveTranscriptsUnsupported
+                      : l10n.settingsSaveTranscriptsNeedsLock,
+                )
+              : null,
+          // The stored choice, which can always be turned off. Turning it on
+          // needs a secured device.
           value: transcriptSettings.captureEnabled,
-          onChanged: (v) => unawaited(
-            ref
-                .read(transcriptSettingsNotifierProvider.notifier)
-                .setCaptureEnabled(value: v),
-          ),
+          onChanged: secured || transcriptSettings.captureEnabled
+              ? (v) => unawaited(
+                  ref
+                      .read(transcriptSettingsNotifierProvider.notifier)
+                      .setCaptureEnabled(value: v),
+                )
+              : null,
         ),
         SwitchListTile(
           title: Text(l10n.settingsKeepScreenOn),

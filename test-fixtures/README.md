@@ -12,4 +12,4 @@ test-fixtures/
   encryption/             # Encrypted blob format samples
 ```
 
-See `CONTRIBUTING.md` Section 7 (Integration Testing Strategy) for details.
+See `CONTRIBUTING.md` Section 9 (Integration Testing Strategy) for details.
