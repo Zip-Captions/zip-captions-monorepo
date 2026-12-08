@@ -5427,3 +5427,11 @@ Awaiting the owner's approval of the record.
 **Context**: Construction Phase 2, between units; #76
 
 ---
+
+## #76: committed, both platforms pass end to end, scope comment posted
+**Timestamp**: 2026-12-08T20:31:47Z
+**User Input**: "yes, commit and test, and let's respond to issue 76 with clarification that the script is only to build and test, not actually do a release"
+**AI Response**: Committed `28edbdc`. `tool/prerelease_tests.sh android`: pass in 6m22s (analyze clean; unit tests pass; app tests 11 of 11 on `ZipCaptions_CI_API_34`, fresh data; emulator shut down after). `tool/prerelease_tests.sh ios`: pass in 8m46s (app tests 11 of 11 on a new "ZipCaptions Release" Simulator, iPhone 17, iOS 26.0; shut down after). Earlier: the bundle check passes the build 1 bundle and rejects a debug bundle; the script refuses a dirty tree. Posted the scope clarification on #76. Opening the PR to `develop`.
+**Context**: Construction Phase 2, between units; #76
+
+---
