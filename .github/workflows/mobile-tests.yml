@@ -92,4 +92,4 @@ jobs:
           working-directory: packages/zip_captions
           # On failure, show which window has focus and any "not responding"
           # reports. Window names only: no app content (SECURITY-03).
-          script: patrol test --device emulator-5554 || { adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'; adb logcat -d -s ActivityManager:E | grep -E 'ANR in|Reason:' | head -20; exit 1; }
+          script: patrol test --device emulator-5554 || { adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'; adb logcat -d -s ActivityManager:E | grep -E 'ANR in|Reason:' | head -20; python3 ../../tool/android_test_failures.py build/app/outputs/androidTest-results; exit 1; }
