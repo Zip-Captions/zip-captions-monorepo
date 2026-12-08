@@ -7,6 +7,11 @@
 set -uo pipefail
 
 log=${RUNNER_TEMP:-/tmp}/patrol.log
+
+# A slow hosted emulator can report its own launcher as "not responding". That
+# popup covers the app and blocks every permission dialog and Back press.
+adb shell settings put global hide_error_dialogs 1
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null
 patrol test --verbose --device emulator-5554 >"$log" 2>&1
 status=$?
 
