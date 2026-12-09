@@ -5475,3 +5475,11 @@ Awaiting the owner's approval of the record.
 **Context**: Construction Phase 2, Unit 15 measurement spike
 
 ---
+
+## Android CI app-test job made informational; local run is the merge gate
+**Timestamp**: 2026-12-09T04:07:23Z
+**User Input**: "1" (accept the local pre-release run as the gate; keep the CI job for information). Then: "we need to make a note that if we want an openhands review, we need to use the tag `oh-review` on the pull request"
+**AI Response**: The hosted Android app-test job failed twice on PR #78 from causes outside the change (emulator package download; then two tests that did not report, with no test failure); its record on Patrol 5.0 is 2 of 7. On #78 (`e7ef16f`): `tool/ci_android_app_tests.sh` now prints Gradle's failure reason, and `mobile-code-summary.md` records the decision (a Zip Captions change merges on a passing `tool/prerelease_tests.sh` on the branch head, summarised in the PR). Posted the local gate result on #78 and merged #78's branch into #79's and #79's into #80's. The `oh-review` label contract was already in `AGENTS.md` (lanes table); recorded it in the agent's working notes as the way to request an OpenHands review, confirming before adding the label.
+**Context**: Construction Phase 2, between units
+
+---
