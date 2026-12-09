@@ -150,7 +150,19 @@ print(max(ios, key=lambda r: [int(x) for x in r["version"].split(".")])["identif
   step "App tests (iOS, $udid)"
   bash tool/run_ios_app_tests.sh "$udid" 2>&1 | tee "$logs/app-tests.log" ||
     fail "app tests on the Simulator"
-  device_summary="iOS Simulator $ios_sim_type ($(xcrun simctl list runtimes available | sed -nE 's/^(iOS [0-9.]+).*/\1/p' | tail -1))"
+  # Report the Simulator that actually ran, which may be a reused one with a
+  # different device type or runtime than this script would create.
+  device_summary=$(xcrun simctl list -j | python3 -c '
+import json, sys
+udid, data = sys.argv[1], json.load(sys.stdin)
+runtimes = {r["identifier"]: r["name"] for r in data["runtimes"]}
+types = {t["identifier"]: t["name"] for t in data["devicetypes"]}
+for runtime, devices in data["devices"].items():
+    for d in devices:
+        if d["udid"] == udid:
+            kind = types.get(d.get("deviceTypeIdentifier"), "unknown device")
+            print("iOS Simulator %s (%s)" % (kind, runtimes.get(runtime, runtime)))
+            raise SystemExit' "$udid")
 }
 
 "run_$platform"
