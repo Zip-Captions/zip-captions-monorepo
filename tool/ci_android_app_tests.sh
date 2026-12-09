@@ -25,6 +25,10 @@ if [ "$status" -ne 0 ]; then
   echo '--- error lines'
   grep -aE 'What went wrong|FAILED|FAILURE|Test run failed|Tests on .* failed|Instrumentation|INSTRUMENTATION_|Process crashed|OutOfMemory|No space left|Exception:|should have run|did not run|^[[:space:]]*: +- ' "$log" |
     grep -av 'flutter:' | cut -c1-300 | head -80
+  # Gradle gives its reason on the lines after "What went wrong" (a task
+  # name and a message about the build, never recognised text).
+  echo '--- Gradle failure reason'
+  grep -a -A4 'What went wrong' "$log" | grep -av 'flutter:' | cut -c1-300 | head -20
   echo '--- focused window and "not responding" reports'
   adb -s "$device" shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'
   adb -s "$device" logcat -d -s ActivityManager:E | grep -E 'ANR in|Reason:' | head -20
