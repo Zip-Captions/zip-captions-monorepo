@@ -21,6 +21,8 @@
 | Streaming zipformer EN 2023-06-26 / 20M | Yes | English | about 120 MB / tens of MB | Unchanged. The new `rk35xx` builds target a specific NPU and do not apply. |
 | X-ASR streaming zipformer zh-en with punctuation | Yes | Chinese and English | 134 MB | No French. Not a fit. |
 
+> **Correction (2026-12-08, from the HF model scout in #75, checked by the agent).** The Parakeet Unified row conflates two models. `nvidia/parakeet-unified-en-0.6b` is English-only, as the row says. `nvidia/nemotron-labs-unified-asr-0.6b` is a **separate, multilingual model** (released 2026-10-27): 25 European languages including en, fr, pl and uk in one checkpoint. Its vendor table shows better streaming WER than Nemotron 3.5 (average 11.85 vs 20.00 at 1.12 s; French 7.58 at 0.56 s). An independent CoreML port reports that int8 loses French accuracy. **sherpa-onnx cannot run it multilingually yet**: the support is PR #4141 (issue #4127), open and unmerged, last updated 2026-11-13 (checked 2026-12-08), and no sherpa model package exists. It is a watch item for Unit 15 (spike S7), not a candidate. Parakeet Unified EN's licence, listed as unread below, is the NVIDIA Open Model License: commercial use allowed, with a "Notice" file attribution. The owner ruled out the English-only Parakeet models until they handle multiple languages (2026-12-08).
+
 ## Cactus Compute: Whistle (added on James Petersen's pointer, same day)
 
 Sources: `Cactus-Compute/whistle` and `Cactus-Compute/cactus` model cards on Hugging Face; the Cactus blog posts "Whistle", "Whistle best practices", "Porting Whistle" and "Fine-tuning Whistle" (docs-mcp `cactus-needle`). All figures are the vendor's.

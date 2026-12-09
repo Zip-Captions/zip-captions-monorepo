@@ -619,6 +619,14 @@ Builder per the owner's choice at Code Generation.
 
 **Dependencies**: Unit 11 merged (done). Unit 14 Tier A first (Q1 = A). Not Unit 9 or Unit 12: local captioning needs no backend.
 
+**Addition (2026-12-08, James Petersen): model recommendation.** Users cannot be expected to assess speech models themselves. The project will recommend the model that best fits each user's hardware and needs, through the app's **Automatic** choice now and a public model-finder page later. Owner's scope choice: **the catalog schema and the Automatic ranking belong to this unit; everything else is a later unit** (Backlog, "Model recommendation").
+- **Catalog entry fields** (Functional Design), extending scope item 3:
+  - hard limits: platforms and architectures, minimum OS, RAM needed, storage needed, bundled or downloaded;
+  - measured results per language and per device class (accuracy, caption delay, speed, peak memory), from the benchmark set and devices used in the measurement spike;
+  - plain-language labels derived from the measurements, which are what users see (for example "Captions appear in about half a second").
+- **Automatic ranking** (Functional Design), extending scope item 5: filter by the hard limits against this device and by the session language, then rank by a fixed order set in Functional Design. The app shows a one-line reason for the choice.
+- The catalog is one versioned, machine-readable source that the app and the future page both read.
+
 ---
 
 ## Construction Stage Summary

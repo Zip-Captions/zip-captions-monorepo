@@ -5435,3 +5435,35 @@ Awaiting the owner's approval of the record.
 **Context**: Construction Phase 2, between units; #76
 
 ---
+
+## Unit 15: model issue review, owner decisions, measurement spike plan drafted
+**Timestamp**: 2026-12-08T21:24:25Z
+**User Input**: "add the package names, then review all the open issues for models because those may impact unit 15". Then: "index record, for intel macs we can include a warning that no fallback engine is available as a banner in the UI. We can drop the requirement for hashes if they're not available. The parakeet model appears to be unilingual, so until it's able to handle multiple languages, we don't really want to bother with it, especially as an initial piece of work. you can run the spike plan in opus, since it involves research. There's a huggingface mcp that I've configured with openhands, if it would be of use we can configure it here too"
+**AI Response**: Package names added to the pre-release summary (PR #78, `f10e6be`). Reviewed #75 (both scout reports), #59, #77, #55, #57, #54 and #58 against the Unit 15 definition. Indexed `record` 7.2.0 in docs-mcp. Recorded three owner decisions: an Intel Mac banner when the engine has no Intel build; pin hashes when upstream publishes them, otherwise drop the requirement; Parakeet models out until multilingual. Found that both candidates publish SHA-256s (GitHub release digests for Nemotron, HF LFS and the Cactus manifest for Whistle), so Q10 pinning applies to both. Confirmed `OnlineStream.setOption` in `sherpa_onnx` 2.0.3's Dart API. Found that Cactus has no native macOS x86-64 library. Drafted `construction/spikes/unit15-measurement-spike-plan.md` (S1-S7) and added a correction note to the 12-06 survey (Parakeet Unified vs Nemotron-Labs Unified). The HF MCP is not needed: the public HF API answers the spike's questions. Model: Opus (owner).
+**Context**: Construction Phase 2, Unit 15 measurement spike (planning)
+
+---
+
+## Unit 15 measurement spike plan approved; test audio source set
+**Timestamp**: 2026-12-08T21:27:42Z
+**User Input**: Audio: "We need to find public domain audio or video, possibly from the national film board of canada, or the canadian government, or other official canadian sources, which include a transcript as well as the audio, so that we can measure accurately". Plan: "Approved, run it".
+**AI Response**: Read the reuse terms. House of Commons proceedings (Speaker's permission) and canada.ca content allow reproduction for non-commercial purposes only; NFB films are copyrighted. The plan now uses those sources for internal measurement only: no audio or transcript is committed, the spike branch holds a manifest and a fetch script, and a new first task (S0) selects the clips for owner approval. Plan marked APPROVED.
+**Context**: Construction Phase 2, Unit 15 measurement spike
+
+---
+
+## Model recommendation raised; split between Unit 15 and a proposed later unit
+**Timestamp**: 2026-12-08T22:02:42Z
+**User Input**: "while we're waiting, I think we need to consider how we collect an surface this information about models to our userbase. They will likely not be aware of how to assess a model for their needs, and I'd like to be able to offer a simple, easy to use UX that recommends the best model that fits their hardware and their requirements. In future, when we expand the functionality to allow selecting from multiple models, we'll need a way to surface the list of models as well as some guidance on how to select a model. This doesn't need to be a part of the actual app, it could be an associated web page that provides users with a tool to filter a list to find the best match. Ideally, we would be able to provide users with the best model that works for their needs." Answers: web page host "Decide later"; scope "Schema + Automatic (Recommended)"; benchmarks "We can allow users to opt in to an automatic data share via telemetry once we reach a point where that makes sense."
+**AI Response**: Proposed one catalog behind two surfaces (in-app Automatic, public model finder) fed by scout → benchmark → catalog. Recorded an addition to the Unit 15 definition (catalog fields: hard limits, measured results per language and device class, plain labels; Automatic ranking with a one-line reason) and a proposed, unnumbered Backlog unit (model-finder page, benchmark pipeline, "test this device", opt-in telemetry sharing later, with its own privacy review).
+**Context**: Construction Phase 2, Unit 15 (definition addition)
+
+---
+
+## Model recommendation and customisation: user stories drafted
+**Timestamp**: 2026-12-08T22:10:47Z
+**User Input**: "We can document that need and flesh out the user stories around it. I'm specifically thinking about zip broadcast, where users may actually start to play with different models, or perhaps go through a process to customise a model with specific key words or pronounciations or something."
+**AI Response**: Added the Unit 15 recommendation criteria to S-24 (Automatic filters by hard limits and language and shows a one-line reason; a banner where no engine can run; plain-language labels). Drafted PROPOSED stories S-25 (model finder), S-26 (try models in Zip Broadcast), S-27 (word lists), S-28 (spelling corrections), S-29 (bring your own tuned model, exploratory, security review needed) and S-30 (opt-in benchmark sharing, later), with Gherkin criteria; added S-24 and S-25 to S-30 to the traceability matrix; linked them from the Backlog entry. Both bake-off candidates support word lists (Whistle keywords; sherpa-onnx hotwords with modified_beam_search).
+**Context**: Construction Phase 2, Inception artefacts for a proposed unit
+
+---
