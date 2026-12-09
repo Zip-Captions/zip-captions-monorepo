@@ -65,7 +65,8 @@ All three print nothing.
 
 ## Open
 
-- CI stability: one clean run since the popup fix, so stability is not yet shown. If the job keeps failing at random, make it non-required and use a local run as the merge gate. For releases, `tool/prerelease_tests.sh` (#76) is that local run.
+- **CI stability (decided 2026-12-08, James Petersen): the Android CI job is informational, and the local run is the gate.** Its record on Patrol 5.0 reached 2 clean runs out of 7. The failures were three different kinds, none from the code under test: the runner could not download the emulator package; the emulator went offline; and twice, two tests did not report at all (Total 11 instead of 13, no test failed) and Gradle failed the step. `develop` has no required checks, so nothing changes in GitHub. A change to Zip Captions or its dependencies is merged on a passing `tool/prerelease_tests.sh android` (and `ios` for iOS changes) on the branch head, with the summary line in the PR; the CI job keeps running for information. When a run fails, the "Gradle failure reason" section of its log now gives the cause.
+- Tests that do not report on the hosted emulator: not investigated yet. Seen twice on Patrol 5.0.0-dev.2; revisit at the Patrol 5.0.0 release.
 - Move to `patrol` 5.0.0 when it is released.
 - "Open settings" reaching the app's own page needs a real iPhone; the Simulator lands on Settings' first page.
 
