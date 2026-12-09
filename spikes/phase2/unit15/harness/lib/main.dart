@@ -30,7 +30,7 @@ class Harness extends StatefulWidget {
 }
 
 class _HarnessState extends State<Harness> {
-  final _server = TextEditingController(text: Platform.isAndroid ? 'http://127.0.0.1:8765' : 'http://192.168.1.10:8765');
+  final _server = TextEditingController(text: Platform.isAndroid ? 'http://127.0.0.1:8765' : 'http://192.168.1.85:8765');
   final _log = <String>[];
   bool _busy = false;
 

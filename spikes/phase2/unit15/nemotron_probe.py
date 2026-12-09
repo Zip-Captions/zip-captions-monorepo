@@ -42,6 +42,10 @@ stream.set_option("language", language)
 
 calls, lags, finals, seen = [], [], [], 0
 segment_offset = 0.0  # audio seconds before the current segment
+# Emission log: for each newly emitted token, the time it became visible,
+# as audio time at the chunk's end plus the decode time (comparable with
+# whistle_probe's calls.jsonl). Written next to the clip, never printed.
+emissions = open(f"{clip}.nemotron.emissions.jsonl", "w")
 for off in range(0, len(pcm) + 16 * 1120, chunk):  # tail padding flushes the last chunk
     part = pcm[off:off + chunk] if off < len(pcm) else np.zeros(chunk, dtype=np.float32)
     stream.accept_waveform(16000, part)
@@ -52,8 +56,10 @@ for off in range(0, len(pcm) + 16 * 1120, chunk):  # tail padding flushes the la
     now_s = min(off + chunk, len(pcm)) / 16000
     result = rec.get_result_all(stream)
     stamps = list(result.timestamps)
-    for ts in stamps[seen:]:
+    visible_s = now_s + calls[-1] / 1000
+    for ts, tok in zip(stamps[seen:], list(result.tokens)[seen:]):
         lags.append((now_s - (segment_offset + ts)) * 1000)
+        emissions.write(json.dumps({"t": round(visible_s, 3), "tok": tok}) + "\n")
     seen = len(stamps)
     if rec.is_endpoint(stream):
         if result.text.strip():
@@ -65,6 +71,7 @@ for off in range(0, len(pcm) + 16 * 1120, chunk):  # tail padding flushes the la
 result = rec.get_result(stream).strip()
 if result:
     finals.append(result)
+emissions.close()
 with open(f"{clip}.nemotron.txt", "w") as f:
     f.write(" ".join(finals))
 
