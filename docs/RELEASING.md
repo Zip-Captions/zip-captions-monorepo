@@ -74,7 +74,7 @@ build number is never reused. Record the row in the release log after a successf
 
    ```bash
    out=packages/zip_captions/build/app/outputs
-   tool/check_release_has_no_patrol.sh $out/bundle/release/app-release.aab \
+   bash tool/check_release_has_no_patrol.sh $out/bundle/release/app-release.aab \
      $out/mapping/release/mapping.txt
    ```
 
