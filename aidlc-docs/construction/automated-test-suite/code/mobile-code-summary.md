@@ -53,10 +53,20 @@ All three print nothing.
 - On 4.12.0: system-dialog and Back steps failed on the hosted emulator (`Invalid response: 404`), 10 of 11. Cause not found.
 - First run on 5.0.0-dev.2: 9 passed, CAP-6 and PERM-3 reported nothing and the job failed. Cause unknown.
 - Second run: 11 of 11. `tool/android_test_failures.py` now names failures from Gradle's reports.
+- Third run (15:15Z): failed. The log shows `ANR in com.google.android.gms.persistent`: the slow hosted emulator reports one of its own processes as not responding, and the popup covers the app.
+- Fourth run (16:44Z): CAP-3 to CAP-6 failed with `MobileAutomatorClientException`, consistent with the same popup.
+- Fifth run (17:22Z, merged as `30295aa`): 11 of 11, after both fixes below.
+- Overall on 5.0.0-dev.2: 2 clean runs out of 5, and 1 out of 1 since the popup fix.
+
+## CI fixes (merged with PR #74)
+
+- **Emulator popups** (`a6cb5af`): `tool/ci_android_app_tests.sh` sets `hide_error_dialogs` and closes system dialogs before the tests run, so the emulator's own "not responding" popups cannot cover the app. On failure it prints the focused window and any ANR reports.
+- **Stalling apt mirror** (`45e2c17`): the runner's Azure and EC2 Ubuntu mirrors sometimes stall for minutes without failing over (actions/runner-images#14594, #14823, #15494). `tool/ci_apt_install.sh` drops them in favour of `archive.ubuntu.com` and sets apt retries and a 20-second timeout. Used by the Linux jobs in `desktop-tests.yml` and `build-verify.yml`.
 
 ## Open
 
-- CI stability: one clean run out of two. If it keeps failing at random, make the job non-required and use a local run as the merge gate.
+- **CI stability (decided 2026-12-08, James Petersen): the Android CI job is informational, and the local run is the gate.** Its record on Patrol 5.0 reached 2 clean runs out of 7. The failures were three different kinds, none from the code under test: the runner could not download the emulator package; the emulator went offline; and twice, two tests did not report at all (Total 11 instead of 13, no test failed) and Gradle failed the step. `develop` has no required checks, so nothing changes in GitHub. A change to Zip Captions or its dependencies is merged on a passing `tool/prerelease_tests.sh android` (and `ios` for iOS changes) on the branch head, with the summary line in the PR; the CI job keeps running for information. When a run fails, the "Gradle failure reason" section of its log now gives the cause.
+- Tests that do not report on the hosted emulator: not investigated yet. Seen twice on Patrol 5.0.0-dev.2; revisit at the Patrol 5.0.0 release.
 - Move to `patrol` 5.0.0 when it is released.
 - "Open settings" reaching the app's own page needs a real iPhone; the Simulator lands on Settings' first page.
 

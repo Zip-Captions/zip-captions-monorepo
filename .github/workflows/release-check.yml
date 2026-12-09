@@ -65,14 +65,15 @@ jobs:
             "$pass" "$pass" "$RUNNER_TEMP/throwaway.jks" > "$RUNNER_TEMP/key.properties"
           echo "ZIP_CAPTIONS_UPLOAD_KEY_PROPERTIES=$RUNNER_TEMP/key.properties" >> "$GITHUB_ENV"
 
-      - name: Build the release APK
-        run: flutter build apk --release
+      # A bundle, as the store receives (#76).
+      - name: Build the release app bundle
+        run: flutter build appbundle --release
         working-directory: packages/zip_captions
 
       - name: Check for test-only code
         run: |
           out=packages/zip_captions/build/app/outputs
           mapping=$out/mapping/release/mapping.txt
-          args=("$out/flutter-apk/app-release.apk")
+          args=("$out/bundle/release/app-release.aab")
           if [ -f "$mapping" ]; then args+=("$mapping"); fi
           bash tool/check_release_has_no_patrol.sh "${args[@]}"
