@@ -5467,3 +5467,27 @@ Awaiting the owner's approval of the record.
 **Context**: Construction Phase 2, Inception artefacts for a proposed unit
 
 ---
+
+## Unit 15 measurement spike run to completion
+**Timestamp**: 2026-12-09T02:26:21Z
+**User Input**: "approved, proceed" (S0 audio and the phone harness); "pixel and iphone are connected"; "Run through everything as much as possible until you're blocked"; "done, proceed" (iPhone Developer Mode); "you run the command so you can see how it fails"; progress checks.
+**AI Response**: Ran S0-S7. S0: six Statistics Canada podcast episodes (Open Licence), fetched locally with SHA-256s, never committed. Mac: both engines on all six episodes under a network-denying sandbox; WER English 12.5%/12.5%, Canadian French Whistle 24.3% / Nemotron 20.8%; neutral per-word latency shows Nemotron sooner (about 0.1 s EN, 0.5 s FR). Phones: a throwaway Flutter harness (sherpa_onnx 2.0.3; Cactus through dart:ffi) fed the EN and FR episodes at real-time pace on the Pixel 6 and iPhone 11 Pro. Nemotron kept up everywhere (RTF 0.26-0.30) and fitted the 4 GB iPhone at about 0.9 GB; Whistle fell 7 s (Pixel) and 18 s (iPhone) behind on French. Also: Cactus binaries' OS minimums are cosmetic but their source is not public and has no Intel Mac build; sherpa_onnx 2.0.3 resolves #77. On the Pixel the agent tapped the harness's run button with adb (throwaway harness, not an app under QA); on the owner's request the agent ran `flutter run --profile` for the iPhone, which installed the harness with the owner's development signing (after the owner allowed `ios-deploy` in macOS Security settings); the automatic launch failed (no iOS 16 DeviceSupport symbols in current Xcode) and the owner opened the app and started the run by hand. Recommendation recorded: Nemotron 3.5 primary; decision is the owner's at NFR Requirements.
+**Context**: Construction Phase 2, Unit 15 measurement spike
+
+---
+
+## Android CI app-test job made informational; local run is the merge gate
+**Timestamp**: 2026-12-09T04:07:23Z
+**User Input**: "1" (accept the local pre-release run as the gate; keep the CI job for information). Then: "we need to make a note that if we want an openhands review, we need to use the tag `oh-review` on the pull request"
+**AI Response**: The hosted Android app-test job failed twice on PR #78 from causes outside the change (emulator package download; then two tests that did not report, with no test failure); its record on Patrol 5.0 is 2 of 7. On #78 (`e7ef16f`): `tool/ci_android_app_tests.sh` now prints Gradle's failure reason, and `mobile-code-summary.md` records the decision (a Zip Captions change merges on a passing `tool/prerelease_tests.sh` on the branch head, summarised in the PR). Posted the local gate result on #78 and merged #78's branch into #79's and #79's into #80's. The `oh-review` label contract was already in `AGENTS.md` (lanes table); recorded it in the agent's working notes as the way to request an OpenHands review, confirming before adding the label.
+**Context**: Construction Phase 2, between units
+
+---
+
+## PR #78 review round; Unit 15 Q2 decided
+**Timestamp**: 2026-12-09T04:28:45Z
+**User Input**: "I approve 79 and 80. should I merge those before triggering a coderabbit review on 78?"; "do it"; "add on-review to it as well"; "No, we do not rewrite issues, they are not perfect design specs, they are requests. Coderabbit is inccorect on this one, I have implemented this specifically so as not to misrepresent the actual purpose of the script. The issue was inaccurate, it is not possible to automate the full release process across multiple apps and platforms and app stores. Let's implement the changes coderabbit requested. I'm currently working on openhands to remove the restriction for passing CI, since we cannot rely on github runners"; to "does approving #80 also mean you accept Nemotron 3.5 as the primary engine (Q2)?": "yes"; "no, we don't just barge ahead without an approval on 78. We either let it sit for an hour then request another one from coderabbit, or openhands finishes updating its config and picks up the review. We don't merge without an approval, so if openhands (which is using a PAT that authenticates as my account) posts a comment saying it approves, that's when we can use the coderabbit approve to remove the blocker. Not until then."
+**AI Response**: Requested a CodeRabbit review on #78 and added the `oh-review` label. CodeRabbit requested changes with two findings, both fixed in `cc4383f` (RELEASING.md runs the bundle check through `bash`; the iOS summary reports the Simulator that actually ran) with replies on both threads; its Linked Issues check is informational (#76's text is not rewritten). `tool/prerelease_tests.sh ios` passed on `cc4383f`; result posted on #78. **Unit 15 Q2 decided: Nemotron 3.5 primary**, recorded in `phase2-unit-of-work.md`, the spike report and the state file. #78 is not approved and will not be merged, nor `@coderabbitai approve` posted, until an approving review (a new CodeRabbit round after the hourly limit, or an OpenHands approval). Merged #78's fixes up through #79 and #80. Added `spikes/phase2/unit15/` to the local `.git/info/exclude`.
+**Context**: Construction Phase 2, Unit 15 (Q2) and PR #78 review
+
+---

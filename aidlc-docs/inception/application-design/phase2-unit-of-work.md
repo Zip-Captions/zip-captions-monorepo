@@ -537,6 +537,8 @@ For Functional Design: Patrol's native permission handling on iOS works only whe
 
 **Q2 (the model)** is settled by a bake-off in the measurement spike (`aidlc-docs/construction/spikes/stt-model-survey-2026-12-06.md`) between **Nemotron 3.5 streaming** (sherpa-onnx, 475 MB download) and **Whistle** (Cactus, 16.9 MB, bundleable, a first-party `dart:ffi` plugin). If a bundled model wins, Q4's first-run download only offers an optional larger model; the spike report records that.
 
+**Q2 DECIDED 2026-12-09 by James Petersen: Nemotron 3.5** (int8, 560 ms, through `sherpa_onnx` 2.0.3) is the primary local engine, as the measurement spike recommended (`construction/spikes/unit15-measurement-spike-report.md`). Scope item 2's Nemotron branch applies; the Whistle branch does not. Consequences already in the definition: Q4's download onboarding and the mobile device-recogniser fallback stay; Zip Broadcast's several inputs use one recogniser with one stream each (Q7). Whistle remains a possible later catalog row (C3).
+
 **What it supersedes** (recorded additively; completed units are not reopened):
 - Phase 1 Unit 7's default (`PlatformSttEngine` primary, sherpa user-switchable), `phase1-unit-of-work.md`.
 - Unit 10 Amendment 03's engine choice (device recognition primary on both mobile platforms). Amendment 03's other decisions stand: D-1 below Android 13 and the Q-2/Q-3/Q-4 behaviours. The `SegmentedSpeechEngine` and `PlatformSttEngine` stay as the fallback engines.
