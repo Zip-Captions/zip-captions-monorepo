@@ -5467,3 +5467,11 @@ Awaiting the owner's approval of the record.
 **Context**: Construction Phase 2, Inception artefacts for a proposed unit
 
 ---
+
+## Unit 15 measurement spike run to completion
+**Timestamp**: 2026-12-09T02:26:21Z
+**User Input**: "approved, proceed" (S0 audio and the phone harness); "pixel and iphone are connected"; "Run through everything as much as possible until you're blocked"; "done, proceed" (iPhone Developer Mode); "you run the command so you can see how it fails"; progress checks.
+**AI Response**: Ran S0-S7. S0: six Statistics Canada podcast episodes (Open Licence), fetched locally with SHA-256s, never committed. Mac: both engines on all six episodes under a network-denying sandbox; WER English 12.5%/12.5%, Canadian French Whistle 24.3% / Nemotron 20.8%; neutral per-word latency shows Nemotron sooner (about 0.1 s EN, 0.5 s FR). Phones: a throwaway Flutter harness (sherpa_onnx 2.0.3; Cactus through dart:ffi) fed the EN and FR episodes at real-time pace on the Pixel 6 and iPhone 11 Pro. Nemotron kept up everywhere (RTF 0.26-0.30) and fitted the 4 GB iPhone at about 0.9 GB; Whistle fell 7 s (Pixel) and 18 s (iPhone) behind on French. Also: Cactus binaries' OS minimums are cosmetic but their source is not public and has no Intel Mac build; sherpa_onnx 2.0.3 resolves #77. On the Pixel the agent tapped the harness's run button with adb (throwaway harness, not an app under QA); on the owner's request the agent ran `flutter run --profile` for the iPhone, which installed the harness with the owner's development signing (after the owner allowed `ios-deploy` in macOS Security settings); the automatic launch failed (no iOS 16 DeviceSupport symbols in current Xcode) and the owner opened the app and started the run by hand. Recommendation recorded: Nemotron 3.5 primary; decision is the owner's at NFR Requirements.
+**Context**: Construction Phase 2, Unit 15 measurement spike
+
+---
