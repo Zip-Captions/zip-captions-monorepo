@@ -1,6 +1,6 @@
 # Unit 15 Measurement Spike Report: Nemotron 3.5 vs Whistle
 
-**Status**: COMPLETE 2026-12-09, for owner review. S0-S7 answered (S5's Windows/Linux part from published binaries only). **Recommendation: Nemotron 3.5 as the primary local engine** (see Recommendation). The decision is the owner's, at NFR Requirements.
+**Status**: COMPLETE 2026-12-09. S0-S7 answered (S5's Windows/Linux part from published binaries only). **Report approved and recommendation accepted by James Petersen on 2026-12-09: Nemotron 3.5 is the primary local engine** (Unit 15 Q2).
 **Plan**: `unit15-measurement-spike-plan.md` (approved 2026-12-08).
 
 ## Results on this Mac: real speech (2026-12-08)
