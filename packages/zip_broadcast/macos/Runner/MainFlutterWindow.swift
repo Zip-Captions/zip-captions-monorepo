@@ -7,6 +7,9 @@ class MainFlutterWindow: NSWindow {
   /// lifetime; the runner is the only place that raises `subWindowClosed`.
   private var subWindowEvents: FlutterMethodChannel?
 
+  /// Unit 15 (BR4.8): the downloaded speech models stay out of backups.
+  private var backup: FlutterMethodChannel?
+
   /// Sub-window ids by window identity, filled by the `configure` handler and
   /// drained by the `willClose` observer (ID §4a, §4c).
   private var windowIds: [ObjectIdentifier: Int] = [:]
@@ -22,6 +25,25 @@ class MainFlutterWindow: NSWindow {
     self.setFrame(windowFrame, display: true)
 
     RegisterGeneratedPlugins(registry: flutterViewController)
+
+    backup = FlutterMethodChannel(
+      name: "app.zipcaptions/backup",
+      binaryMessenger: flutterViewController.engine.binaryMessenger)
+    backup?.setMethodCallHandler { call, result in
+      guard call.method == "excludeFromBackup", let path = call.arguments as? String else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      var url = URL(fileURLWithPath: path, isDirectory: true)
+      var values = URLResourceValues()
+      values.isExcludedFromBackup = true
+      do {
+        try url.setResourceValues(values)
+        result(nil)
+      } catch {
+        result(FlutterError(code: "exclude_failed", message: nil, details: nil))
+      }
+    }
 
     // Registered once, on the main engine, before any sub-window can exist
     // (Dart installs its handler in the host before the first `createWindow`).

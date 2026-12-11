@@ -10,13 +10,14 @@ part of 'broadcast_recording_notifier.dart';
 // ignore_for_file: type=lint, type=warning
 /// Multi-engine recording state machine for Zip Broadcast (Q1=A, FD B2).
 ///
-/// Starts one [SttEngine] per configured [AudioInputConfig]. Tags each
-/// [SttResult] with the config's [AudioInputConfig.deviceId] before
-/// publishing to [CaptionBus] (sourceId tagging).
+/// Starts one [SttEngine] per configured [AudioInputConfig], all on one
+/// loaded recogniser (BR12.1). Tags each [SttResult] with the config's
+/// [AudioInputConfig.deviceId] before publishing to [CaptionBus].
 ///
-/// Partial failure: if some engines fail to initialise, recording continues
-/// with the engines that succeeded (REL-U6.1, P1–P3). If all fail, transitions
-/// to [BroadcastIdleState] with a non-null [BroadcastIdleState.lastError].
+/// Each input follows [nextInputState]. An input with an error stops and the
+/// others keep captioning; with every input in error the session pauses
+/// (BR12.2, BR12.3). If all fail at the start the session stays idle with a
+/// non-null [BroadcastIdleState.lastError] (BR12.4).
 
 @ProviderFor(BroadcastRecordingNotifier)
 final broadcastRecordingNotifierProvider =
@@ -24,25 +25,27 @@ final broadcastRecordingNotifierProvider =
 
 /// Multi-engine recording state machine for Zip Broadcast (Q1=A, FD B2).
 ///
-/// Starts one [SttEngine] per configured [AudioInputConfig]. Tags each
-/// [SttResult] with the config's [AudioInputConfig.deviceId] before
-/// publishing to [CaptionBus] (sourceId tagging).
+/// Starts one [SttEngine] per configured [AudioInputConfig], all on one
+/// loaded recogniser (BR12.1). Tags each [SttResult] with the config's
+/// [AudioInputConfig.deviceId] before publishing to [CaptionBus].
 ///
-/// Partial failure: if some engines fail to initialise, recording continues
-/// with the engines that succeeded (REL-U6.1, P1–P3). If all fail, transitions
-/// to [BroadcastIdleState] with a non-null [BroadcastIdleState.lastError].
+/// Each input follows [nextInputState]. An input with an error stops and the
+/// others keep captioning; with every input in error the session pauses
+/// (BR12.2, BR12.3). If all fail at the start the session stays idle with a
+/// non-null [BroadcastIdleState.lastError] (BR12.4).
 final class BroadcastRecordingNotifierProvider
     extends
         $NotifierProvider<BroadcastRecordingNotifier, BroadcastSessionState> {
   /// Multi-engine recording state machine for Zip Broadcast (Q1=A, FD B2).
   ///
-  /// Starts one [SttEngine] per configured [AudioInputConfig]. Tags each
-  /// [SttResult] with the config's [AudioInputConfig.deviceId] before
-  /// publishing to [CaptionBus] (sourceId tagging).
+  /// Starts one [SttEngine] per configured [AudioInputConfig], all on one
+  /// loaded recogniser (BR12.1). Tags each [SttResult] with the config's
+  /// [AudioInputConfig.deviceId] before publishing to [CaptionBus].
   ///
-  /// Partial failure: if some engines fail to initialise, recording continues
-  /// with the engines that succeeded (REL-U6.1, P1–P3). If all fail, transitions
-  /// to [BroadcastIdleState] with a non-null [BroadcastIdleState.lastError].
+  /// Each input follows [nextInputState]. An input with an error stops and the
+  /// others keep captioning; with every input in error the session pauses
+  /// (BR12.2, BR12.3). If all fail at the start the session stays idle with a
+  /// non-null [BroadcastIdleState.lastError] (BR12.4).
   BroadcastRecordingNotifierProvider._()
     : super(
         from: null,
@@ -71,17 +74,18 @@ final class BroadcastRecordingNotifierProvider
 }
 
 String _$broadcastRecordingNotifierHash() =>
-    r'd3dff45a269556fb9585f663f66fc4673089b58a';
+    r'145d72d0427de43b89614ddad5f3f2d49a3e31c0';
 
 /// Multi-engine recording state machine for Zip Broadcast (Q1=A, FD B2).
 ///
-/// Starts one [SttEngine] per configured [AudioInputConfig]. Tags each
-/// [SttResult] with the config's [AudioInputConfig.deviceId] before
-/// publishing to [CaptionBus] (sourceId tagging).
+/// Starts one [SttEngine] per configured [AudioInputConfig], all on one
+/// loaded recogniser (BR12.1). Tags each [SttResult] with the config's
+/// [AudioInputConfig.deviceId] before publishing to [CaptionBus].
 ///
-/// Partial failure: if some engines fail to initialise, recording continues
-/// with the engines that succeeded (REL-U6.1, P1–P3). If all fail, transitions
-/// to [BroadcastIdleState] with a non-null [BroadcastIdleState.lastError].
+/// Each input follows [nextInputState]. An input with an error stops and the
+/// others keep captioning; with every input in error the session pauses
+/// (BR12.2, BR12.3). If all fail at the start the session stays idle with a
+/// non-null [BroadcastIdleState.lastError] (BR12.4).
 
 abstract class _$BroadcastRecordingNotifier
     extends $Notifier<BroadcastSessionState> {

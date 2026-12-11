@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:zip_captions/src/l10n/zc_model_strings.dart';
 import 'package:zip_captions/src/l10n/zc_strings.dart';
 import 'package:zip_captions/src/providers/external_link_provider.dart';
 import 'package:zip_captions/src/providers/settings_notifier.dart';
+import 'package:zip_captions/src/widgets/speech_model_offer.dart';
 import 'package:zip_core/zip_core.dart';
 
 /// Settings screen — grouped configuration for all user-facing preferences.
@@ -20,11 +22,13 @@ class SettingsScreen extends ConsumerWidget {
     final displaySettings = ref.watch(displaySettingsProvider);
     final displayNotifier = ref.read(displaySettingsProvider.notifier);
     final transcriptSettings = ref.watch(transcriptSettingsNotifierProvider);
-    final transcriptNotifier =
-        ref.read(transcriptSettingsNotifierProvider.notifier);
+    final transcriptNotifier = ref.read(
+      transcriptSettingsNotifierProvider.notifier,
+    );
     final wakeLockSettings = ref.watch(wakeLockSettingsNotifierProvider);
-    final wakeLockNotifier =
-        ref.read(wakeLockSettingsNotifierProvider.notifier);
+    final wakeLockNotifier = ref.read(
+      wakeLockSettingsNotifierProvider.notifier,
+    );
     final isDeviceSecured = ref.watch(deviceSecuredProvider);
     final strings = ref.watch(zcStringsProvider).value;
 
@@ -125,6 +129,16 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (v) =>
                 unawaited(transcriptNotifier.setCaptureEnabled(value: v)),
           ),
+          // Only where a start chooses a local model.
+          if (strings != null &&
+              ref.watch(sessionEnginePickerProvider) != null) ...[
+            _SectionHeader(strings.engineSettingTitle),
+            SpeechEngineSettings(
+              localeId: ref.watch(resolvedLocaleIdProvider),
+              copy: speechEngineCopy(strings),
+              onDownload: (model) => offerSpeechModel(context, ref, model),
+            ),
+          ],
           const _SectionHeader('Accessibility'),
           SwitchListTile(
             title: const Text('Keep screen on'),
@@ -136,7 +150,15 @@ class SettingsScreen extends ConsumerWidget {
               wakeLockNotifier.update(wakeLockSettings.copyWith(enabled: v)),
             ),
           ),
+          if (strings != null) SilenceSetting(copy: speechEngineCopy(strings)),
           _SectionHeader(strings?.settingsAboutSection ?? 'About'),
+          ListTile(
+            key: const Key('settings-licences-tile'),
+            leading: const Icon(Icons.description_outlined),
+            title: Text(strings?.settingsLicences ?? 'Licences'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => showLicensePage(context: context),
+          ),
           ListTile(
             key: const Key('settings-privacy-policy-tile'),
             leading: const Icon(Icons.privacy_tip_outlined),
@@ -217,8 +239,8 @@ class _SectionHeader extends StatelessWidget {
       child: Text(
         title,
         style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.primary,
-            ),
+          color: Theme.of(context).colorScheme.primary,
+        ),
       ),
     );
   }

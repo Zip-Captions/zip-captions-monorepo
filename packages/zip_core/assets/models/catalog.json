@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026-12-10",
+  "models": [
+    {
+      "modelId": "nemotron-3_5-streaming-560ms-int8",
+      "displayName": "Nemotron 3.5",
+      "runtime": "sherpa-onnx",
+      "modelVersion": "2026-06-11",
+      "licenceName": "OpenMDW-1.1",
+      "licenceUrl": "https://github.com/Zip-Captions/zip-captions-monorepo/blob/develop/docs/licences/nemotron-3.5.md",
+      "delivery": "downloaded",
+      "downloadUrls": [
+        "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11.tar.bz2"
+      ],
+      "downloadRedirectHosts": [
+        "release-assets.githubusercontent.com"
+      ],
+      "downloadSizeBytes": 475271763,
+      "unpackedSizeBytes": 684589056,
+      "archiveSha256": "c6bf5e0df765f9d5b43bc9e0536d4b4b3e7d40bdf5ecf13e45f134c51c05ae3a",
+      "files": {
+        "encoder": "sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/encoder.int8.onnx",
+        "decoder": "sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/decoder.int8.onnx",
+        "joiner": "sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/joiner.int8.onnx",
+        "tokens": "sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/tokens.txt"
+      },
+      "hardLimits": {
+        "platforms": [
+          "ios",
+          "android",
+          "macos",
+          "windows",
+          "linux"
+        ],
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "minOsByPlatform": {
+          "ios": "15.0",
+          "android": "13",
+          "macos": "12.0",
+          "windows": "10.0",
+          "linux": "0"
+        },
+        "minPhysicalMemoryBytes": 3500000000,
+        "storageNeededBytes": 1500000000
+      },
+      "languages": [
+        {
+          "languageCode": "en",
+          "defaultModelTag": "en-US",
+          "locales": [
+            {
+              "appLocaleId": "en-US",
+              "modelTag": "en-US"
+            },
+            {
+              "appLocaleId": "en-GB",
+              "modelTag": "en-GB"
+            },
+            {
+              "appLocaleId": "en-CA",
+              "modelTag": "en-US"
+            }
+          ]
+        },
+        {
+          "languageCode": "es",
+          "defaultModelTag": "es-ES",
+          "locales": [
+            {
+              "appLocaleId": "es-ES",
+              "modelTag": "es-ES"
+            },
+            {
+              "appLocaleId": "es-US",
+              "modelTag": "es-US"
+            }
+          ]
+        },
+        {
+          "languageCode": "fr",
+          "defaultModelTag": "fr-FR",
+          "locales": [
+            {
+              "appLocaleId": "fr-FR",
+              "modelTag": "fr-FR"
+            },
+            {
+              "appLocaleId": "fr-CA",
+              "modelTag": "fr-CA"
+            }
+          ]
+        },
+        {
+          "languageCode": "it",
+          "defaultModelTag": "it-IT",
+          "locales": [
+            {
+              "appLocaleId": "it-IT",
+              "modelTag": "it-IT"
+            }
+          ]
+        },
+        {
+          "languageCode": "pt",
+          "defaultModelTag": "pt-BR",
+          "locales": [
+            {
+              "appLocaleId": "pt-BR",
+              "modelTag": "pt-BR"
+            },
+            {
+              "appLocaleId": "pt-PT",
+              "modelTag": "pt-PT"
+            }
+          ]
+        },
+        {
+          "languageCode": "nl",
+          "defaultModelTag": "nl-NL",
+          "locales": [
+            {
+              "appLocaleId": "nl-NL",
+              "modelTag": "nl-NL"
+            }
+          ]
+        },
+        {
+          "languageCode": "de",
+          "defaultModelTag": "de-DE",
+          "locales": [
+            {
+              "appLocaleId": "de-DE",
+              "modelTag": "de-DE"
+            }
+          ]
+        },
+        {
+          "languageCode": "tr",
+          "defaultModelTag": "tr-TR",
+          "locales": [
+            {
+              "appLocaleId": "tr-TR",
+              "modelTag": "tr-TR"
+            }
+          ]
+        },
+        {
+          "languageCode": "ru",
+          "defaultModelTag": "ru-RU",
+          "locales": [
+            {
+              "appLocaleId": "ru-RU",
+              "modelTag": "ru-RU"
+            }
+          ]
+        },
+        {
+          "languageCode": "ar",
+          "defaultModelTag": "ar-AR",
+          "locales": [
+            {
+              "appLocaleId": "ar-AR",
+              "modelTag": "ar-AR"
+            }
+          ]
+        },
+        {
+          "languageCode": "hi",
+          "defaultModelTag": "hi-IN",
+          "locales": [
+            {
+              "appLocaleId": "hi-IN",
+              "modelTag": "hi-IN"
+            }
+          ]
+        },
+        {
+          "languageCode": "ja",
+          "defaultModelTag": "ja-JP",
+          "locales": [
+            {
+              "appLocaleId": "ja-JP",
+              "modelTag": "ja-JP"
+            }
+          ]
+        },
+        {
+          "languageCode": "ko",
+          "defaultModelTag": "ko-KR",
+          "locales": [
+            {
+              "appLocaleId": "ko-KR",
+              "modelTag": "ko-KR"
+            }
+          ]
+        },
+        {
+          "languageCode": "vi",
+          "defaultModelTag": "vi-VN",
+          "locales": [
+            {
+              "appLocaleId": "vi-VN",
+              "modelTag": "vi-VN"
+            }
+          ]
+        },
+        {
+          "languageCode": "uk",
+          "defaultModelTag": "uk-UA",
+          "locales": [
+            {
+              "appLocaleId": "uk-UA",
+              "modelTag": "uk-UA"
+            }
+          ]
+        },
+        {
+          "languageCode": "pl",
+          "defaultModelTag": "pl-PL",
+          "locales": [
+            {
+              "appLocaleId": "pl-PL",
+              "modelTag": "pl-PL"
+            }
+          ]
+        },
+        {
+          "languageCode": "sv",
+          "defaultModelTag": "sv-SE",
+          "locales": [
+            {
+              "appLocaleId": "sv-SE",
+              "modelTag": "sv-SE"
+            }
+          ]
+        },
+        {
+          "languageCode": "cs",
+          "defaultModelTag": "cs-CZ",
+          "locales": [
+            {
+              "appLocaleId": "cs-CZ",
+              "modelTag": "cs-CZ"
+            }
+          ]
+        },
+        {
+          "languageCode": "nb",
+          "defaultModelTag": "nb-NO",
+          "locales": [
+            {
+              "appLocaleId": "nb-NO",
+              "modelTag": "nb-NO"
+            }
+          ]
+        },
+        {
+          "languageCode": "da",
+          "defaultModelTag": "da-DK",
+          "locales": [
+            {
+              "appLocaleId": "da-DK",
+              "modelTag": "da-DK"
+            }
+          ]
+        },
+        {
+          "languageCode": "bg",
+          "defaultModelTag": "bg-BG",
+          "locales": [
+            {
+              "appLocaleId": "bg-BG",
+              "modelTag": "bg-BG"
+            }
+          ]
+        },
+        {
+          "languageCode": "fi",
+          "defaultModelTag": "fi-FI",
+          "locales": [
+            {
+              "appLocaleId": "fi-FI",
+              "modelTag": "fi-FI"
+            }
+          ]
+        },
+        {
+          "languageCode": "hr",
+          "defaultModelTag": "hr-HR",
+          "locales": [
+            {
+              "appLocaleId": "hr-HR",
+              "modelTag": "hr-HR"
+            }
+          ]
+        },
+        {
+          "languageCode": "sk",
+          "defaultModelTag": "sk-SK",
+          "locales": [
+            {
+              "appLocaleId": "sk-SK",
+              "modelTag": "sk-SK"
+            }
+          ]
+        },
+        {
+          "languageCode": "zh",
+          "defaultModelTag": "zh-CN",
+          "locales": [
+            {
+              "appLocaleId": "zh-CN",
+              "modelTag": "zh-CN"
+            }
+          ]
+        },
+        {
+          "languageCode": "hu",
+          "defaultModelTag": "hu-HU",
+          "locales": [
+            {
+              "appLocaleId": "hu-HU",
+              "modelTag": "hu-HU"
+            }
+          ]
+        },
+        {
+          "languageCode": "ro",
+          "defaultModelTag": "ro-RO",
+          "locales": [
+            {
+              "appLocaleId": "ro-RO",
+              "modelTag": "ro-RO"
+            }
+          ]
+        },
+        {
+          "languageCode": "et",
+          "defaultModelTag": "et-EE",
+          "locales": [
+            {
+              "appLocaleId": "et-EE",
+              "modelTag": "et-EE"
+            }
+          ]
+        },
+        {
+          "languageCode": "no",
+          "defaultModelTag": "nb-NO",
+          "locales": [
+            {
+              "appLocaleId": "no-NO",
+              "modelTag": "nb-NO"
+            }
+          ]
+        }
+      ],
+      "measurements": [
+        {
+          "languageCode": "en",
+          "deviceClass": "android-arm64",
+          "wordErrorRate": 0.125,
+          "captionDelayP90Ms": 412,
+          "realTimeFactor": 0.3,
+          "peakMemoryBytes": 1116000000,
+          "measuredOn": "2026-12-09",
+          "testSet": "Statistics Canada podcast set, six episodes, 18,400 reference words; accuracy pooled from the Mac runs, delay and memory from each device's own runs",
+          "deviceNote": "Pixel 6"
+        },
+        {
+          "languageCode": "fr",
+          "deviceClass": "android-arm64",
+          "wordErrorRate": 0.208,
+          "captionDelayP90Ms": 412,
+          "realTimeFactor": 0.26,
+          "peakMemoryBytes": 1150000000,
+          "measuredOn": "2026-12-09",
+          "testSet": "Statistics Canada podcast set, six episodes, 18,400 reference words; accuracy pooled from the Mac runs, delay and memory from each device's own runs",
+          "deviceNote": "Pixel 6"
+        },
+        {
+          "languageCode": "en",
+          "deviceClass": "ios-arm64",
+          "wordErrorRate": 0.125,
+          "captionDelayP90Ms": 412,
+          "realTimeFactor": 0.27,
+          "peakMemoryBytes": 898000000,
+          "measuredOn": "2026-12-09",
+          "testSet": "Statistics Canada podcast set, six episodes, 18,400 reference words; accuracy pooled from the Mac runs, delay and memory from each device's own runs",
+          "deviceNote": "iPhone 11 Pro"
+        },
+        {
+          "languageCode": "fr",
+          "deviceClass": "ios-arm64",
+          "wordErrorRate": 0.208,
+          "captionDelayP90Ms": 412,
+          "realTimeFactor": 0.27,
+          "peakMemoryBytes": 945000000,
+          "measuredOn": "2026-12-09",
+          "testSet": "Statistics Canada podcast set, six episodes, 18,400 reference words; accuracy pooled from the Mac runs, delay and memory from each device's own runs",
+          "deviceNote": "iPhone 11 Pro"
+        },
+        {
+          "languageCode": "en",
+          "deviceClass": "macos-arm64",
+          "wordErrorRate": 0.125,
+          "captionDelayP90Ms": 720,
+          "realTimeFactor": 0.11,
+          "peakMemoryBytes": 1468000000,
+          "measuredOn": "2026-12-09",
+          "testSet": "Statistics Canada podcast set, six episodes, 18,400 reference words; accuracy pooled from the Mac runs, delay and memory from each device's own runs",
+          "deviceNote": "Apple Silicon Mac"
+        },
+        {
+          "languageCode": "fr",
+          "deviceClass": "macos-arm64",
+          "wordErrorRate": 0.208,
+          "captionDelayP90Ms": 720,
+          "realTimeFactor": 0.11,
+          "peakMemoryBytes": 1468000000,
+          "measuredOn": "2026-12-09",
+          "testSet": "Statistics Canada podcast set, six episodes, 18,400 reference words; accuracy pooled from the Mac runs, delay and memory from each device's own runs",
+          "deviceNote": "Apple Silicon Mac"
+        }
+      ]
+    }
+  ]
+}

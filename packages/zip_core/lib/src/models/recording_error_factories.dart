@@ -35,6 +35,13 @@ extension RecordingErrorFactories on RecordingError {
         timestamp: DateTime.now(),
       );
 
+  /// No engine could be chosen for the start; the selection says why.
+  static RecordingError engineUnavailable() => RecordingError(
+        message: 'No speech engine is ready. Check the engine settings.',
+        severity: RecordingErrorSeverity.fatal,
+        timestamp: DateTime.now(),
+      );
+
   /// The selected engine requires a model download before use.
   static RecordingError engineRequiresModelDownload() => RecordingError(
         message: 'A speech model must be downloaded before use.',

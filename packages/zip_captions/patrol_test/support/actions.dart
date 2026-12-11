@@ -54,21 +54,27 @@ String? notice() {
   return ((bars.single.widget as SnackBar).content as Text).data;
 }
 
-/// Starts a session in a test that is not about permission.
+/// Allows the microphone if the system asks, in a test that is not about
+/// permission.
 ///
 /// Android clears app data between tests, so the dialog always comes. iOS
 /// cannot: the microphone stays allowed after the first test of a run.
-Future<void> startRecording(
-  PatrolIntegrationTester $,
-  TestWorld world,
-) async {
-  await tapStart($, world);
+Future<void> allowMicrophoneIfAsked(PatrolIntegrationTester $) async {
   if (Platform.isAndroid ||
       await $.platform.mobile.isPermissionDialogVisible(
         timeout: const Duration(seconds: 5),
       )) {
     await $.platform.mobile.grantPermissionWhenInUse();
   }
+}
+
+/// Starts a session in a test that is not about permission.
+Future<void> startRecording(
+  PatrolIntegrationTester $,
+  TestWorld world,
+) async {
+  await tapStart($, world);
+  await allowMicrophoneIfAsked($);
   await waitForRecording($);
 }
 

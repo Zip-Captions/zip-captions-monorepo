@@ -12,6 +12,7 @@ import 'package:zip_broadcast/src/providers/audio_input_config_notifier.dart';
 import 'package:zip_broadcast/src/providers/audio_level_provider.dart';
 import 'package:zip_broadcast/src/providers/broadcast_recording_notifier.dart';
 import 'package:zip_broadcast/src/widgets/output_targets_panel.dart';
+import 'package:zip_broadcast/src/widgets/zb_engine_section.dart';
 import 'package:zip_core/zip_core.dart'
     hide AudioInputConfig, AudioInputVisualStyle;
 
@@ -432,6 +433,7 @@ class _LiveDashboardView extends ConsumerWidget {
               const SizedBox(height: 16),
               _CaptionPreview(l10n: l10n),
               const SizedBox(height: 16),
+              const ZbEngineSection(),
               _CaptioningControls(recordingState: recordingState, l10n: l10n),
               const SizedBox(height: 16),
               Text(
@@ -692,6 +694,8 @@ class _AudioInputRow extends StatelessWidget {
     final engineState = perEngine[config.deviceId];
     return switch (engineState) {
       recording.EngineActiveState() => l10n.broadcastAudioInputStatusActive,
+      recording.EngineStartingState() => l10n.broadcastAudioInputStatusStarting,
+      recording.EnginePausedState() => l10n.broadcastAudioInputStatusPaused,
       recording.EngineErrorState() => l10n.broadcastAudioInputStatusError,
       null => l10n.broadcastAudioInputStatusInactive,
     };

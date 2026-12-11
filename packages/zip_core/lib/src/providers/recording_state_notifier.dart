@@ -4,6 +4,9 @@ import 'package:logging/logging.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
+import 'package:zip_core/src/local_stt/selection/selection_result.dart';
+import 'package:zip_core/src/local_stt/session/session_engine_providers.dart';
+import 'package:zip_core/src/local_stt/silence/silence_policy_provider.dart';
 import 'package:zip_core/src/models/caption_event.dart';
 import 'package:zip_core/src/models/recording_error.dart';
 import 'package:zip_core/src/models/recording_error_factories.dart';
@@ -24,6 +27,7 @@ import 'package:zip_core/src/providers/wake_lock_service_provider.dart';
 import 'package:zip_core/src/services/caption/caption_bus.dart';
 import 'package:zip_core/src/services/stt/stt_session_manager.dart';
 import 'package:zip_core/src/services/wake_lock/wake_lock_service.dart';
+import 'package:zip_core/src/stt/stt_session_event_source.dart';
 
 part 'recording_state_notifier.g.dart';
 
@@ -97,8 +101,30 @@ class RecordingStateNotifier extends _$RecordingStateNotifier {
     _captionBus = ref.read(captionBusProvider);
     _sessionManager = ref.read(sttSessionManagerProvider);
     _wakeLockService = ref.read(wakeLockServiceProvider);
-    ref.onDispose(_cancelInactivityTimer);
+    ref
+      ..onDispose(_cancelInactivityTimer)
+      // BR8.5: a change applies at once to a running session.
+      // The setting itself is listened to: the timeout derived from it is
+      // only recomputed when read.
+      ..listen(silencePolicyNotifierProvider, (previous, next) {
+        if (previous?.timeout == next.timeout) return;
+        ref.invalidate(speechInactivityTimeoutProvider);
+        _applySilenceChange();
+      });
     return const RecordingState.idle();
+  }
+
+  /// Restarts the timer from now with the new setting, for a session that is
+  /// counting. A paused session counts nothing until it resumes.
+  void _applySilenceChange() {
+    if (_finishing != null) return;
+    switch (state) {
+      case RecordingActiveState(:final sessionId):
+      case ReconnectingState(:final sessionId):
+        _armInactivityTimer(sessionId);
+      default:
+        break;
+    }
   }
 
   /// Arms (or re-arms) the inactivity timer for [sessionId] with the timeout
@@ -106,7 +132,9 @@ class RecordingStateNotifier extends _$RecordingStateNotifier {
   void _armInactivityTimer(String sessionId) {
     _inactivityTimer?.cancel();
     final timeout = ref.read(speechInactivityTimeoutProvider);
-    _inactivityTimer = Timer(timeout, () => _onInactivity(sessionId, timeout));
+    _inactivityTimer = timeout == null
+        ? null
+        : Timer(timeout, () => _onInactivity(sessionId, timeout));
   }
 
   void _cancelInactivityTimer() {
@@ -183,8 +211,11 @@ class RecordingStateNotifier extends _$RecordingStateNotifier {
     _cancelInactivityTimer();
     ref.read(sessionStopReasonNotifierProvider.notifier).clear();
 
-    final engine = ref.read(sttEngineProvider);
-    if (engine == null) {
+    final picker = ref.read(sessionEnginePickerProvider);
+    final status = ref.read(sessionEngineStatusNotifierProvider.notifier)
+      ..clear();
+    var engine = picker == null ? ref.read(sttEngineProvider) : null;
+    if (picker == null && engine == null) {
       _log.warning('No STT engine available');
       _lastError = RecordingErrorFactories.engineInitFailed();
       return;
@@ -203,12 +234,43 @@ class RecordingStateNotifier extends _$RecordingStateNotifier {
     _capturing = true;
     var initialized = false;
     try {
-      final initOk = await _sessionManager.initialize(
-        engineId: engine.engineId,
-        localeId: resolvedLocale,
-        onResult: _handleSttResult,
-        onError: _onSessionError,
+      var isLocal = false;
+      if (picker != null) {
+        final pick = await picker.pick(resolvedLocale);
+        status.picked(pick);
+        engine = pick.engine;
+        isLocal = pick.selection.outcome == SelectionOutcome.useLocal;
+      }
+      if (engine == null) {
+        _log.warning('No engine for this start');
+        _lastError = RecordingErrorFactories.engineUnavailable();
+        return;
+      }
+
+      var initOk = await _initializeEngine(
+        engine.engineId,
+        resolvedLocale,
+        isLocal: isLocal,
       );
+
+      // BR1.6: a local model that fails to start is replaced, or refused,
+      // for this start only.
+      if (!initOk && picker != null && isLocal) {
+        final pick = await picker.pickAfterFailure(
+          resolvedLocale,
+          engine.engineId,
+        );
+        status.picked(pick);
+        final replacement = pick.engine;
+        if (replacement != null) {
+          _captured = null;
+          initOk = await _initializeEngine(
+            replacement.engineId,
+            resolvedLocale,
+            isLocal: pick.selection.outcome == SelectionOutcome.useLocal,
+          );
+        }
+      }
 
       if (!initOk) {
         _log.warning('Session initialization failed');
@@ -257,6 +319,50 @@ class RecordingStateNotifier extends _$RecordingStateNotifier {
       _capturing = false;
       // Every path that did not reach Recording drops what was held.
       _heldResults.clear();
+      if (state is IdleState) await _releaseEngine();
+    }
+  }
+
+  Future<bool> _initializeEngine(
+    String engineId,
+    String localeId, {
+    required bool isLocal,
+  }) async {
+    final status = ref.read(sessionEngineStatusNotifierProvider.notifier)
+      ..preparing(value: isLocal);
+    _sessionManager.sessionEventListener = _onSessionEvent;
+    try {
+      return await _sessionManager.initialize(
+        engineId: engineId,
+        localeId: localeId,
+        onResult: _handleSttResult,
+        onError: _onSessionError,
+      );
+    } finally {
+      status.preparing(value: false);
+    }
+  }
+
+  Future<void> _releaseEngine() async {
+    try {
+      await ref.read(sessionEnginePickerProvider)?.release();
+    } on Object catch (e) {
+      _log.warning('Error releasing the engine: ${e.runtimeType}');
+    }
+  }
+
+  void _onSessionEvent(SttSessionEvent event) {
+    final status = ref.read(sessionEngineStatusNotifierProvider.notifier);
+    switch (event) {
+      case SttSessionEvent.behind:
+        status.behind(value: true);
+      case SttSessionEvent.caughtUp:
+        status.behind(value: false);
+      case SttSessionEvent.interrupted:
+        // BR6.4: pause, and wait for the user to resume.
+        if (state is! RecordingActiveState) return;
+        status.interrupted(value: true);
+        unawaited(pause());
     }
   }
 
@@ -391,6 +497,9 @@ class RecordingStateNotifier extends _$RecordingStateNotifier {
       }
       _capturing = false;
       _log.info('Session resumed');
+      ref
+          .read(sessionEngineStatusNotifierProvider.notifier)
+          .interrupted(value: false);
       state = RecordingState.recording(
         sessionId: current.sessionId,
         currentSegment: current.currentSegment,
@@ -498,6 +607,7 @@ class RecordingStateNotifier extends _$RecordingStateNotifier {
       );
       _captionBus.publish(SessionStateEvent(state));
       await _wakeLockService.release();
+      await _releaseEngine();
     }
   }
 

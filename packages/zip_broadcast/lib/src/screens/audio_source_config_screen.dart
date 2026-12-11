@@ -7,6 +7,9 @@ import 'package:zip_broadcast/src/l10n/zip_broadcast_localizations.dart';
 import 'package:zip_broadcast/src/models/audio_input_config.dart';
 import 'package:zip_broadcast/src/models/audio_input_visual_style.dart';
 import 'package:zip_broadcast/src/providers/audio_input_config_notifier.dart';
+import 'package:zip_broadcast/src/providers/broadcast_engine_source_provider.dart';
+import 'package:zip_core/zip_core.dart'
+    hide AudioInputConfig, AudioInputVisualStyle;
 
 /// Screen for managing per-source [AudioInputConfig] entries (G1–G5).
 ///
@@ -25,13 +28,13 @@ class AudioSourceConfigScreen extends ConsumerWidget {
     final l10n = ZipBroadcastLocalizations.of(context)!;
 
     void addInput() => unawaited(
-          notifier.addConfig(
-            AudioInputConfig(
-              deviceId: 'device_${DateTime.now().millisecondsSinceEpoch}',
-              name: l10n.audioSourceNewInputName,
-            ),
-          ),
-        );
+      notifier.addConfig(
+        AudioInputConfig(
+          deviceId: 'device_${DateTime.now().millisecondsSinceEpoch}',
+          name: l10n.audioSourceNewInputName,
+        ),
+      ),
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -47,6 +50,11 @@ class AudioSourceConfigScreen extends ConsumerWidget {
           },
         ),
       ),
+      // The one-input limit stays in view, however long the list is.
+      persistentFooterButtons:
+          configs.length > ref.watch(broadcastInputLimitProvider)
+          ? [Text(l10n.audioSourceOneInputOnly)]
+          : null,
       body: SafeArea(
         bottom: false,
         child: configs.isEmpty
@@ -89,6 +97,80 @@ class AudioSourceConfigScreen extends ConsumerWidget {
                 },
               ),
       ),
+    );
+  }
+}
+
+/// The microphones of this computer. Empty where they cannot be listed, which
+/// leaves the system default.
+final FutureProvider<List<CaptureDevice>> _captureDevicesProvider =
+    FutureProvider.autoDispose<List<CaptureDevice>>((ref) async {
+      try {
+        return await ref.watch(pcmCaptureServiceProvider).devices();
+      } on Object {
+        return const [];
+      }
+    });
+
+/// Chooses the microphone of one input. A microphone another input uses is not
+/// offered.
+class _DeviceDropdown extends ConsumerWidget {
+  const _DeviceDropdown({required this.config, required this.notifier});
+
+  /// Dropdown value of the system default, which no device id can equal.
+  static const _systemDefault = '';
+
+  final AudioInputConfig config;
+  final AudioInputConfigNotifier notifier;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = ZipBroadcastLocalizations.of(context)!;
+    final devices = ref.watch(_captureDevicesProvider).value ?? const [];
+    final taken = {
+      for (final other in ref.watch(audioInputConfigNotifierProvider))
+        if (other.deviceId != config.deviceId) other.captureDeviceId,
+    };
+    final selected = config.captureDeviceId ?? _systemDefault;
+    final offered = [
+      for (final device in devices)
+        if (!taken.contains(device.id)) device,
+    ];
+
+    return DropdownButtonFormField<String>(
+      key: ValueKey('audio-input-device-${config.deviceId}-$selected'),
+      initialValue: selected,
+      isExpanded: true,
+      decoration: InputDecoration(labelText: l10n.audioSourceDevice),
+      items: [
+        DropdownMenuItem(
+          value: _systemDefault,
+          child: Text(l10n.audioSourceSystemDefault),
+        ),
+        for (final device in offered)
+          DropdownMenuItem(value: device.id, child: Text(device.name)),
+        if (selected != _systemDefault &&
+            !offered.any((device) => device.id == selected))
+          DropdownMenuItem(
+            value: selected,
+            child: Text(l10n.audioSourceDeviceUnavailable),
+          ),
+      ],
+      onChanged: (value) {
+        if (value == null || value == selected) return;
+        final name = value == _systemDefault
+            ? l10n.audioSourceSystemDefault
+            : offered.firstWhere((device) => device.id == value).name;
+        unawaited(
+          notifier.setDevice(
+            config.deviceId,
+            config.copyWith(
+              captureDeviceId: value == _systemDefault ? null : value,
+              name: name,
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -175,6 +257,8 @@ class _InputCardState extends ConsumerState<_InputCard> {
               ),
             ),
             const SizedBox(height: 12),
+            _DeviceDropdown(config: config, notifier: widget.notifier),
+            const SizedBox(height: 12),
             // Colour swatches (G5).
             Text(
               l10n.audioSourceColour,
@@ -204,9 +288,9 @@ class _InputCardState extends ConsumerState<_InputCard> {
                           shape: BoxShape.circle,
                           border: selected
                               ? Border.all(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurface,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurface,
                                   width: 2,
                                 )
                               : null,

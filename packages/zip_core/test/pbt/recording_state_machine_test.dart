@@ -11,6 +11,7 @@ import 'package:zip_core/src/providers/stt_session_manager_provider.dart';
 import 'package:zip_core/src/providers/wake_lock_service_provider.dart';
 import 'package:zip_core/src/services/caption/caption_bus.dart';
 
+import '../helpers/fake_preferences.dart';
 import '../helpers/generators.dart';
 import '../helpers/mock_stt_engine.dart';
 import '../helpers/mock_stt_session_manager.dart';
@@ -44,6 +45,7 @@ import '../helpers/recording_state_model.dart';
 
   final container = ProviderContainer(
     overrides: [
+      emptyPreferencesOverride,
       captionBusProvider.overrideWithValue(captionBus),
       sttSessionManagerProvider.overrideWithValue(mockSessionManager),
       wakeLockServiceProvider.overrideWithValue(mockWakeLockService),

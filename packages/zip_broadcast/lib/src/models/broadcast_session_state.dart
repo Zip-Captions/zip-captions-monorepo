@@ -45,13 +45,29 @@ class BroadcastActiveState extends BroadcastSessionState {
   bool get isPaused => false;
 }
 
-/// Session is intentionally paused; engines have stopped listening.
+/// Why a broadcast session is paused.
+enum BroadcastPauseReason {
+  /// The broadcaster paused it.
+  manual,
+
+  /// No speech for the set time (BR8.3).
+  silence,
+
+  /// Every audio input is in error (BR12.3).
+  inputLost,
+}
+
+/// Session is paused; engines have stopped listening.
 class BroadcastPausedState extends BroadcastSessionState {
   /// Creates a [BroadcastPausedState].
   const BroadcastPausedState({
     required this.sessionId,
     required this.perEngineStates,
+    this.reason = BroadcastPauseReason.manual,
   });
+
+  /// Why it is paused.
+  final BroadcastPauseReason reason;
 
   /// UUID v4 for this session.
   final String sessionId;
@@ -94,6 +110,27 @@ sealed class EngineSessionState {
 
   /// Whether this engine is currently producing speech results.
   bool get isActive;
+
+  /// Whether a result from this input may reach the captions.
+  bool get deliversResults => isActive;
+}
+
+/// Capture and stream are being opened.
+class EngineStartingState extends EngineSessionState {
+  /// Creates an [EngineStartingState].
+  const EngineStartingState();
+
+  @override
+  bool get isActive => false;
+}
+
+/// The session is paused; the input's capture is closed.
+class EnginePausedState extends EngineSessionState {
+  /// Creates an [EnginePausedState].
+  const EnginePausedState();
+
+  @override
+  bool get isActive => false;
 }
 
 /// Engine initialised and listening.

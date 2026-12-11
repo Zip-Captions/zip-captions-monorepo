@@ -24,6 +24,7 @@ import 'package:zip_core/src/providers/transcript_save_outcome_provider.dart';
 import 'package:zip_core/src/providers/wake_lock_service_provider.dart';
 import 'package:zip_core/src/services/caption/caption_bus.dart';
 
+import '../helpers/fake_preferences.dart';
 import '../helpers/mock_stt_engine.dart';
 import '../helpers/mock_stt_session_manager.dart';
 import '../helpers/mock_wake_lock_service.dart';
@@ -67,6 +68,7 @@ void main() {
   }) {
     container = ProviderContainer(
       overrides: [
+        emptyPreferencesOverride,
         captionBusProvider.overrideWithValue(captionBus),
         sttSessionManagerProvider.overrideWithValue(manager),
         wakeLockServiceProvider.overrideWithValue(wakeLock),

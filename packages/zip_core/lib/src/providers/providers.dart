@@ -1,4 +1,3 @@
-export 'active_engine_id_provider.dart';
 export 'active_locale_id_provider.dart';
 export 'audio_device_service_provider.dart';
 export 'auth_notifier.dart';
@@ -20,8 +19,6 @@ export 'overlay_window_host_provider.dart';
 export 'recording_state_notifier.dart';
 export 'resolved_locale_id_provider.dart';
 export 'session_stop_reason_provider.dart';
-export 'sherpa_model_catalog_provider.dart';
-export 'sherpa_model_manager_provider.dart';
 export 'signaling_service_provider.dart';
 export 'speech_inactivity_timeout_provider.dart';
 export 'speech_locale_provider.dart';

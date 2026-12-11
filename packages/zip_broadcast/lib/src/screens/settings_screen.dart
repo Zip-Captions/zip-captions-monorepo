@@ -6,11 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zip_broadcast/src/l10n/zip_broadcast_localizations.dart';
 import 'package:zip_broadcast/src/models/obs_connection_status.dart';
+import 'package:zip_broadcast/src/providers/broadcast_engine_source_provider.dart';
 import 'package:zip_broadcast/src/providers/broadcast_providers.dart';
 import 'package:zip_broadcast/src/providers/obs_connection_notifier.dart';
 import 'package:zip_broadcast/src/providers/settings_notifier.dart';
 import 'package:zip_broadcast/src/screens/account_section.dart';
 import 'package:zip_broadcast/src/widgets/output_targets_panel.dart';
+import 'package:zip_broadcast/src/widgets/zb_model_copy.dart';
 import 'package:zip_core/zip_core.dart';
 
 /// Settings screen with animated drill-down navigation (C6, F1–F7).
@@ -32,6 +34,7 @@ enum _SettingsView {
   outputTargets,
   transcripts,
   account,
+  speechEngine,
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
@@ -64,6 +67,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       _SettingsView.outputTargets => const _OutputTargetsDetail(),
       _SettingsView.transcripts => const _TranscriptsDetail(),
       _SettingsView.account => const _AccountDetail(),
+      _SettingsView.speechEngine => const _SpeechEngineDetail(),
     };
   }
 
@@ -76,6 +80,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       _SettingsView.outputTargets => l10n.settingsOutputTargets,
       _SettingsView.transcripts => l10n.settingsTranscripts,
       _SettingsView.account => l10n.settingsAccount,
+      _SettingsView.speechEngine => l10n.engineSettingTitle,
     };
   }
 }
@@ -144,6 +149,14 @@ class _ListView extends ConsumerWidget {
           trailing: const Icon(Icons.chevron_right),
           onTap: () => onTap(_SettingsView.outputTargets),
         ),
+        if (ref.watch(localSpeechEngineProvider))
+          ListTile(
+            key: const Key('settings-speech-engine'),
+            leading: const Icon(Icons.record_voice_over_outlined),
+            title: Text(l10n.engineSettingTitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => onTap(_SettingsView.speechEngine),
+          ),
         ListTile(
           leading: const Icon(Icons.mic),
           title: Text(l10n.settingsAudioInputs),
@@ -155,6 +168,13 @@ class _ListView extends ConsumerWidget {
           title: Text(l10n.settingsTranscripts),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => onTap(_SettingsView.transcripts),
+        ),
+        ListTile(
+          key: const Key('settings-licences-tile'),
+          leading: const Icon(Icons.description_outlined),
+          title: Text(l10n.settingsLicences),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => showLicensePage(context: context),
         ),
         ListTile(
           leading: const Icon(Icons.account_circle_outlined),
@@ -383,8 +403,7 @@ class _ObsDetailState extends ConsumerState<_ObsDetail> {
     final label = status == ObsConnectionStatus.connected
         ? l10n.settingsObsConnectedSuccess
         : l10n.settingsObsConnectionFailed(_obsStatusLabel(l10n, status));
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(label)));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(label)));
   }
 
   void _save() {
@@ -393,7 +412,9 @@ class _ObsDetailState extends ConsumerState<_ObsDetail> {
     _saveDebounce = Timer(const Duration(milliseconds: 300), () {
       final port = int.tryParse(_portCtrl.text);
       unawaited(
-        ref.read(obsSettingsNotifierProvider.notifier).update(
+        ref
+            .read(obsSettingsNotifierProvider.notifier)
+            .update(
               host: _hostCtrl.text,
               port: port,
               password: _passCtrl.text,
@@ -429,8 +450,7 @@ class _TranscriptsDetail extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final transcriptSettings =
-        ref.watch(transcriptSettingsNotifierProvider);
+    final transcriptSettings = ref.watch(transcriptSettingsNotifierProvider);
     final wakeLock = ref.watch(wakeLockSettingsNotifierProvider);
 
     final deviceSecured = ref.watch(deviceSecuredProvider).value;
@@ -478,6 +498,30 @@ class _TranscriptsDetail extends ConsumerWidget {
                 .read(wakeLockSettingsNotifierProvider.notifier)
                 .update(wakeLock.copyWith(releaseOnPause: v)),
           ),
+        ),
+        SilenceSetting(copy: zbSpeechEngineCopy(l10n)),
+      ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Speech engine detail (BR1.2, BR3.3, BR5.4)
+// ---------------------------------------------------------------------------
+
+class _SpeechEngineDetail extends ConsumerWidget {
+  const _SpeechEngineDetail();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = ZipBroadcastLocalizations.of(context)!;
+    return ListView(
+      key: const ValueKey('speech-engine'),
+      children: [
+        SpeechEngineSettings(
+          localeId: ref.watch(resolvedLocaleIdProvider),
+          copy: zbSpeechEngineCopy(l10n),
+          onDownload: (model) => zbOfferSpeechModel(context, model),
         ),
       ],
     );

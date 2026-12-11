@@ -12,6 +12,7 @@ _AudioInputConfig _$AudioInputConfigFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String,
       label: json['label'] as String? ?? '',
       colorIndex: (json['colorIndex'] as num?)?.toInt() ?? 0,
+      captureDeviceId: json['captureDeviceId'] as String?,
     );
 
 Map<String, dynamic> _$AudioInputConfigToJson(_AudioInputConfig instance) =>
@@ -20,4 +21,5 @@ Map<String, dynamic> _$AudioInputConfigToJson(_AudioInputConfig instance) =>
       'name': instance.name,
       'label': instance.label,
       'colorIndex': instance.colorIndex,
+      'captureDeviceId': instance.captureDeviceId,
     };

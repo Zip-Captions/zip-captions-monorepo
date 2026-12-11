@@ -27,6 +27,7 @@ Future<void> _pump(
   // so we always write an explicit value.
   bool captureEnabled = false,
   ExternalLinkOpener? openExternalLink,
+  bool localEngine = false,
 }) async {
   SharedPreferences.setMockInitialValues({
     'transcript.captureEnabled': captureEnabled,
@@ -47,6 +48,10 @@ Future<void> _pump(
       if (!entry.key.startsWith('@') && entry.value is String)
         entry.key: entry.value as String,
   });
+  // Tall enough for the whole lazy list.
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = const Size(700, 1600);
+  addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -57,6 +62,24 @@ Future<void> _pump(
         ),
         if (openExternalLink != null)
           externalLinkOpenerProvider.overrideWithValue(openExternalLink),
+        if (localEngine) ...[
+          sessionEnginePickerProvider.overrideWithValue(_Picker()),
+          resolvedLocaleIdProvider.overrideWithValue('en-US'),
+          speechEngineViewProvider('en-US').overrideWith(
+            (ref) async => const SpeechEngineView(
+              device: DeviceProfile(
+                platform: DevicePlatform.android,
+                architecture: CpuArchitecture.arm64,
+              ),
+              models: [],
+              states: {},
+              automatic: SelectionResult(
+                outcome: SelectionOutcome.useDeviceFallback,
+                reason: ReasonKind.noModelInstalledUsingDevice,
+              ),
+            ),
+          ),
+        ],
       ],
       child: MaterialApp(
         theme: ThemeData(splashFactory: NoSplash.splashFactory),
@@ -65,6 +88,21 @@ Future<void> _pump(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+class _Picker implements SessionEnginePicker {
+  @override
+  Future<EnginePick> pick(String localeId) => throw UnimplementedError();
+
+  @override
+  Future<EnginePick> pickAfterFailure(String localeId, String modelId) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> release() async {}
+
+  @override
+  void useAutomaticOnce() {}
 }
 
 const _noLockSubtitle =
@@ -76,6 +114,37 @@ const _noLockSubtitle =
 // ---------------------------------------------------------------------------
 
 void main() {
+  group('SettingsScreen — speech engine and silence (Unit 15)', () {
+    testWidgets('BR1.2: the engine picker shows where it is used', (
+      tester,
+    ) async {
+      await _pump(tester, deviceSecured: true, localEngine: true);
+
+      expect(find.text('Speech engine'), findsOneWidget);
+      expect(find.text('Device recogniser'), findsOneWidget);
+      expect(
+        find.text(
+          'No speech model is installed yet, so the device recogniser is used',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('no engine picker where no local engine is used', (
+      tester,
+    ) async {
+      await _pump(tester, deviceSecured: true);
+
+      expect(find.text('Speech engine'), findsNothing);
+    });
+
+    testWidgets('BR8.1: the silence setting is offered', (tester) async {
+      await _pump(tester, deviceSecured: true);
+
+      expect(find.text('Stop after silence'), findsOneWidget);
+    });
+  });
+
   group('SettingsScreen — transcript toggle, unauthenticated device', () {
     testWidgets('toggle is disabled when device has no screen lock', (
       tester,

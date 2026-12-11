@@ -7,6 +7,7 @@ import 'package:integration_test/integration_test.dart';
 import 'flows/browser_source.dart';
 import 'flows/captioning.dart';
 import 'flows/go_live.dart';
+import 'flows/local_engine.dart';
 import 'flows/navigation.dart';
 import 'flows/obs.dart';
 import 'flows/settings.dart';
@@ -20,6 +21,7 @@ void main() {
   navigationFlows();
   captioningFlows();
   goLiveFlows();
+  localEngineFlows();
   settingsFlows();
   browserSourceFlows();
   obsFlows();

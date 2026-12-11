@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zip_captions/src/l10n/zc_strings.dart';
+import 'package:zip_captions/src/widgets/speech_model_offer.dart';
 import 'package:zip_core/zip_core.dart';
 
 /// Home screen — entry point for starting a captioning session.
@@ -16,6 +17,10 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(recordingStateNotifierProvider);
 
+    return SpeechModelOffer(child: _home(context, ref, state));
+  }
+
+  Widget _home(BuildContext context, WidgetRef ref, RecordingState state) {
     return Scaffold(
       body: Center(
         child: Column(

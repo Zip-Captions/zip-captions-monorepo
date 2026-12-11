@@ -13,6 +13,7 @@ import 'package:zip_core/zip_core.dart';
 
 import '../../test/helpers/fake_language_pack_service.dart';
 import 'fakes.dart';
+import 'local_model.dart';
 
 /// Everything outside the app, faked, for one test. Microphone permission is
 /// the exception: it is the system's own.
@@ -38,6 +39,10 @@ class TestWorld {
   final transcripts = TranscriptRepository(
     TranscriptDatabase(NativeDatabase.memory()),
   );
+
+  /// The local speech engine, for the flows that use it. Without it, the
+  /// scripted engine captions.
+  LocalModelWorld? localModel;
 
   /// Whether the device reports a screen lock.
   bool deviceSecured = true;
@@ -68,10 +73,16 @@ class TestWorld {
           deviceSecuredProvider.overrideWith((ref) async => deviceSecured),
           wakeLockServiceProvider.overrideWithValue(FakeWakeLockService()),
           speechInactivityTimeoutProvider.overrideWithValue(inactivityTimeout),
+          ...?localModel?.overrides,
         ],
         child: const ZipCaptionsApp(),
       ),
     );
-    await $('Start Captioning').waitUntilVisible();
+    // With the local engine, the first-run offer covers the home screen.
+    if (localModel == null) {
+      await $('Start Captioning').waitUntilVisible();
+    } else {
+      await $('Start Captioning').waitUntilExists();
+    }
   }
 }

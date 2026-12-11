@@ -28,8 +28,7 @@ class SttEngineRegistry {
   }
 
   /// All registered engines as an unmodifiable list.
-  List<SttEngine> listAvailable() =>
-      List.unmodifiable(_engines.values);
+  List<SttEngine> listAvailable() => List.unmodifiable(_engines.values);
 
   /// Get engine by ID, or `null` if not registered.
   SttEngine? getEngine(String engineId) => _engines[engineId];

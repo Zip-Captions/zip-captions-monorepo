@@ -3,13 +3,25 @@ import 'dart:typed_data';
 /// Test seam for sherpa_onnx OnlineRecognizer (TEST-U2.2, Q1=A).
 ///
 /// A thin abstract interface mirroring only the `OnlineRecognizer` methods
-/// used by `SherpaOnnxSttEngine`. The production implementation
+/// used by the recogniser host. The production implementation
 /// (`SherpaOnlineRecognizerAdapter`) delegates to the real native class.
 ///
 /// Coverage excluded — pure pass-through with no logic.
 abstract interface class OnlineRecognizerAdapter {
   /// Creates a new recognition stream.
   Object createStream();
+
+  /// Fixes the stream's language, before any audio.
+  void setLanguage(Object stream, String languageTag);
+
+  /// Whether the utterance on the stream has ended.
+  bool isEndpoint(Object stream);
+
+  /// Marks that no more audio will come on the stream.
+  void inputFinished(Object stream);
+
+  /// Frees one stream.
+  void disposeStream(Object stream);
 
   /// Feeds PCM16 audio samples to the stream.
   void acceptWaveform(

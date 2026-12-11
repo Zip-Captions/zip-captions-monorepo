@@ -5,7 +5,7 @@ import 'package:zip_core/src/models/stt_result.dart';
 ///
 /// Phase 1 defines the full contract with metadata properties and a
 /// unified [SttResult] callback. Concrete implementations are in Unit 2
-/// (`PlatformSttEngine`, `SherpaOnnxSttEngine`).
+/// (`PlatformSttEngine`, `LocalSttEngine`).
 ///
 /// An engine that can also report lasting errors after [startListening]
 /// succeeded implements the sibling capability `SttErrorSource` (Unit 10,

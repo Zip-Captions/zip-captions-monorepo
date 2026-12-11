@@ -8,29 +8,26 @@ part of 'stt_engine_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Resolves the active [SttEngine] from the registry.
+/// The registry's default [SttEngine], the device recogniser where there is
+/// one. Returns `null` if no engines are registered.
 ///
-/// Uses [activeEngineIdNotifierProvider] to pick the user-selected engine.
-/// Falls back to `SttEngineRegistry.defaultEngine` when no explicit selection
-/// exists. Returns `null` if no engines are registered.
+/// A downloaded model is chosen per start by the session engine picker.
 
 @ProviderFor(sttEngine)
 final sttEngineProvider = SttEngineProvider._();
 
-/// Resolves the active [SttEngine] from the registry.
+/// The registry's default [SttEngine], the device recogniser where there is
+/// one. Returns `null` if no engines are registered.
 ///
-/// Uses [activeEngineIdNotifierProvider] to pick the user-selected engine.
-/// Falls back to `SttEngineRegistry.defaultEngine` when no explicit selection
-/// exists. Returns `null` if no engines are registered.
+/// A downloaded model is chosen per start by the session engine picker.
 
 final class SttEngineProvider
     extends $FunctionalProvider<SttEngine?, SttEngine?, SttEngine?>
     with $Provider<SttEngine?> {
-  /// Resolves the active [SttEngine] from the registry.
+  /// The registry's default [SttEngine], the device recogniser where there is
+  /// one. Returns `null` if no engines are registered.
   ///
-  /// Uses [activeEngineIdNotifierProvider] to pick the user-selected engine.
-  /// Falls back to `SttEngineRegistry.defaultEngine` when no explicit selection
-  /// exists. Returns `null` if no engines are registered.
+  /// A downloaded model is chosen per start by the session engine picker.
   SttEngineProvider._()
     : super(
         from: null,
@@ -64,4 +61,4 @@ final class SttEngineProvider
   }
 }
 
-String _$sttEngineHash() => r'8e7c4f379b4eb6c9c421259836bcd52d800064c7';
+String _$sttEngineHash() => r'58762860f39cebe602233fceb5d95dbaf49f3521';

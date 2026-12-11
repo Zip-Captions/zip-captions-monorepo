@@ -17,15 +17,32 @@ class SherpaOnlineRecognizerAdapter implements OnlineRecognizerAdapter {
   Object createStream() => _recognizer.createStream();
 
   @override
+  void setLanguage(Object stream, String languageTag) =>
+      (stream as sherpa.OnlineStream).setOption(
+        key: 'language',
+        value: languageTag,
+      );
+
+  @override
+  bool isEndpoint(Object stream) =>
+      _recognizer.isEndpoint(stream as sherpa.OnlineStream);
+
+  @override
+  void inputFinished(Object stream) =>
+      (stream as sherpa.OnlineStream).inputFinished();
+
+  @override
+  void disposeStream(Object stream) => (stream as sherpa.OnlineStream).free();
+
+  @override
   void acceptWaveform(
     Object stream, {
     required int sampleRate,
     required Float32List samples,
-  }) =>
-      (stream as sherpa.OnlineStream).acceptWaveform(
-        samples: samples,
-        sampleRate: sampleRate,
-      );
+  }) => (stream as sherpa.OnlineStream).acceptWaveform(
+    samples: samples,
+    sampleRate: sampleRate,
+  );
 
   @override
   bool isReady(Object stream) =>
@@ -40,8 +57,7 @@ class SherpaOnlineRecognizerAdapter implements OnlineRecognizerAdapter {
       _recognizer.getResult(stream as sherpa.OnlineStream).text;
 
   @override
-  void reset(Object stream) =>
-      _recognizer.reset(stream as sherpa.OnlineStream);
+  void reset(Object stream) => _recognizer.reset(stream as sherpa.OnlineStream);
 
   @override
   void dispose() => _recognizer.free();

@@ -37,6 +37,27 @@ import UIKit
     }
 
     languagePack.register(messenger: engineBridge.applicationRegistrar.messenger())
+
+    // Unit 15 (BR4.8): the downloaded speech models stay out of backups.
+    let backup = FlutterMethodChannel(
+      name: "app.zipcaptions/backup",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    )
+    backup.setMethodCallHandler { call, result in
+      guard call.method == "excludeFromBackup", let path = call.arguments as? String else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      var url = URL(fileURLWithPath: path, isDirectory: true)
+      var values = URLResourceValues()
+      values.isExcludedFromBackup = true
+      do {
+        try url.setResourceValues(values)
+        result(nil)
+      } catch {
+        result(FlutterError(code: "exclude_failed", message: nil, details: nil))
+      }
+    }
   }
 }
 

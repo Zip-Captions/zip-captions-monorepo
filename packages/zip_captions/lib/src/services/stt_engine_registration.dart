@@ -65,6 +65,14 @@ void registerSttEngines(
   }
 }
 
+/// Whether sessions choose between a local model and the device recogniser
+/// (Unit 15). Elsewhere the registered engine is used as before.
+bool usesLocalEngine({
+  required TargetPlatform platform,
+  required bool isWeb,
+  required bool forceFake,
+}) => !isWeb && !forceFake && _mobilePlatforms.contains(platform);
+
 /// The platforms that have a platform STT engine in Unit 10.
 const Set<TargetPlatform> _mobilePlatforms = {
   TargetPlatform.iOS,

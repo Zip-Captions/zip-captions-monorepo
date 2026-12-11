@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zip_broadcast/src/providers/broadcast_engine_source_provider.dart';
 import 'package:zip_broadcast/src/providers/obs_connection_notifier.dart';
 import 'package:zip_broadcast/src/providers/overlay_window_controller_provider.dart';
 import 'package:zip_broadcast/src/widgets/external_display_controls.dart';
@@ -19,6 +20,47 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('SettingsScreen', () {
+    testWidgets('BR1.2: the speech engine detail and licences open',
+        (tester) async {
+      final prefs = await SharedPreferences.getInstance();
+      await tester.pumpWidget(
+        buildZbApp(
+          prefs: prefs,
+          initialLocation: '/settings',
+          overrides: [
+            obsConnectionNotifierProvider
+                .overrideWith(FakeDisconnectedObsConnectionNotifier.new),
+            localSpeechEngineProvider.overrideWithValue(true),
+            speechEngineViewProvider.overrideWith(
+              (ref, localeId) async => const SpeechEngineView(
+                device: DeviceProfile(
+                  platform: DevicePlatform.macos,
+                  architecture: CpuArchitecture.arm64,
+                ),
+                models: [],
+                states: {},
+                automatic: SelectionResult(
+                  outcome: SelectionOutcome.noEngine,
+                  reason: ReasonKind.noModelFitsThisComputer,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('settings-speech-engine')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('engine-automatic')), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.arrow_back));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings-licences-tile')));
+      await tester.pumpAndSettle();
+      expect(find.byType(LicensePage), findsOneWidget);
+    });
+
     testWidgets('shows all 6 category rows in list view', (tester) async {
       final prefs = await SharedPreferences.getInstance();
       await tester.pumpWidget(

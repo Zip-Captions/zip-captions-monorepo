@@ -8,29 +8,29 @@ part of 'speech_inactivity_timeout_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The inactivity timeout in force (BR-U10-52).
+/// The inactivity timeout in force (BR-U10-52, BR8.1), or `null` when the
+/// silence rule is off.
 ///
-/// Returns [defaultSpeechInactivityTimeout]. A future user setting overrides
-/// this provider; the recording notifier and the notice read it and nothing
-/// else.
+/// It follows the silence setting. The recording notifier and the notice read
+/// it and nothing else.
 
 @ProviderFor(speechInactivityTimeout)
 final speechInactivityTimeoutProvider = SpeechInactivityTimeoutProvider._();
 
-/// The inactivity timeout in force (BR-U10-52).
+/// The inactivity timeout in force (BR-U10-52, BR8.1), or `null` when the
+/// silence rule is off.
 ///
-/// Returns [defaultSpeechInactivityTimeout]. A future user setting overrides
-/// this provider; the recording notifier and the notice read it and nothing
-/// else.
+/// It follows the silence setting. The recording notifier and the notice read
+/// it and nothing else.
 
 final class SpeechInactivityTimeoutProvider
-    extends $FunctionalProvider<Duration, Duration, Duration>
-    with $Provider<Duration> {
-  /// The inactivity timeout in force (BR-U10-52).
+    extends $FunctionalProvider<Duration?, Duration?, Duration?>
+    with $Provider<Duration?> {
+  /// The inactivity timeout in force (BR-U10-52, BR8.1), or `null` when the
+  /// silence rule is off.
   ///
-  /// Returns [defaultSpeechInactivityTimeout]. A future user setting overrides
-  /// this provider; the recording notifier and the notice read it and nothing
-  /// else.
+  /// It follows the silence setting. The recording notifier and the notice read
+  /// it and nothing else.
   SpeechInactivityTimeoutProvider._()
     : super(
         from: null,
@@ -47,22 +47,22 @@ final class SpeechInactivityTimeoutProvider
 
   @$internal
   @override
-  $ProviderElement<Duration> $createElement($ProviderPointer pointer) =>
+  $ProviderElement<Duration?> $createElement($ProviderPointer pointer) =>
       $ProviderElement(pointer);
 
   @override
-  Duration create(Ref ref) {
+  Duration? create(Ref ref) {
     return speechInactivityTimeout(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(Duration value) {
+  Override overrideWithValue(Duration? value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<Duration>(value),
+      providerOverride: $SyncValueProvider<Duration?>(value),
     );
   }
 }
 
 String _$speechInactivityTimeoutHash() =>
-    r'bc8f77d30eea6eb56bd76a6c91d59e57c9d8eb23';
+    r'13aca84bc052dbc63b3ebb3dc43755c2a2da941b';

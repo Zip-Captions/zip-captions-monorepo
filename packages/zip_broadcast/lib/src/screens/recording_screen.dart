@@ -8,6 +8,7 @@ import 'package:zip_broadcast/src/models/broadcast_session_state.dart';
 import 'package:zip_broadcast/src/models/obs_connection_status.dart';
 import 'package:zip_broadcast/src/models/output_target_settings.dart';
 import 'package:zip_broadcast/src/providers/audio_input_config_notifier.dart';
+import 'package:zip_broadcast/src/providers/broadcast_engine_source_provider.dart';
 import 'package:zip_broadcast/src/providers/broadcast_providers.dart';
 import 'package:zip_broadcast/src/providers/broadcast_recording_notifier.dart';
 import 'package:zip_broadcast/src/providers/obs_connection_notifier.dart';
@@ -17,6 +18,7 @@ import 'package:zip_broadcast/src/widgets/audio_level_row.dart';
 import 'package:zip_broadcast/src/widgets/pop_out_controls.dart';
 import 'package:zip_broadcast/src/widgets/pop_out_scope.dart';
 import 'package:zip_broadcast/src/widgets/status_pill.dart';
+import 'package:zip_broadcast/src/widgets/zb_engine_section.dart';
 import 'package:zip_broadcast/src/widgets/zb_recording_controls_bar.dart';
 import 'package:zip_core/zip_core.dart';
 
@@ -57,7 +59,9 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
     await notifier.start();
     if (!mounted) return;
     final state = ref.read(broadcastRecordingNotifierProvider);
-    if (state is BroadcastIdleState && state.lastError != null) {
+    if (state is BroadcastIdleState &&
+        state.lastError != null &&
+        !_sectionExplains()) {
       final l10n = ZipBroadcastLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -67,18 +71,28 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
     }
   }
 
+  /// Whether [ZbEngineSection] already says why the start did not happen.
+  bool _sectionExplains() =>
+      ref.read(localSpeechEngineProvider) &&
+      zbStartNeedsAction(
+        ref.read(sessionEngineStatusNotifierProvider).selection,
+      );
+
   @override
   Widget build(BuildContext context) {
     final sessionState = ref.watch(broadcastRecordingNotifierProvider);
     final entriesAsync = ref.watch(onScreenCaptionTargetProvider);
     final settings = ref.watch(displaySettingsProvider);
     final displayNotifier = ref.read(displaySettingsProvider.notifier);
-    final recordingNotifier =
-        ref.read(broadcastRecordingNotifierProvider.notifier);
+    final recordingNotifier = ref.read(
+      broadcastRecordingNotifierProvider.notifier,
+    );
     final obsStatus = ref.watch(obsConnectionNotifierProvider);
     final outputSettings = ref.watch(outputTargetSettingsNotifierProvider);
     final savingTranscripts = ref.watch(transcriptSavingActiveProvider);
-    final hasAudioInputs = ref.watch(audioInputConfigNotifierProvider).isNotEmpty;
+    final hasAudioInputs = ref
+        .watch(audioInputConfigNotifierProvider)
+        .isNotEmpty;
 
     ref.listen<BroadcastSessionState>(
       broadcastRecordingNotifierProvider,
@@ -96,7 +110,9 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
           } else {
             context.go('/');
           }
-        } else if (next is BroadcastIdleState && next.lastError != null) {
+        } else if (next is BroadcastIdleState &&
+            next.lastError != null &&
+            !_sectionExplains()) {
           final l10n = ZipBroadcastLocalizations.of(context)!;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -123,6 +139,10 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
                 outputSettings: outputSettings,
               ),
               AudioLevelRow(visible: !isPaused),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: ZbEngineSection(),
+              ),
               // UX-PIP-05 as v1 ships it: while popped out the captions are in
               // the pop-out, so the hint and the return action take the
               // caption surface's place in the main window. They go with the

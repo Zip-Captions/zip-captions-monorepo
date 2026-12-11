@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unit 15 (BR4.8): the same exclusion for Android 11 and earlier. -->
+<full-backup-content>
+    <exclude domain="file" path="speech_models/"/>
+</full-backup-content>

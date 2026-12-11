@@ -12,7 +12,7 @@ part 'audio_input_config.g.dart';
 abstract class AudioInputConfig with _$AudioInputConfig {
   /// Creates an [AudioInputConfig] instance.
   const factory AudioInputConfig({
-    /// Platform device identifier, used as the STT sourceId.
+    /// Identifies this input; used as the STT sourceId.
     required String deviceId,
 
     /// Human-readable device name from the OS.
@@ -23,6 +23,9 @@ abstract class AudioInputConfig with _$AudioInputConfig {
 
     /// Colour index (0–3) selecting from AudioInputVisualStyle.
     @Default(0) int colorIndex,
+
+    /// The microphone to open; `null` is the system default (BR6.3).
+    String? captureDeviceId,
   }) = _AudioInputConfig;
 
   /// Deserialises from a JSON map.

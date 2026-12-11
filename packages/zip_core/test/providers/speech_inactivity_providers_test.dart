@@ -4,6 +4,8 @@ import 'package:zip_core/src/constants/speech_inactivity.dart';
 import 'package:zip_core/src/providers/session_stop_reason_provider.dart';
 import 'package:zip_core/src/providers/speech_inactivity_timeout_provider.dart';
 
+import '../helpers/fake_preferences.dart';
+
 /// Unit 10 Amendment 05: BR-U10-52 (the setting) and the stop-reason provider
 /// behind BR-U10-53.
 void main() {
@@ -12,8 +14,10 @@ void main() {
       expect(defaultSpeechInactivityTimeout, const Duration(minutes: 5));
     });
 
-    test('the provider returns the constant', () {
-      final container = ProviderContainer();
+    test('with nothing stored the setting gives the same default', () {
+      final container = ProviderContainer(
+        overrides: [emptyPreferencesOverride],
+      );
       addTearDown(container.dispose);
 
       expect(

@@ -39,6 +39,7 @@ import 'package:zip_core/src/stt/stt_engine.dart';
 import 'package:zip_core/src/stt/stt_error_source.dart';
 
 import '../helpers/fake_on_device_checker.dart';
+import '../helpers/fake_preferences.dart';
 import '../helpers/fake_segmented_recognizer_bridge.dart';
 import '../helpers/fake_speech_to_text.dart';
 import '../helpers/mock_permission_handler.dart';
@@ -296,6 +297,7 @@ _Harness _build(
   final captionBus = CaptionBus();
   final container = ProviderContainer(
     overrides: [
+      emptyPreferencesOverride,
       captionBusProvider.overrideWithValue(captionBus),
       sttSessionManagerProvider.overrideWithValue(manager),
       wakeLockServiceProvider.overrideWithValue(wakeLock),

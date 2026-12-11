@@ -89,6 +89,8 @@ dependencies {
 val allowedReleasePermissions =
     setOf(
         "android.permission.RECORD_AUDIO",
+        // Unit 15: the model download and joining a broadcast.
+        "android.permission.INTERNET",
         "android.permission.USE_BIOMETRIC",
         "android.permission.USE_FINGERPRINT",
         "android.permission.MODIFY_AUDIO_SETTINGS",

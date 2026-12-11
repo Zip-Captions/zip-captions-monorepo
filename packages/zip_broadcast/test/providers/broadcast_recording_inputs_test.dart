@@ -1,0 +1,313 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:zip_broadcast/src/models/audio_input_config.dart';
+import 'package:zip_broadcast/src/models/broadcast_session_state.dart';
+import 'package:zip_broadcast/src/providers/audio_input_config_notifier.dart';
+import 'package:zip_broadcast/src/providers/broadcast_engine_source_provider.dart';
+import 'package:zip_broadcast/src/providers/broadcast_recording_notifier.dart';
+import 'package:zip_core/zip_core.dart'
+    hide AudioInputConfig, AudioInputVisualStyle;
+
+import '../helpers/fake_services.dart';
+import '../helpers/mock_caption_bus.dart';
+import '../helpers/mock_stt_engine.dart';
+
+class _Engine extends MockSttEngine
+    implements SttErrorSource, SttSessionEventSource {
+  void Function(SttEngineError)? errors;
+  void Function(SttSessionEvent)? events;
+  bool disposed = false;
+
+  @override
+  void setErrorListener(void Function(SttEngineError error)? listener) =>
+      errors = listener;
+
+  @override
+  void setSessionEventListener(
+    void Function(SttSessionEvent event)? listener,
+  ) => events = listener;
+
+  @override
+  void dispose() {
+    disposed = true;
+    super.dispose();
+  }
+
+  void fail() => errors!(
+    const SttEngineError(SttEngineErrorKind.recognizerUnavailable),
+  );
+}
+
+const _local = SelectionResult(
+  outcome: SelectionOutcome.useLocal,
+  reason: ReasonKind.fitsAndCoversLanguage,
+  modelId: 'local',
+);
+
+/// Makes a new [_Engine] per call and remembers them by input.
+class _Source implements InputEngineSource {
+  final Map<String, List<_Engine>> engines = {};
+  final Set<String> failingInit = {};
+  final List<String> failedModels = [];
+  final Map<String, String?> opened = {};
+  SelectionResult selection = _local;
+  SelectionResult? afterFailure;
+  bool blocked = false;
+
+  _Engine last(String input) => engines[input]!.last;
+
+  InputEnginePlan _plan(SelectionResult selection) => InputEnginePlan(
+    selection,
+    blocked
+        ? null
+        : ({required inputId, captureDeviceId}) {
+            opened[inputId] = captureDeviceId;
+            final engine = _Engine()
+              ..shouldFailInit = failingInit.contains(inputId);
+            (engines[inputId] ??= []).add(engine);
+            return engine;
+          },
+    displayName: 'Local model',
+  );
+
+  @override
+  Future<InputEnginePlan> planInputs(String localeId) async => _plan(selection);
+
+  @override
+  Future<InputEnginePlan> planInputsAfterFailure(
+    String localeId,
+    String modelId,
+  ) async {
+    failedModels.add(modelId);
+    failingInit.clear();
+    return _plan(afterFailure ?? selection);
+  }
+}
+
+class _Inputs extends AudioInputConfigNotifier {
+  _Inputs(this.ids);
+  final List<String> ids;
+
+  @override
+  List<AudioInputConfig> build() => [
+    for (final id in ids)
+      AudioInputConfig(
+        deviceId: id,
+        name: id,
+        captureDeviceId: id == 'b' ? 'usb-1' : null,
+      ),
+  ];
+}
+
+void main() {
+  late _Source source;
+  late MockCaptionBus bus;
+
+  setUp(() {
+    source = _Source();
+    bus = MockCaptionBus();
+  });
+
+  ProviderContainer containerWith({
+    List<String> inputs = const ['a', 'b'],
+    int limit = 4,
+  }) {
+    final container = ProviderContainer(
+      overrides: [
+        captionBusProvider.overrideWithValue(bus),
+        wakeLockServiceProvider.overrideWithValue(FakeWakeLockService()),
+        resolvedLocaleIdProvider.overrideWithValue('en-US'),
+        audioInputConfigNotifierProvider.overrideWith(() => _Inputs(inputs)),
+        broadcastEngineSourceProvider.overrideWithValue(source),
+        broadcastInputLimitProvider.overrideWithValue(limit),
+      ],
+    );
+    addTearDown(container.dispose);
+    return container;
+  }
+
+  Future<ProviderContainer> started({
+    List<String> inputs = const ['a', 'b'],
+  }) async {
+    final container = containerWith(inputs: inputs);
+    await container.read(broadcastRecordingNotifierProvider.notifier).start();
+    return container;
+  }
+
+  BroadcastRecordingNotifier notifierOf(ProviderContainer c) =>
+      c.read(broadcastRecordingNotifierProvider.notifier);
+
+  Map<String, EngineSessionState> inputsOf(ProviderContainer c) =>
+      switch (c.read(broadcastRecordingNotifierProvider)) {
+        BroadcastActiveState(:final perEngineStates) => perEngineStates,
+        BroadcastPausedState(:final perEngineStates) => perEngineStates,
+        _ => fail('no session'),
+      };
+
+  void say(_Engine engine) => engine.emit(
+    SttResult(
+      text: 'words',
+      isFinal: true,
+      confidence: 1,
+      timestamp: DateTime.utc(2026),
+      sourceId: 'raw',
+    ),
+  );
+
+  List<String> heard() => [
+    for (final e in bus.published.whereType<SttResultEvent>())
+      e.result.sourceId,
+  ];
+
+  test('BR12.2: an input that fails stops, and the others caption', () async {
+    final container = await started();
+    final failed = source.last('a')..fail();
+    await pumpEventQueue();
+
+    expect(
+      container.read(broadcastRecordingNotifierProvider),
+      isA<BroadcastActiveState>(),
+    );
+    expect(inputsOf(container)['a'], isA<EngineErrorState>());
+    expect(failed.disposed, isTrue);
+    say(failed);
+    say(source.last('b'));
+    expect(heard(), ['b']);
+  });
+
+  test('BR12.3: losing every input pauses with inputLost', () async {
+    final container = await started();
+
+    source.last('a').fail();
+    source.last('b').fail();
+    await pumpEventQueue();
+
+    final state = container.read(broadcastRecordingNotifierProvider);
+    expect(state, isA<BroadcastPausedState>());
+    expect(
+      (state as BroadcastPausedState).reason,
+      BroadcastPauseReason.inputLost,
+    );
+    expect(
+      bus.published.whereType<SessionStateEvent>().last.state,
+      isA<PausedState>(),
+    );
+  });
+
+  test('retry reopens one input with a new engine', () async {
+    final container = await started();
+    source.last('a').fail();
+    await pumpEventQueue();
+
+    await notifierOf(container).retryInput('a');
+
+    expect(source.engines['a'], hasLength(2));
+    expect(inputsOf(container)['a'], isA<EngineActiveState>());
+    say(source.last('a'));
+    expect(heard(), ['a']);
+  });
+
+  test('retry after every input was lost resumes the session', () async {
+    final container = await started();
+    source.last('a').fail();
+    source.last('b').fail();
+    await pumpEventQueue();
+
+    await notifierOf(container).retryInput('b');
+
+    expect(
+      container.read(broadcastRecordingNotifierProvider),
+      isA<BroadcastActiveState>(),
+    );
+    expect(inputsOf(container)['a'], isA<EngineErrorState>());
+  });
+
+  test('resuming the session reopens the errored inputs', () async {
+    final container = await started();
+    source.last('a').fail();
+    source.last('b').fail();
+    await pumpEventQueue();
+
+    await notifierOf(container).resume();
+
+    expect(
+      inputsOf(container).values,
+      everyElement(isA<EngineActiveState>()),
+    );
+  });
+
+  test('BR12.2: nothing reopens by itself', () async {
+    await started();
+    source.last('a').fail();
+    await pumpEventQueue();
+
+    expect(source.engines['a'], hasLength(1));
+  });
+
+  test('inputs over the limit show an error', () async {
+    final container = containerWith(limit: 1);
+    await notifierOf(container).start();
+
+    expect(inputsOf(container)['a'], isA<EngineActiveState>());
+    expect(inputsOf(container)['b'], isA<EngineErrorState>());
+    expect(source.engines.keys, ['a']);
+  });
+
+  test('a blocked start stays idle and says why', () async {
+    const waiting = SelectionResult(
+      outcome: SelectionOutcome.needsDownload,
+      reason: ReasonKind.waitingForModel,
+      modelId: 'local',
+    );
+    source
+      ..blocked = true
+      ..selection = waiting;
+    final container = containerWith();
+
+    await notifierOf(container).start();
+
+    final state = container.read(broadcastRecordingNotifierProvider);
+    expect((state as BroadcastIdleState).lastError, isNotNull);
+    expect(
+      container.read(sessionEngineStatusNotifierProvider).selection?.reason,
+      ReasonKind.waitingForModel,
+    );
+  });
+
+  test('BR1.6: a model that fails to load is planned around once', () async {
+    source.failingInit.addAll(['a', 'b']);
+
+    final container = await started();
+
+    expect(source.failedModels, ['local']);
+    expect(
+      inputsOf(container).values,
+      everyElement(isA<EngineActiveState>()),
+    );
+  });
+
+  test('BR11.5: behind is shown until caught up', () async {
+    final container = await started();
+    bool behind() => container.read(sessionEngineStatusNotifierProvider).behind;
+
+    source.last('a').events!(SttSessionEvent.behind);
+    expect(behind(), isTrue);
+    source.last('a').events!(SttSessionEvent.caughtUp);
+    expect(behind(), isFalse);
+  });
+
+  test('D5: each input opens its own device, or the system default', () async {
+    await started();
+
+    expect(source.opened, {'a': null, 'b': 'usb-1'});
+  });
+
+  test('the engine in use is recorded', () async {
+    final container = await started();
+
+    expect(
+      container.read(sessionEngineStatusNotifierProvider).engineName,
+      'Local model',
+    );
+  });
+}

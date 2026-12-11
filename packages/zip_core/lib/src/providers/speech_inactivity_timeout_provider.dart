@@ -1,12 +1,13 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:zip_core/src/constants/speech_inactivity.dart';
+import 'package:zip_core/src/local_stt/silence/silence_policy_provider.dart';
 
 part 'speech_inactivity_timeout_provider.g.dart';
 
-/// The inactivity timeout in force (BR-U10-52).
+/// The inactivity timeout in force (BR-U10-52, BR8.1), or `null` when the
+/// silence rule is off.
 ///
-/// Returns [defaultSpeechInactivityTimeout]. A future user setting overrides
-/// this provider; the recording notifier and the notice read it and nothing
-/// else.
+/// It follows the silence setting. The recording notifier and the notice read
+/// it and nothing else.
 @Riverpod(keepAlive: true)
-Duration speechInactivityTimeout(Ref ref) => defaultSpeechInactivityTimeout;
+Duration? speechInactivityTimeout(Ref ref) =>
+    ref.watch(silencePolicyNotifierProvider).timeout;

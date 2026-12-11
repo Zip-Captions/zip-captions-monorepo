@@ -19,6 +19,7 @@ import 'package:zip_core/zip_core.dart' hide Failed;
 import '../../test/helpers/mock_obs_websocket_target.dart';
 import '../../test/helpers/mock_stt_engine.dart';
 import 'fakes.dart';
+import 'local_model.dart';
 import 'wait.dart';
 
 /// A logical width above the shell's breakpoint: navigation rail.
@@ -58,11 +59,12 @@ class _FixedWindow extends StatelessWidget {
 
 /// Everything outside the app, faked, for one test.
 class TestWorld {
-  TestWorld._(this.prefs, this.browserSourcePort, this.auth);
+  TestWorld._(this.prefs, this.browserSourcePort, this.auth, this.localModel);
 
   static Future<TestWorld> create({
     bool signedIn = true,
     Map<String, Object> settings = const {},
+    LocalModelWorld? localModel,
   }) async {
     GoogleFonts.config.allowRuntimeFetching = false;
     final port = await freePort();
@@ -75,6 +77,7 @@ class TestWorld {
       await SharedPreferences.getInstance(),
       port,
       FakeAuthService(signedIn: signedIn),
+      localModel,
     );
     addTearDown(world.transcripts.dispose);
     return world;
@@ -83,6 +86,10 @@ class TestWorld {
   final SharedPreferences prefs;
   final int browserSourcePort;
   final FakeAuthService auth;
+
+  /// The local speech engine, for the flows that use it. Without it, engines
+  /// are the scripted ones.
+  final LocalModelWorld? localModel;
 
   final transcripts = TranscriptRepository(
     TranscriptDatabase(NativeDatabase.memory()),
@@ -128,6 +135,9 @@ class TestWorld {
           captioningStarterProvider.overrideWith(
             BroadcastCaptioningStarter.new,
           ),
+          silenceDefaultsProvider.overrideWithValue(
+            const SilencePolicy(enabled: false, action: SilenceAction.pause),
+          ),
           transcriptRepositoryProvider.overrideWith((ref) async => transcripts),
           wakeLockServiceProvider.overrideWithValue(wakeLock),
           sttEngineFactoryProvider.overrideWith((ref, id) {
@@ -155,6 +165,7 @@ class TestWorld {
           displayListProvider.overrideWith(
             (ref) => Stream.value(testDisplays),
           ),
+          ...?localModel?.overrides,
         ],
         child: const ZipBroadcastApp(),
         ),
