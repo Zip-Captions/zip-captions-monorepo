@@ -98,9 +98,23 @@ class _ZbEngineSectionState extends ConsumerState<ZbEngineSection> {
 
   /// Offers the download, then starts captioning once the model is installed,
   /// even if the dialog was closed while it ran (BR4.11).
-  Future<void> _download(String? modelId) async {
+  Future<void> _download(
+    String? modelId, {
+    bool startIfInstalled = false,
+  }) async {
     final model = await _model(modelId);
     if (model == null || !mounted) return;
+    final already = await ref
+        .read(modelDownloadControllerProvider.notifier)
+        .isInstalled(model);
+    if (!mounted) return;
+    // Installed since the start that asked for it, for example from Settings.
+    if (already) {
+      if (startIfInstalled) {
+        await ref.read(broadcastRecordingNotifierProvider.notifier).start();
+      }
+      return;
+    }
     final controller = ref.read(modelDownloadControllerProvider.notifier);
     final pending = ref.read(pendingStartProvider.notifier);
     final start = ref.read(broadcastRecordingNotifierProvider.notifier).start;
@@ -141,7 +155,7 @@ class _ZbEngineSectionState extends ConsumerState<ZbEngineSection> {
         await notifier.start();
       case RecoveryAction.downloadModel:
       case RecoveryAction.downloadAgain:
-        await _download(selection.modelId);
+        await _download(selection.modelId, startIfInstalled: true);
       case RecoveryAction.checkModel:
       case RecoveryAction.openEngineSettings:
       case RecoveryAction.changeLanguage:

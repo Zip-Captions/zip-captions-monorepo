@@ -57,6 +57,11 @@ class _Downloads extends ModelDownloadController {
   @override
   Future<ModelEntry?> modelToOffer(String localeId) async => model;
 
+  bool alreadyInstalled = false;
+
+  @override
+  Future<bool> isInstalled(ModelEntry model) async => alreadyInstalled;
+
   @override
   Future<bool> download(ModelEntry model) {
     state = {
@@ -248,6 +253,15 @@ void main() {
     downloads.installed.complete(true);
     await tester.pumpAndSettle();
     expect(recording.starts, 1);
+  });
+
+  testWidgets('an installed model is not offered again', (tester) async {
+    downloads.alreadyInstalled = true;
+
+    await pump(tester, status: _waiting);
+
+    expect(find.byKey(const Key('model-offer-download')), findsNothing);
+    expect(recording.starts, 0);
   });
 
   testWidgets('BR1.4: Not now leaves captioning waiting', (tester) async {

@@ -118,7 +118,12 @@ class ModelDownloader {
         await _discard(response);
         final location = response.location;
         if (location == null || ++redirects > _maxRedirects) break;
-        target = target.resolve(location);
+        try {
+          target = target.resolve(location);
+        } on FormatException {
+          // It would carry the address (BR5.5).
+          break;
+        }
         continue;
       }
       if (status == 416 && !rangeRetried) {

@@ -55,7 +55,12 @@ class RecordPcmCaptureService implements PcmCaptureService {
         }
         device = matches.first;
       }
-      final capture = _RecordCapture(recorder);
+      // Where several inputs are open, losing one is that input's failure
+      // (BR12.2); on a phone it interrupts the session (BR6.4).
+      final capture = _RecordCapture(
+        recorder,
+        routeLossIsFailure: canOpenSeveralInputs,
+      );
       // Platform processing stays off (BR6.5), as it is by default.
       final audio = await recorder.startStream(
         RecordConfig(
@@ -63,6 +68,9 @@ class RecordPcmCaptureService implements PcmCaptureService {
           sampleRate: localSampleRate,
           numChannels: 1,
           device: device,
+          audioRouteChange: canOpenSeveralInputs
+              ? AudioRouteChangeMode.stop
+              : AudioRouteChangeMode.pause,
         ),
       );
       capture.listen(audio);
@@ -79,9 +87,10 @@ class RecordPcmCaptureService implements PcmCaptureService {
 }
 
 class _RecordCapture implements PcmCapture {
-  _RecordCapture(this._recorder);
+  _RecordCapture(this._recorder, {required this.routeLossIsFailure});
 
   final AudioRecorder _recorder;
+  final bool routeLossIsFailure;
   final StreamController<CaptureEvent> _events = StreamController();
   final List<StreamSubscription<Object?>> _subscriptions = [];
   bool _over = false;
@@ -107,6 +116,8 @@ class _RecordCapture implements PcmCapture {
         switch (stop.reason) {
           case RecordStopReason.stop:
             break;
+          case RecordStopReason.routeChange when routeLossIsFailure:
+            _end(const CaptureFailed(CaptureFailureKind.deviceUnavailable));
           case RecordStopReason.routeChange || RecordStopReason.interruption:
             _end(const CaptureInterrupted());
           case RecordStopReason.error:

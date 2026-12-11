@@ -132,6 +132,30 @@ void main() {
     expect(events.single, isA<CaptureInterrupted>());
   });
 
+  test('BR12.2: with several inputs, a lost device fails that one', () async {
+    final capture = await service().open();
+    expect(started().audioRouteChange, AudioRouteChangeMode.stop);
+
+    final events = await collect(capture, () {
+      stops.add(const RecordStop(reason: RecordStopReason.routeChange));
+    });
+
+    expect(
+      (events.single as CaptureFailed).kind,
+      CaptureFailureKind.deviceUnavailable,
+    );
+  });
+
+  test('BR6.4: on a phone, a lost device is an interruption', () async {
+    final capture = await service(desktop: false).open();
+
+    final events = await collect(capture, () {
+      stops.add(const RecordStop(reason: RecordStopReason.routeChange));
+    });
+
+    expect(events.single, isA<CaptureInterrupted>());
+  });
+
   test('BR6.4: revoked permission mid-capture is a failure', () async {
     final capture = await service().open();
 

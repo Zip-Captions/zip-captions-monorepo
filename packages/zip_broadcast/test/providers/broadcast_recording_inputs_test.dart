@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zip_broadcast/src/models/audio_input_config.dart';
@@ -17,6 +19,29 @@ class _Engine extends MockSttEngine
   void Function(SttEngineError)? errors;
   void Function(SttSessionEvent)? events;
   bool disposed = false;
+
+  /// Holds [initialize] open, as a model that is still loading does.
+  Completer<void>? loading;
+  bool interruptOnStart = false;
+
+  @override
+  Future<bool> initialize() async {
+    await loading?.future;
+    return super.initialize();
+  }
+
+  @override
+  Future<bool> startListening({
+    required String localeId,
+    required void Function(SttResult result) onResult,
+  }) async {
+    final started = await super.startListening(
+      localeId: localeId,
+      onResult: onResult,
+    );
+    if (interruptOnStart) events!(SttSessionEvent.interrupted);
+    return started;
+  }
 
   @override
   void setErrorListener(void Function(SttEngineError error)? listener) =>
@@ -54,6 +79,11 @@ class _Source implements InputEngineSource {
   SelectionResult? afterFailure;
   bool blocked = false;
 
+  /// Applied to every engine made from now on.
+  Completer<void>? loading;
+  bool failStart = false;
+  bool interruptOnStart = false;
+
   _Engine last(String input) => engines[input]!.last;
 
   InputEnginePlan _plan(SelectionResult selection) => InputEnginePlan(
@@ -63,7 +93,10 @@ class _Source implements InputEngineSource {
         : ({required inputId, captureDeviceId}) {
             opened[inputId] = captureDeviceId;
             final engine = _Engine()
-              ..shouldFailInit = failingInit.contains(inputId);
+              ..shouldFailInit = failingInit.contains(inputId)
+              ..shouldFailStart = failStart
+              ..loading = loading
+              ..interruptOnStart = interruptOnStart;
             (engines[inputId] ??= []).add(engine);
             return engine;
           },
@@ -283,6 +316,78 @@ void main() {
     expect(
       inputsOf(container).values,
       everyElement(isA<EngineActiveState>()),
+    );
+  });
+
+  test('a microphone that will not open is not planned around', () async {
+    source.failStart = true;
+    final container = containerWith();
+
+    await notifierOf(container).start();
+
+    expect(source.failedModels, isEmpty);
+    expect(
+      container.read(broadcastRecordingNotifierProvider),
+      isA<BroadcastIdleState>(),
+    );
+  });
+
+  test('Stop while a retry loads the model opens no microphone', () async {
+    final container = await started();
+    source.last('a').fail();
+    source.last('b').fail();
+    await pumpEventQueue();
+    source.loading = Completer();
+
+    final retry = notifierOf(container).retryInput('a');
+    await pumpEventQueue();
+    await notifierOf(container).stop();
+    source.loading!.complete();
+    await retry;
+
+    expect(source.last('a').startCount, 0);
+    expect(source.last('a').disposed, isTrue);
+    expect(
+      container.read(broadcastRecordingNotifierProvider),
+      isA<BroadcastStoppedState>(),
+    );
+  });
+
+  test('Stop during Resume leaves the session stopped', () async {
+    final container = await started();
+    source.last('a').fail();
+    source.last('b').fail();
+    await pumpEventQueue();
+    source.loading = Completer();
+
+    final resume = notifierOf(container).resume();
+    // A second tap does nothing while the first is running.
+    await notifierOf(container).resume();
+    await pumpEventQueue();
+    expect(source.engines['a'], hasLength(2));
+    await notifierOf(container).stop();
+    source.loading!.complete();
+    await resume;
+
+    expect(
+      container.read(broadcastRecordingNotifierProvider),
+      isA<BroadcastStoppedState>(),
+    );
+    expect(source.engines['b'], hasLength(1));
+  });
+
+  test('an interruption while starting pauses the session', () async {
+    source.interruptOnStart = true;
+
+    final container = await started();
+
+    expect(
+      container.read(broadcastRecordingNotifierProvider),
+      isA<BroadcastPausedState>(),
+    );
+    expect(
+      container.read(sessionEngineStatusNotifierProvider).interrupted,
+      isTrue,
     );
   });
 

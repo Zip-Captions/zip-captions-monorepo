@@ -136,7 +136,18 @@ class SettingsScreen extends ConsumerWidget {
             SpeechEngineSettings(
               localeId: ref.watch(resolvedLocaleIdProvider),
               copy: speechEngineCopy(strings),
-              onDownload: (model) => offerSpeechModel(context, ref, model),
+              onDownload: (model) => offerSpeechModel(
+                context,
+                ref,
+                model,
+                // A running session keeps its hold on the screen.
+                sessionActive: switch (ref.read(
+                  recordingStateNotifierProvider,
+                )) {
+                  IdleState() || StoppedState() => false,
+                  _ => true,
+                },
+              ),
             ),
           ],
           const _SectionHeader('Accessibility'),

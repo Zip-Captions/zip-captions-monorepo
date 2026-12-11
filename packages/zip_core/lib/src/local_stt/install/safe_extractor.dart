@@ -73,6 +73,8 @@ List<ExtractedFile> extractModelArchive({
       // Headers and padding on top of the content.
       maxBytes + (_maxEntries + 2) * _headerSize * 2,
     );
+    // The tar replaces the archive, so the three are never all on disk.
+    File(archivePath).deleteSync();
     return _unpack(tarPath, outputPath, maxBytes);
   } on FileSystemException catch (error) {
     if (isDiskFull(error)) {

@@ -80,6 +80,20 @@ void main() {
     );
   }
 
+  test('disposed while loading, it keeps no recogniser', () async {
+    final loading = engine.initialize();
+    engine.dispose();
+
+    expect(await loading, isFalse);
+    await pumpEventQueue();
+    expect(client.released, client.acquired);
+    expect(
+      await engine.startListening(localeId: 'en-US', onResult: results.add),
+      isFalse,
+    );
+    expect(capture.opened, isEmpty);
+  });
+
   test('it is identified by its model and works offline', () {
     expect(engine.engineId, 'model');
     expect(engine.displayName, 'Test model');

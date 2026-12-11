@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zip_broadcast/src/l10n/zip_broadcast_localizations.dart';
+import 'package:zip_broadcast/src/models/broadcast_session_state.dart';
 import 'package:zip_broadcast/src/models/obs_connection_status.dart';
 import 'package:zip_broadcast/src/providers/broadcast_engine_source_provider.dart';
 import 'package:zip_broadcast/src/providers/broadcast_providers.dart';
+import 'package:zip_broadcast/src/providers/broadcast_recording_notifier.dart';
 import 'package:zip_broadcast/src/providers/obs_connection_notifier.dart';
 import 'package:zip_broadcast/src/providers/settings_notifier.dart';
 import 'package:zip_broadcast/src/screens/account_section.dart';
@@ -521,7 +523,17 @@ class _SpeechEngineDetail extends ConsumerWidget {
         SpeechEngineSettings(
           localeId: ref.watch(resolvedLocaleIdProvider),
           copy: zbSpeechEngineCopy(l10n),
-          onDownload: (model) => zbOfferSpeechModel(context, model),
+          onDownload: (model) => zbOfferSpeechModel(
+            context,
+            model,
+            // A running session keeps its hold on the screen.
+            sessionActive: switch (ref.read(
+              broadcastRecordingNotifierProvider,
+            )) {
+              BroadcastActiveState() || BroadcastPausedState() => true,
+              _ => false,
+            },
+          ),
         ),
       ],
     );

@@ -33,7 +33,17 @@ typedef DownloadTransport =
 /// A [DownloadTransport] over `dio`.
 class DioDownloadTransport {
   /// Creates a [DioDownloadTransport].
-  DioDownloadTransport([Dio? dio]) : _dio = dio ?? Dio();
+  DioDownloadTransport([Dio? dio])
+    : _dio =
+          dio ??
+          // A silent network ends the request, so that a cancel or a retry
+          // is not left waiting on it.
+          Dio(
+            BaseOptions(
+              connectTimeout: const Duration(seconds: 30),
+              receiveTimeout: const Duration(seconds: 30),
+            ),
+          );
 
   final Dio _dio;
 

@@ -74,6 +74,9 @@ class LocalSttEngine
   int _generation = 0;
   bool _paused = false;
 
+  /// Set once; a disposed engine takes no recogniser and opens no microphone.
+  bool _disposed = false;
+
   @override
   String get engineId => _model.modelId;
 
@@ -100,12 +103,21 @@ class LocalSttEngine
 
   @override
   Future<bool> initialize() async {
+    if (_disposed) return false;
+    if (_handle != null) return true;
+    final RecogniserHandle handle;
     try {
-      _handle ??= await _client.acquire(_files);
-      return true;
+      handle = await _client.acquire(_files);
     } on RecogniserLoadException {
       return false;
     }
+    // Disposed while the model was loading, or another call got there first.
+    if (_disposed || _handle != null) {
+      await handle.release();
+    } else {
+      _handle = handle;
+    }
+    return !_disposed;
   }
 
   @override
@@ -163,6 +175,7 @@ class LocalSttEngine
 
   @override
   void dispose() {
+    _disposed = true;
     _onResult = null;
     _onError = null;
     _onEvent = null;

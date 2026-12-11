@@ -46,6 +46,15 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
   WakeLockService? _wakeLockService;
   bool _starting = false;
 
+  /// Bumped by every stop, so that work still awaiting gives up.
+  int _epoch = 0;
+
+  /// The epoch of the resume in progress, if any.
+  int? _resumingEpoch;
+
+  /// An interruption that arrived before the session was captioning.
+  bool _interruptedWhileOpening = false;
+
   /// Non-null while a captioning session is counting silence (BR8.3).
   Timer? _silenceTimer;
 
@@ -109,6 +118,7 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
       _localeId = ref.read(resolvedLocaleIdProvider);
       final sessionId = _uuid.v4();
       _inputs.clear();
+      _interruptedWhileOpening = false;
       ref.read(sessionEngineStatusNotifierProvider.notifier).clear();
 
       await recheckDeviceSecurity(ref);
@@ -118,12 +128,17 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
       await _startInputs(configs, plan);
 
       // BR1.6: a local model that no input could start is planned around, for
-      // this start only.
+      // this start only. A microphone that would not open is not the model's
+      // failure.
       final modelId = plan.selection.modelId;
       if (plan.create != null &&
           plan.selection.outcome == SelectionOutcome.useLocal &&
           modelId != null &&
-          _engines.isEmpty) {
+          _engines.isEmpty &&
+          _inputs.values.any(
+            (input) =>
+                input is EngineErrorState && input.message == _initFailed,
+          )) {
         plan = await source.planInputsAfterFailure(_localeId, modelId);
         _inputs.clear();
         await _startInputs(configs, plan);
@@ -147,6 +162,7 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
       _publish(RecordingState.recording(sessionId: sessionId));
       _armSilenceTimer();
       await _wakeLockService!.acquire();
+      await _pauseIfInterrupted();
     } finally {
       _starting = false;
     }
@@ -170,11 +186,21 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
   /// Transitions paused to active, reopening errored inputs (BR12.2).
   Future<void> resume() async {
     final current = state;
-    if (current is! BroadcastPausedState) return;
+    final epoch = _epoch;
+    if (current is! BroadcastPausedState || _resumingEpoch == epoch) return;
+    _resumingEpoch = epoch;
+    try {
+      await _resume(current, epoch);
+    } finally {
+      if (_resumingEpoch == epoch) _resumingEpoch = null;
+    }
+  }
 
+  Future<void> _resume(BroadcastPausedState current, int epoch) async {
+    _interruptedWhileOpening = false;
     await recheckDeviceSecurity(ref);
     // Stopped or resumed while the device was being checked.
-    if (state != current) return;
+    if (state != current || epoch != _epoch) return;
 
     final configs = {
       for (final c in ref.read(audioInputConfigNotifierProvider)) c.deviceId: c,
@@ -187,6 +213,8 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
     }
 
     for (final id in List.of(_inputs.keys)) {
+      // Stopped while an earlier input was opening.
+      if (epoch != _epoch) return;
       final config = configs[id]!;
       if (_inputs[id] is EngineErrorState) {
         await _reopen(config);
@@ -194,9 +222,12 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
       }
       final engine = _engines[id];
       if (engine == null) continue;
-      if (await engine.resume()) {
-        _apply(id, InputEvent.sessionResumed);
-      } else if (await _listen(engine, config)) {
+      var resumed = await engine.resume();
+      if (!resumed && epoch == _epoch) {
+        resumed = await _listen(engine, config);
+      }
+      if (epoch != _epoch) return;
+      if (resumed) {
         _apply(id, InputEvent.sessionResumed);
       } else {
         _drop(id);
@@ -204,6 +235,7 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
       }
     }
 
+    if (epoch != _epoch) return;
     if (_engines.isEmpty) {
       await _enterPaused(current.sessionId, BroadcastPauseReason.inputLost);
       return;
@@ -232,7 +264,9 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
         .where((c) => c.deviceId == inputId);
     if (configs.isEmpty) return;
 
+    final epoch = _epoch;
     await _reopen(configs.first);
+    if (epoch != _epoch) return;
 
     final now = state;
     if (now is BroadcastActiveState) {
@@ -256,6 +290,7 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
     };
     if (sessionId == null) return;
 
+    _epoch++;
     _cancelSilenceTimer();
     for (final entry in List.of(_engines.entries)) {
       try {
@@ -335,8 +370,15 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
       );
     }
 
+    final initialised = await engine.initialize();
+    // Replaced or stopped while the model was loading: open no microphone.
+    if (!identical(_engines[id], engine)) {
+      engine.dispose();
+      return;
+    }
+
     final String? failure;
-    if (!await engine.initialize()) {
+    if (!initialised) {
       failure = _initFailed;
     } else if (!await _listen(engine, config)) {
       failure = _startFailed;
@@ -397,10 +439,23 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
       case SttSessionEvent.caughtUp:
         status.behind(value: false);
       case SttSessionEvent.interrupted:
-        if (state is! BroadcastActiveState) return;
+        // The capture has already ended, so this cannot be dropped.
+        if (state is! BroadcastActiveState) {
+          _interruptedWhileOpening = true;
+          return;
+        }
         status.interrupted(value: true);
         unawaited(pause());
     }
+  }
+
+  Future<void> _pauseIfInterrupted() async {
+    if (!_interruptedWhileOpening || state is! BroadcastActiveState) return;
+    _interruptedWhileOpening = false;
+    ref
+        .read(sessionEngineStatusNotifierProvider.notifier)
+        .interrupted(value: true);
+    await pause();
   }
 
   Future<void> _enterPaused(
@@ -430,6 +485,7 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
     _publish(RecordingState.recording(sessionId: sessionId));
     _armSilenceTimer();
     await _wakeLockService!.acquire();
+    await _pauseIfInterrupted();
   }
 
   /// Shows a change of one input without a change of the session.

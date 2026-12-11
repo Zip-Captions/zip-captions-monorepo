@@ -185,6 +185,25 @@ void main() {
     expect(container.read(modelDownloadControllerProvider), isEmpty);
   });
 
+  test('a cancel while unpacking is honoured though it installs', () async {
+    when(() => installer.cancel(any())).thenReturn(null);
+    var starts = 0;
+    final container = containerWith();
+    final pending = controllerOf(container).startAfterDownload(
+      _model,
+      () async => starts++,
+    );
+    await pumpEventQueue();
+
+    await controllerOf(container).cancel('local');
+    listener!(_at(InstallPhase.extracting));
+    await finish(_at(InstallPhase.done));
+    await pending;
+
+    expect(starts, 0);
+    expect(container.read(modelDownloadControllerProvider), isEmpty);
+  });
+
   group('BR4.11: a start waiting for the model', () {
     test('proceeds when the model is ready', () async {
       var starts = 0;

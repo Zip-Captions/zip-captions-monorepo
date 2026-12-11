@@ -5723,3 +5723,11 @@ Awaiting the owner's approval of the record.
 **Context**: Construction Phase 2, Unit 15, Code Generation Part 2
 
 ---
+
+## Unit 15: PR #82 review and fixes
+**Timestamp**: 2026-12-10T23:59:00Z
+**User Input**: "run the local code review in a sub agent. ..."; "post the review to the PR as a comment, then we need to implement fixes. the android device is being used by another session on the host, so we can leave it for now."
+**AI Response**: CodeRabbit skipped PR #82 (over 100 files), so a subagent reviewed it and the report was posted on the PR. Findings 1 to 12 fixed, with tests; finding 13 (relative imports of test helpers) left. Analyze clean; unit tests zip_core 1509 passed and 5 skipped, zip_broadcast 248, zip_captions 461. Not verified on a device. Not committed.
+**Context**: Construction Phase 2, Unit 15, Code Generation Part 2
+
+---

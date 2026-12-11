@@ -22,6 +22,9 @@ class ModelDownloadController extends _$ModelDownloadController {
   /// Bumped whenever a waiting start is replaced or cancelled.
   int _pending = 0;
 
+  /// Downloads the user cancelled and has not started again.
+  final Set<String> _cancelled = {};
+
   @override
   Map<String, InstallProgress> build() => const {};
 
@@ -45,6 +48,12 @@ class ModelDownloadController extends _$ModelDownloadController {
       return null;
     }
     return ranked.first;
+  }
+
+  /// Whether [model] is installed and complete.
+  Future<bool> isInstalled(ModelEntry model) async {
+    final installer = await ref.read(modelInstallerProvider.future);
+    return installer.stateOf(model) == InstallState.installed;
   }
 
   /// The first-run offer, which is made once (BR4.1).
@@ -72,13 +81,23 @@ class ModelDownloadController extends _$ModelDownloadController {
 
   /// Downloads and installs [model]; `true` once it is installed.
   Future<bool> download(ModelEntry model) async {
+    final modelId = model.modelId;
+    _cancelled.remove(modelId);
     final installer = await ref.read(modelInstallerProvider.future);
-    final result = await installer.install(model, onProgress: _show);
-    if (result.failure == InstallFailure.cancelled) {
-      clear(model.modelId);
-    } else {
-      _show(result);
+    final result = await installer.install(
+      model,
+      onProgress: (progress) {
+        if (!_cancelled.contains(modelId)) _show(progress);
+      },
+    );
+    // Unpacking cannot be interrupted, so a cancelled install may still
+    // finish; the caller must not act on it (BR4.11).
+    if (_cancelled.contains(modelId) ||
+        result.failure == InstallFailure.cancelled) {
+      clear(modelId);
+      return false;
     }
+    _show(result);
     return result.phase == InstallPhase.done;
   }
 
@@ -87,6 +106,8 @@ class ModelDownloadController extends _$ModelDownloadController {
 
   /// Stops a download, keeping the partial file (BR4.3).
   Future<void> cancel(String modelId) async {
+    _cancelled.add(modelId);
+    clear(modelId);
     final installer = await ref.read(modelInstallerProvider.future);
     installer.cancel(modelId);
   }

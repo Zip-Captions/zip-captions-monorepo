@@ -168,20 +168,33 @@ class ModelInstaller {
         DownloadFailure.notEnoughStorage => InstallFailure.notEnoughStorage,
         DownloadFailure.cancelled => InstallFailure.cancelled,
       });
+    } on Object {
+      // Nothing about the error is carried (BR5.5); the install must end.
+      return fail(InstallFailure.network);
     }
 
-    report(InstallPhase.verifying);
-    final digest = model.archiveSha256;
-    if (digest != null &&
-        !await matchesDigest(_store.downloadFile(modelId).path, digest)) {
-      _store.removeDownload(modelId);
-      return fail(InstallFailure.integrity);
-    }
+    // A cancel after the download keeps the archive, as one during it does.
+    if (_cancelled.contains(modelId)) return fail(InstallFailure.cancelled);
+    try {
+      report(InstallPhase.verifying);
+      final digest = model.archiveSha256;
+      if (digest != null &&
+          !await matchesDigest(_store.downloadFile(modelId).path, digest)) {
+        _store.removeDownload(modelId);
+        return fail(InstallFailure.integrity);
+      }
+      if (_cancelled.contains(modelId)) return fail(InstallFailure.cancelled);
 
-    report(InstallPhase.extracting);
-    final failure = await unpackModel(_store.root.path, model);
-    _store.removeDownload(modelId);
-    if (failure != null) return fail(failure);
+      report(InstallPhase.extracting);
+      final failure = await unpackModel(_store.root.path, model);
+      // A full disk keeps what is left, so that a retry may not fetch again.
+      if (failure != InstallFailure.notEnoughStorage) {
+        _store.removeDownload(modelId);
+      }
+      if (failure != null) return fail(failure);
+    } on Object {
+      return fail(InstallFailure.unsafeArchive);
+    }
     localSttLog(LocalSttEvent.installStep);
     return report(InstallPhase.done);
   }
