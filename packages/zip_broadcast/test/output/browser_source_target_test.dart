@@ -30,7 +30,11 @@ void main() {
   setUp(() {
     mockServer = _MockBrowserSourceServer();
     when(
-      () => mockServer.pushCaption(any(), isFinal: any(named: 'isFinal')),
+      () => mockServer.pushCaption(
+        any(),
+        isFinal: any(named: 'isFinal'),
+        sourceId: any(named: 'sourceId'),
+      ),
     ).thenReturn(null);
     when(
       () => mockServer.pushSessionState(any()),
@@ -40,13 +44,23 @@ void main() {
 
   test('final SttResultEvent → pushCaption(text, isFinal: true)', () {
     target.onCaptionEvent(_event());
-    verify(() => mockServer.pushCaption('hello', isFinal: true)).called(1);
+    verify(
+      () => mockServer.pushCaption(
+        'hello',
+        isFinal: true,
+        sourceId: 'default',
+      ),
+    ).called(1);
   });
 
   test('interim SttResultEvent → pushCaption(text, isFinal: false)', () {
     target.onCaptionEvent(_event(text: 'hel', isFinal: false));
     verify(
-      () => mockServer.pushCaption('hel', isFinal: false),
+      () => mockServer.pushCaption(
+        'hel',
+        isFinal: false,
+        sourceId: 'default',
+      ),
     ).called(1);
   });
 

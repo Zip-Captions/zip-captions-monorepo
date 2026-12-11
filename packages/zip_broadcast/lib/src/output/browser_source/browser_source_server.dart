@@ -38,7 +38,9 @@ class BrowserSourceServer {
   final _clients = <StreamController<List<int>>>[];
   int _activeClientCount = 0;
   String? _token;
-  String? _latestCaption;
+
+  /// The latest caption event of each source, for replay to new clients.
+  final _latestCaptions = <String, String>{};
 
   static const _maxClients = 5;
   static const _uuid = Uuid();
@@ -93,7 +95,7 @@ class BrowserSourceServer {
     }
     _clients.clear();
     _activeClientCount = 0;
-    _latestCaption = null;
+    _latestCaptions.clear();
     await _server?.close(force: true);
     _server = null;
     _token = null;
@@ -101,10 +103,18 @@ class BrowserSourceServer {
 
   /// Pushes a caption event to all connected SSE clients and caches it for
   /// replay to new clients.
-  void pushCaption(String text, {required bool isFinal}) {
-    final payload = json.encode({'text': text, 'isFinal': isFinal});
+  ///
+  /// Each [sourceId] has its own line on the page. Without one, the event
+  /// replaces every line, which is how the page is cleared.
+  void pushCaption(String text, {required bool isFinal, String? sourceId}) {
+    final payload = json.encode({
+      'text': text,
+      'isFinal': isFinal,
+      'sourceId': ?sourceId,
+    });
     final event = 'data: $payload\n\n';
-    _latestCaption = event;
+    if (sourceId == null) _latestCaptions.clear();
+    _latestCaptions[sourceId ?? ''] = event;
     _log.finest(
       'pushCaption: $_activeClientCount client(s); isFinal=$isFinal',
     );
@@ -155,9 +165,8 @@ class BrowserSourceServer {
     // socket before any caption arrives (SSE comment lines start with ':').
     controller.add(utf8.encode(': connected\n\n'));
 
-    // Replay last known caption to the newly connected client.
-    final latest = _latestCaption;
-    if (latest != null) {
+    // Replay the last known captions to the newly connected client.
+    for (final latest in _latestCaptions.values) {
       controller.add(utf8.encode(latest));
     }
 
@@ -234,14 +243,23 @@ class BrowserSourceServer {
   var url = '/captions?token=' + encodeURIComponent(token);
   var es = new EventSource(url);
   var el = document.getElementById('captions');
+  var lines = new Map();
+  function clear() { lines.clear(); el.textContent = ''; }
   es.onmessage = function (e) {
     try {
       var d = JSON.parse(e.data);
-      if (d.text !== undefined) el.textContent = d.text;
+      if (d.text === undefined) return;
+      if (d.sourceId === undefined) clear();
+      var line = lines.get(d.sourceId);
+      if (!line) {
+        line = el.appendChild(document.createElement('div'));
+        lines.set(d.sourceId, line);
+      }
+      line.textContent = d.text;
     } catch (_) {}
   };
   es.addEventListener('session', function (e) {
-    if (e.data === 'stopped') el.textContent = '';
+    if (e.data === 'stopped') clear();
   });
 })();
 </script>

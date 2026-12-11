@@ -523,6 +523,12 @@ abstract class ZipBroadcastLocalizations {
   /// **'Microphone'**
   String get audioSourceDevice;
 
+  /// Shown for an audio input that will not capture because its microphone is, or may be, used by another input
+  ///
+  /// In en, this message translates to:
+  /// **'Not captioning: another input may use this microphone. Choose a different microphone for each input.'**
+  String get audioInputSharedMicrophone;
+
   /// Microphone dropdown choice that follows the operating system
   ///
   /// In en, this message translates to:

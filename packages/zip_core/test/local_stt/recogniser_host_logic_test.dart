@@ -62,6 +62,42 @@ void main() {
       if (reply.streamId == streamId) (reply.text, reply.isFinal),
   ];
 
+  /// Makes [text] the recogniser's whole utterance and decodes one chunk.
+  void hear(String text, {bool endpoint = false}) {
+    recognizer.streams.single.text = text;
+    host.feed(1, _chunk(0, endpoint: endpoint));
+    drain();
+  }
+
+  test('BR11.9: a finished sentence is final before the utterance ends', () {
+    host.openStream(1, 'en-US');
+    hear('One is done.');
+    hear('One is done. Two');
+    hear('One is done. Two is done. Three');
+    hear('One is done. Two is done. Three too.', endpoint: true);
+
+    expect(results(), [
+      ('One is done.', false),
+      ('One is done.', true),
+      ('Two', false),
+      ('Two is done.', true),
+      ('Three', false),
+      ('Three too.', true),
+    ]);
+
+    // The next utterance starts from nothing.
+    hear('Four');
+    expect(results().last, ('Four', false));
+  });
+
+  test('BR11.9: stopping delivers only what is not yet final', () {
+    host.openStream(1, 'en-US');
+    hear('One. Two');
+    host.finishStream(1);
+
+    expect(results(), [('One.', true), ('Two', false), ('Two', true)]);
+  });
+
   const Glados<List<_Step>>(_steps).test(
     'TP-8: only changed text is sent and endpoints end utterances',
     (steps) {

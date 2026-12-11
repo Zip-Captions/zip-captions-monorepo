@@ -322,6 +322,10 @@
   "@audioSourceDevice": {
     "description": "Label of the microphone dropdown on an audio input card"
   },
+  "audioInputSharedMicrophone": "Not captioning: another input may use this microphone. Choose a different microphone for each input.",
+  "@audioInputSharedMicrophone": {
+    "description": "Shown for an audio input that will not capture because its microphone is, or may be, used by another input"
+  },
   "audioSourceSystemDefault": "System default",
   "@audioSourceSystemDefault": {
     "description": "Microphone dropdown choice that follows the operating system"

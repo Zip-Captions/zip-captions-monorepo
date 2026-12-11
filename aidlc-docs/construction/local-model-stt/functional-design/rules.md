@@ -424,6 +424,13 @@ rules:
     violation: "n/a"
     source: [AC24.1]
 
+  - id: BR11.9
+    category: policy
+    applies: Segment length (added 2026-12-11 at James Petersen's direction)
+    rule: "A live segment ends at a natural point and its length is limited. A finished sentence is delivered as final once the next one has started. Without a sentence end, a segment past 140 characters breaks after a clause, and one past 200 characters breaks before its last word. The recogniser is not reset by these breaks. Its own forced utterance end is 60 seconds."
+    violation: "n/a"
+    source: [James Petersen 2026-12-11]
+
   # ---- Group 12: Zip Broadcast inputs ---------------------------------------
   - id: BR12.1
     category: constraint
@@ -455,6 +462,12 @@ rules:
     rule: "The first captioning start asks for microphone access through the system prompt. The entitlement and usage string are Code Generation work."
     violation: "n/a"
     source: [AC24.8]
+  - id: BR12.6
+    category: constraint
+    applies: One microphone per recogniser (added 2026-12-11 at James Petersen's direction)
+    rule: "No two inputs open the same microphone. The system default can be any device, so an input on the default captures only when it is alone, or first among inputs that are all on the default. A refused input shows why."
+    violation: "The input does not capture."
+    source: [James Petersen 2026-12-11]
 
   # ---- Group 13: security and supply chain ---------------------------------
   - id: BR13.1
@@ -485,6 +498,6 @@ rules:
 | 8 Silence | BR8.1 to BR8.5 | Setting, per-app action, activity, live change |
 | 9 Notices | BR9.1 to BR9.4 | No-engine banner, untested banner, Intel, future reporting |
 | 10 First word | BR10.1 to BR10.2 | Lead-in parameter and the evidence |
-| 11 Engine behaviour | BR11.1 to BR11.8 | Emission, endpoints, stop, contract, sharing, errors, logging, offline |
-| 12 Zip Broadcast inputs | BR12.1 to BR12.5 | Shared recogniser, input errors, partial start, macOS prompt |
+| 11 Engine behaviour | BR11.1 to BR11.9 | Emission, endpoints, stop, contract, sharing, errors, logging, offline, segment length |
+| 12 Zip Broadcast inputs | BR12.1 to BR12.6 | Shared recogniser, input errors, partial start, macOS prompt, one microphone each |
 | 13 Security | BR13.1 to BR13.2 | Dependency records, fail closed |

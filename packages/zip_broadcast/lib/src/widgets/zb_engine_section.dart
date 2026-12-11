@@ -283,9 +283,13 @@ class _ZbEngineSectionState extends ConsumerState<ZbEngineSection> {
         perEngineStates,
       _ => const <String, EngineSessionState>{},
     };
+    // An input that shares a microphone needs its settings changed, not a
+    // retry.
     final failed = [
       for (final entry in inputs.entries)
-        if (entry.value is EngineErrorState) entry.key,
+        if (entry.value case EngineErrorState(:final message)
+            when message != sharedMicrophoneError)
+          entry.key,
     ];
     if (failed.isEmpty) return const [];
     final names = {

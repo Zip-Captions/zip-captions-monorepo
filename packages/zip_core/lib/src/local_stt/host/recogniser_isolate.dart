@@ -32,6 +32,7 @@ OnlineRecognizerAdapter createSherpaRecognizer(RecogniserModel model) {
           numThreads: localEngineThreads,
           debug: false,
         ),
+        rule3MinUtteranceLength: maxUtteranceSeconds,
       ),
     ),
   );

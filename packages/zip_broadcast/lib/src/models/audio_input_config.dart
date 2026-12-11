@@ -32,3 +32,19 @@ abstract class AudioInputConfig with _$AudioInputConfig {
   factory AudioInputConfig.fromJson(Map<String, dynamic> json) =>
       _$AudioInputConfigFromJson(json);
 }
+
+/// Whether [config] may open a microphone that another input of [all] uses
+/// (BR12.6). Such an input does not capture.
+///
+/// The system default can be any device, so it counts as shared with every
+/// other input: it captures only when it is alone, or first among inputs that
+/// are all on the default.
+bool sharesMicrophone(AudioInputConfig config, List<AudioInputConfig> all) {
+  final earlier = all.takeWhile((other) => other.deviceId != config.deviceId);
+  final device = config.captureDeviceId;
+  if (device != null) {
+    return earlier.any((other) => other.captureDeviceId == device);
+  }
+  return earlier.isNotEmpty ||
+      all.any((other) => other.captureDeviceId != null);
+}

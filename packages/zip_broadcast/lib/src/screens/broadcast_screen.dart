@@ -696,6 +696,8 @@ class _AudioInputRow extends StatelessWidget {
       recording.EngineActiveState() => l10n.broadcastAudioInputStatusActive,
       recording.EngineStartingState() => l10n.broadcastAudioInputStatusStarting,
       recording.EnginePausedState() => l10n.broadcastAudioInputStatusPaused,
+      recording.EngineErrorState(message: sharedMicrophoneError) =>
+        l10n.audioInputSharedMicrophone,
       recording.EngineErrorState() => l10n.broadcastAudioInputStatusError,
       null => l10n.broadcastAudioInputStatusInactive,
     };

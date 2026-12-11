@@ -251,6 +251,10 @@ class ZipBroadcastLocalizationsEn extends ZipBroadcastLocalizations {
   String get audioSourceDevice => 'Microphone';
 
   @override
+  String get audioInputSharedMicrophone =>
+      'Not captioning: another input may use this microphone. Choose a different microphone for each input.';
+
+  @override
   String get audioSourceSystemDefault => 'System default';
 
   @override

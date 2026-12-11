@@ -118,8 +118,11 @@ class _Source implements InputEngineSource {
 }
 
 class _Inputs extends AudioInputConfigNotifier {
-  _Inputs(this.ids);
+  _Inputs(this.ids, this.microphones);
   final List<String> ids;
+
+  /// The microphone of an input, where it is not one of its own.
+  final Map<String, String?> microphones;
 
   @override
   List<AudioInputConfig> build() => [
@@ -127,7 +130,9 @@ class _Inputs extends AudioInputConfigNotifier {
       AudioInputConfig(
         deviceId: id,
         name: id,
-        captureDeviceId: id == 'b' ? 'usb-1' : null,
+        captureDeviceId: microphones.containsKey(id)
+            ? microphones[id]
+            : 'usb-$id',
       ),
   ];
 }
@@ -144,13 +149,16 @@ void main() {
   ProviderContainer containerWith({
     List<String> inputs = const ['a', 'b'],
     int limit = 4,
+    Map<String, String?> microphones = const {},
   }) {
     final container = ProviderContainer(
       overrides: [
         captionBusProvider.overrideWithValue(bus),
         wakeLockServiceProvider.overrideWithValue(FakeWakeLockService()),
         resolvedLocaleIdProvider.overrideWithValue('en-US'),
-        audioInputConfigNotifierProvider.overrideWith(() => _Inputs(inputs)),
+        audioInputConfigNotifierProvider.overrideWith(
+          () => _Inputs(inputs, microphones),
+        ),
         broadcastEngineSourceProvider.overrideWithValue(source),
         broadcastInputLimitProvider.overrideWithValue(limit),
       ],
@@ -401,11 +409,49 @@ void main() {
     expect(behind(), isFalse);
   });
 
-  test('D5: each input opens its own device, or the system default', () async {
+  test('D5: each input opens its own device', () async {
     await started();
 
-    expect(source.opened, {'a': null, 'b': 'usb-1'});
+    expect(source.opened, {'a': 'usb-a', 'b': 'usb-b'});
   });
+
+  test('D5: a lone input may use the system default', () async {
+    final container = containerWith(
+      inputs: ['a'],
+      microphones: {'a': null},
+    );
+    await notifierOf(container).start();
+
+    expect(source.opened, {'a': null});
+  });
+
+  for (final (name, microphones, opened) in [
+    ('the same device', {'a': 'usb', 'b': 'usb'}, {'a': 'usb'}),
+    ('both the default', {'a': null, 'b': null}, {'a': null}),
+    ('a default beside a device', {'a': null, 'b': 'usb'}, {'b': 'usb'}),
+  ]) {
+    test('BR12.6: two inputs, $name, open one microphone', () async {
+      final container = containerWith(microphones: microphones);
+      await notifierOf(container).start();
+
+      expect(source.opened, opened);
+      final refused = ['a', 'b'].singleWhere((id) => !opened.containsKey(id));
+      expect(
+        inputsOf(container)[refused],
+        isA<EngineErrorState>().having(
+          (e) => e.message,
+          'message',
+          sharedMicrophoneError,
+        ),
+      );
+
+      // Neither a retry nor a resume opens it.
+      await notifierOf(container).retryInput(refused);
+      await notifierOf(container).pause();
+      await notifierOf(container).resume();
+      expect(source.opened, opened);
+    });
+  }
 
   test('the engine in use is recorded', () async {
     final container = await started();

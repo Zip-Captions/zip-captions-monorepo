@@ -27,13 +27,17 @@ SttResultEvent _finalEvent({
       ),
     );
 
-SttResultEvent _interimEvent({String text = 'hel'}) => SttResultEvent(
+SttResultEvent _interimEvent({
+  String text = 'hel',
+  String sourceId = 'default',
+}) =>
+    SttResultEvent(
       SttResult(
         text: text,
         isFinal: false,
         confidence: 0.5,
         timestamp: DateTime.utc(2026),
-        sourceId: 'default',
+        sourceId: sourceId,
       ),
     );
 
@@ -124,6 +128,29 @@ void main() {
 
         fake.elapse(const Duration(milliseconds: 50));
       });
+    });
+  });
+
+  group('several sources', () {
+    List<String> texts() => [for (final c in target.visibleCaptions) c.text];
+
+    test('each source keeps its own live line, in place', () {
+      target
+        ..onCaptionEvent(_interimEvent(text: 'boom', sourceId: 'a'))
+        ..onCaptionEvent(_interimEvent(text: 'bloom', sourceId: 'b'))
+        ..onCaptionEvent(_interimEvent(text: 'boom box', sourceId: 'a'));
+
+      expect(texts(), ['boom box', 'bloom']);
+    });
+
+    test('a final ends only the live line of its own source', () {
+      target
+        ..onCaptionEvent(_interimEvent(text: 'one', sourceId: 'a'))
+        ..onCaptionEvent(_interimEvent(text: 'two', sourceId: 'b'))
+        ..onCaptionEvent(_finalEvent(text: 'one.', sourceId: 'a'));
+
+      expect(texts(), ['one.', 'two']);
+      expect(target.visibleCaptions.last.isFinal, isFalse);
     });
   });
 

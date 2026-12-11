@@ -258,6 +258,15 @@ class _InputCardState extends ConsumerState<_InputCard> {
             ),
             const SizedBox(height: 12),
             _DeviceDropdown(config: config, notifier: widget.notifier),
+            if (sharesMicrophone(
+              config,
+              ref.watch(audioInputConfigNotifierProvider),
+            ))
+              Text(
+                l10n.audioInputSharedMicrophone,
+                key: Key('audio-input-shared-${config.deviceId}'),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             const SizedBox(height: 12),
             // Colour swatches (G5).
             Text(

@@ -50,7 +50,11 @@ class BrowserSourceTarget implements CaptionOutputTarget {
   void onCaptionEvent(CaptionEvent event) {
     switch (event) {
       case SttResultEvent(:final result):
-        _server.pushCaption(result.text, isFinal: result.isFinal);
+        _server.pushCaption(
+          result.text,
+          isFinal: result.isFinal,
+          sourceId: result.sourceId,
+        );
       case SessionStateEvent(:final state):
         _handleSessionState(state);
     }

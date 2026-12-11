@@ -38,8 +38,16 @@ ProviderContainer _buildContainer({
       resolvedLocaleIdProvider.overrideWithValue('en-US'),
       audioInputConfigNotifierProvider.overrideWith(
         () => _FixedInputConfigNotifier([
-          const AudioInputConfig(deviceId: 'mic-0', name: 'Mic 0'),
-          const AudioInputConfig(deviceId: 'mic-1', name: 'Mic 1'),
+          const AudioInputConfig(
+            deviceId: 'mic-0',
+            name: 'Mic 0',
+            captureDeviceId: 'usb-0',
+          ),
+          const AudioInputConfig(
+            deviceId: 'mic-1',
+            name: 'Mic 1',
+            captureDeviceId: 'usb-1',
+          ),
         ]),
       ),
       sttEngineFactoryProvider('mic-0').overrideWith((_) => engine0),

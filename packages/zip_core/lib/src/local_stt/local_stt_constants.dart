@@ -17,6 +17,20 @@ const double maxBehindSeconds = 5;
 /// value is set from real-phone measurements at Build and Test (BR10.2).
 const double leadInSeconds = 0.5;
 
+/// Characters after which a live segment with no sentence end breaks after a
+/// clause (BR11.9).
+const int segmentSoftLength = 140;
+
+/// Characters a live segment never grows far beyond (BR11.9).
+const int segmentMaxLength = 200;
+
+/// The shortest part a clause break may leave behind (BR11.9).
+const int segmentMinClauseLength = 40;
+
+/// Seconds after which the recogniser itself ends an utterance, whatever the
+/// grammar. Long, because [segmentMaxLength] already bounds what is shown.
+const double maxUtteranceSeconds = 60;
+
 /// Silence fed on stop and pause so the last words decode (BR11.3); the value
 /// the measurement spike used.
 const double tailSeconds = 1.12;

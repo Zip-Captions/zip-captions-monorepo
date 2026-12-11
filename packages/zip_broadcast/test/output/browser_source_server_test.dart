@@ -176,6 +176,33 @@ void main() {
       }
     });
 
+    test('replay holds one line per source until cleared', () async {
+      server
+        ..pushCaption('old', isFinal: true, sourceId: 'a')
+        ..pushCaption('', isFinal: false)
+        ..pushCaption('one', isFinal: false, sourceId: 'a')
+        ..pushCaption('two', isFinal: false, sourceId: 'b')
+        ..pushCaption('one more', isFinal: false, sourceId: 'a');
+
+      final client = HttpClient();
+      try {
+        final request = await client.getUrl(baseUri.resolve('/captions'));
+        final response = await request.close();
+
+        final replayed = await response
+            .transform(utf8.decoder)
+            .transform(const LineSplitter())
+            .where((l) => l.startsWith('data:'))
+            .map((l) => (json.decode(l.substring(6)) as Map)['text'])
+            .take(3)
+            .toList()
+            .timeout(const Duration(seconds: 3));
+        expect(replayed, ['', 'one more', 'two']);
+      } finally {
+        client.close(force: true);
+      }
+    });
+
     test('pushCaption broadcasts to connected client', () async {
       final client = HttpClient();
       try {

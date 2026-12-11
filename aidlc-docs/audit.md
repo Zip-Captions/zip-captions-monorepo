@@ -5731,3 +5731,19 @@ Awaiting the owner's approval of the record.
 **Context**: Construction Phase 2, Unit 15, Code Generation Part 2
 
 ---
+
+## Unit 15: Zip Broadcast QA on macOS, live-line fix
+**Timestamp**: 2026-12-11T12:00:00Z
+**User Input**: "I noticed that the live text can become unreadable because it's changing a word. ..."; "Same switching behaviour in the live text in french. ... Can you instrument that so you can get an accurate picture of the effect?"; "there are now 3 live segments showing the exact same thing on screen at the same time"; "not right now, but capture it as a gap"
+**AI Response**: Cause of the switching: the on-screen target and the browser source held one live line for all inputs. Both now keep one per input, with tests; analyze clean; zip_core 1511 passed and 5 skipped, zip_broadcast 249, zip_captions 461. Instrumented Mac run started to measure rewrites and segment length. Same-microphone inputs recorded as gap ZB-QA-1 in `construction/local-model-stt/code/zip-broadcast-qa-gaps.md`, deferred. Not committed. Instrumented run passed: within one input every live update only extended the line (a shared line would have rewritten words up to 58 back); segments up to 19 s, recorded as ZB-QA-3. Word errors per input: English 28 to 35 of 242, French 37 to 43 of 229 to 235.
+**Context**: Construction Phase 2, Unit 15, Code Generation Part 2
+
+---
+
+## Unit 15: one microphone per recogniser, segment breaks
+**Timestamp**: 2026-12-11T14:00:00Z
+**User Input**: "We have to make sure that we do not allow multiple speakers on the same input, it will cause problems. Each separate recognizer needs a unique input. We should also consider the option of enabling noise cancellation (if the model offers it) for when speakers are near one another, in order to better isolate audio input (that's a later feature). The segment logic should be breaking segments at natural points, as well, so that the length is limited, ideally along grammar boundaries such as the end of a sentence."
+**AI Response**: Added BR12.6 and BR11.9 and implemented both, with tests; the recogniser's forced utterance end raised from 20 s to 60 s. Analyze clean; zip_core 1518 passed and 5 skipped, zip_broadcast 253, zip_captions 461 (last run before the zip_core splitter change). Mac run with the real model: one of three same-microphone inputs captured; longest segment 12.6 s; word errors English 32 of 242, French 47 of 235. Noise cancellation recorded as a later feature. Not committed.
+**Context**: Construction Phase 2, Unit 15, Code Generation Part 2
+
+---

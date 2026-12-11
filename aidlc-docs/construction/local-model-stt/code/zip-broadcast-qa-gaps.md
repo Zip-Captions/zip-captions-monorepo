@@ -1,0 +1,58 @@
+# Zip Broadcast QA Gaps
+
+Found during the first real-captioning QA of Zip Broadcast on macOS (Unit 15, 2026-12-11).
+Zip Broadcast had not been tested with a real speech engine before.
+
+## ZB-QA-1: Inputs that open the same microphone are not detected
+
+**Status**: Fixed in the working tree (BR12.6), not yet committed.
+
+**Observed**: three saved audio inputs, none with a capture device, all opened the Mac's default
+microphone. The screen showed three live lines with the same speech.
+
+**Fix**: no two inputs open the same microphone. With several inputs, each needs a microphone
+chosen. The refused ones say why on the input settings and broadcast screens. Run on the Mac with
+the three saved inputs: one captured, two were refused.
+
+## ZB-QA-2: One shared live line for all inputs
+
+**Status**: Fixed in the working tree, not yet committed.
+
+**Observed**: with several inputs, the live line switched between words (for example "boom" and
+"bloom") until the segment was finalized. Each input's partial result replaced the previous one.
+The browser source page behaved the same way.
+
+**Fix**: the on-screen target and the browser source keep one live line per input.
+
+**Measured** (Mac, 90 s clip per language, three inputs on one microphone): replaying one run's
+events into a single shared line, 101 of 383 English and 260 of 354 French updates changed words
+more than two back, as far as 58 words. Within one input, none did.
+
+## ZB-QA-3: Live segments run long
+
+**Status**: Fixed in the working tree (BR11.9), not yet committed.
+
+**Observed**: on continuous speech the median segment lasted 9 to 18 s, the longest about 19 s,
+and lines reached 53 to 62 words.
+
+**Fix**: segments end at sentence ends, with clause and word breaks as the length limit.
+
+**Measured** (same clips, one input):
+
+| | English | French |
+|---|---|---|
+| Segments | 13 | 16 |
+| Median / longest, seconds | 6.7 / 12.3 | 4.9 / 12.6 |
+| Longest line, words | 36 | 34 |
+| Segments ending on a sentence mark | 5 | 3 |
+| Word errors | 32 of 242 | 47 of 235 |
+
+Earlier runs without the change: 28 to 37 English errors, 37 to 54 French. What ended the other
+segments (a pause, a clause break or a length break) was not counted.
+
+## Later feature: noise cancellation
+
+Requested by James Petersen (2026-12-11), to isolate each speaker when speakers are near one
+another. Not designed. The recognition model offers no such option as configured here; the
+candidates are platform audio processing, which BR6.5 keeps off, or a separate denoising step.
+Neither has been checked on macOS.

@@ -20,6 +20,9 @@ const _startFailed = 'Failed to start listening';
 const _lost = 'The audio input stopped';
 const _overLimit = 'Only one input can be open on this computer';
 
+/// The error of an input whose microphone another input uses (BR12.6).
+const sharedMicrophoneError = 'Another input uses this microphone';
+
 /// Multi-engine recording state machine for Zip Broadcast (Q1=A, FD B2).
 ///
 /// Starts one [SttEngine] per configured [AudioInputConfig], all on one
@@ -39,6 +42,9 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
 
   /// The state of every configured input of the session.
   final Map<String, EngineSessionState> _inputs = {};
+
+  /// The microphone each engine in [_engines] was made for.
+  final Map<String, String?> _microphones = {};
 
   InputEnginePlan? _plan;
   String _localeId = '';
@@ -356,7 +362,13 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
   /// Makes, initialises and starts the engine of [config].
   Future<void> _open(AudioInputConfig config) async {
     final id = config.deviceId;
+    // Every way of opening a microphone comes through here (BR12.6).
+    if (_microphoneTaken(config)) {
+      _inputs[id] = const EngineErrorState(sharedMicrophoneError);
+      return;
+    }
     _inputs[id] = const EngineStartingState();
+    _microphones[id] = config.captureDeviceId;
     final engine = _engines[id] = _plan!.create!(
       inputId: id,
       captureDeviceId: config.captureDeviceId,
@@ -395,6 +407,22 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
       _drop(id);
       _apply(id, InputEvent.failed, message: failure);
     }
+  }
+
+  /// Whether the settings, or an engine already open, rule out the microphone
+  /// of [config]. The settings may have changed since an engine was opened.
+  bool _microphoneTaken(AudioInputConfig config) {
+    if (sharesMicrophone(config, ref.read(audioInputConfigNotifierProvider))) {
+      return true;
+    }
+    final device = config.captureDeviceId;
+    return _engines.keys.any(
+      (id) =>
+          id != config.deviceId &&
+          (device == null ||
+              _microphones[id] == null ||
+              _microphones[id] == device),
+    );
   }
 
   Future<bool> _listen(SttEngine engine, AudioInputConfig config) =>

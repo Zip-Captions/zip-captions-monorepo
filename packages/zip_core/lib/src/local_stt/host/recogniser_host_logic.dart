@@ -2,6 +2,7 @@ import 'dart:collection';
 import 'dart:typed_data';
 
 import 'package:zip_core/src/local_stt/host/host_messages.dart';
+import 'package:zip_core/src/local_stt/host/segment_break.dart';
 import 'package:zip_core/src/local_stt/local_stt_constants.dart';
 import 'package:zip_core/src/stt/adapters/online_recognizer_adapter.dart';
 
@@ -13,6 +14,15 @@ class _Stream {
   int queued = 0;
   bool behind = false;
   String sent = '';
+
+  /// The start of the utterance already delivered as final segments (BR11.9).
+  String committed = '';
+
+  /// What of the utterance [text] is still to be delivered. The recogniser only
+  /// appends, so the committed part stays at the front.
+  String pending(String text) => text.length <= committed.length
+      ? ''
+      : text.substring(committed.length).trimLeft();
 }
 
 /// One recogniser and its streams, with no isolate or timer of its own.
@@ -101,7 +111,9 @@ class RecogniserHostLogic {
         )
         ..inputFinished(stream.native);
       _decode(stream);
-      final text = _recognizer.getResult(stream.native).trim();
+      final text = stream.pending(
+        _recognizer.getResult(stream.native).trim(),
+      );
       if (text.isNotEmpty) {
         _emit(HostResult(streamId, text, isFinal: true));
       }
@@ -139,13 +151,26 @@ class RecogniserHostLogic {
       samples: samples,
     );
     _decode(stream);
-    final text = _recognizer.getResult(stream.native).trim();
+    final full = _recognizer.getResult(stream.native).trim();
+    var text = stream.pending(full);
+    for (var end = segmentBreak(text); end != null; end = segmentBreak(text)) {
+      _emit(
+        HostResult(streamId, text.substring(0, end).trimRight(), isFinal: true),
+      );
+      final rest = text.substring(end).trimLeft();
+      stream
+        ..committed = full.substring(0, full.length - rest.length)
+        ..sent = '';
+      text = rest;
+    }
     if (_recognizer.isEndpoint(stream.native)) {
       if (text.isNotEmpty) {
         _emit(HostResult(streamId, text, isFinal: true));
       }
       _recognizer.reset(stream.native);
-      stream.sent = '';
+      stream
+        ..committed = ''
+        ..sent = '';
     } else if (text.isNotEmpty && text != stream.sent) {
       stream.sent = text;
       _emit(HostResult(streamId, text, isFinal: false));

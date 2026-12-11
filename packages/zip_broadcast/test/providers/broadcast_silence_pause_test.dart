@@ -19,8 +19,8 @@ import '../helpers/mock_stt_engine.dart';
 class _Inputs extends AudioInputConfigNotifier {
   @override
   List<AudioInputConfig> build() => const [
-    AudioInputConfig(deviceId: 'a', name: 'a'),
-    AudioInputConfig(deviceId: 'b', name: 'b'),
+    AudioInputConfig(deviceId: 'a', name: 'a', captureDeviceId: 'mic-a'),
+    AudioInputConfig(deviceId: 'b', name: 'b', captureDeviceId: 'mic-b'),
   ];
 }
 
