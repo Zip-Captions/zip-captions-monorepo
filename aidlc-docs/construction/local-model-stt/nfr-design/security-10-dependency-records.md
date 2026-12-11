@@ -35,7 +35,9 @@ Checked on 2026-12-09: pub.dev package metadata and scores; for `sherpa_onnx` an
 | Network and telemetry | **To check**: none expected; confirm in the released archives |
 | Residual risk | A compromised release could capture audio. Bounded by the lockfile pin, the changelog review on upgrade, and the fact that the app already requests the microphone and the user sees the captioning state. Unverified: whether `record` 7 opens two input devices at once on macOS (Build and Test) |
 
-## 3. `device_info_plus` (new), 12.4.0
+## 3. `device_info_plus` (new), 12.3.0
+
+Evaluated at 12.4.0 and pinned to 12.3.0: see the amendment at the end. The findings below are those of the 12.4.0 evaluation.
 
 | Question | Finding |
 |---|---|
@@ -65,7 +67,7 @@ Read from the released packages in the pub cache (sources and native binaries) a
 
 1. Before the pubspec change: complete each **to check** item and report anything unexpected as a blocking finding.
 2. Remove the `record_platform_interface: 1.2.0` override in the same change as `record` 7.2.0.
-3. Pins: `sherpa_onnx: 2.0.3` exact; `record: ^7.2.0`; `device_info_plus: ^12.4.0`; the committed `pubspec.lock` pins the resolution.
+3. Pins: `sherpa_onnx: 2.0.3` exact; `record: ^7.2.0`; `device_info_plus: 12.3.0` (amended, below); the committed `pubspec.lock` pins the resolution.
 4. Each upgrade is a separate change with its changelog read and this record's version line updated.
 5. `device_info_plus` is used through `PhysicalMemoryProbe` only; no other code imports it.
 
