@@ -65,6 +65,24 @@ segments (a pause, a clause break or a length break) was not counted.
 The largest group of breaks outside a sentence end is probably the 1.2 s pause rule. Whether to
 lengthen it is undecided.
 
+## Two microphones at once (Mac, 2026-12-11)
+
+**Method**: BlackHole 2ch (a virtual loopback microphone) and the built-in microphone, set as the
+two inputs through the settings screen. Clip A is played to BlackHole only, with `ffmpeg -f
+audiotoolbox -audio_device_index <BlackHole index>`, so nothing comes out of the speakers. Clip B
+plays through the speakers to the built-in microphone. Both start together. Each input is scored
+against both references.
+
+**Result** (two English clips of 90 s, one session):
+
+| | Against clip A | Against clip B |
+|---|---|---|
+| Built-in microphone (heard clip B) | 210 errors of 174 | 13 errors of 256 |
+| BlackHole (heard clip A) | 31 errors of 242 | 203 errors of 107 |
+
+Each input captioned only its own clip. The screen showed entries from both. Not covered: a real
+USB microphone, and unplugging one microphone while the other keeps going.
+
 ## Later feature: noise cancellation
 
 Requested by James Petersen (2026-12-11), to isolate each speaker when speakers are near one

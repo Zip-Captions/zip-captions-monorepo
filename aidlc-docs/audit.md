@@ -5768,3 +5768,10 @@ Awaiting the owner's approval of the record.
 **AI Response**: Patrol test on the Pixel 6, debug build. The model was offered, downloaded and installed through the app in 166 s, and the microphone dialog answered. Same 90 s clips played from the Mac: English 29 word errors of 242, 17 segments (9 sentence, 2 clause, 1 length, 5 short), longest 9.5 s; French 51 of 235, 15 segments (7 sentence, 2 clause, 1 length, 5 short), longest 7.8 s. The screen was held awake for the run and released after. Temporary test removed. Delay, memory and a long session were not measured.
 
 ---
+
+## Unit 15: two microphones on the Mac
+**Timestamp**: 2026-12-11T18:10:00Z
+**User Input**: "describe the test setup we would need to use for that external mic ..."; "yes, run it now"
+**AI Response**: Ran the real model with two inputs on different microphones: the built-in microphone, and BlackHole 2ch as a virtual microphone fed a second clip through `ffmpeg`. Each input captioned only its own clip (13 errors of 256 against its own, 210 of 174 against the other; 31 of 242 and 203 of 107 for the second). Both inputs were set through the settings screen. A real USB microphone and unplugging were not covered. Temporary tests removed; saved inputs restored.
+
+---
