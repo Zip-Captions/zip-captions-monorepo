@@ -143,8 +143,9 @@ void captioningFlows() {
       final world = await TestWorld.create(
         settings: {
           'zip_broadcast.audioInputConfigs': jsonEncode([
-            {'deviceId': 'default', 'name': 'First'},
-            {'deviceId': 'second', 'name': 'Second'},
+            // Each input needs a microphone of its own (BR12.6).
+            {'deviceId': 'default', 'name': 'First', 'captureDeviceId': 'a'},
+            {'deviceId': 'second', 'name': 'Second', 'captureDeviceId': 'b'},
           ]),
         },
       );

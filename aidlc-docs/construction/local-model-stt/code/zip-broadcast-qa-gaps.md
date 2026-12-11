@@ -5,7 +5,7 @@ Zip Broadcast had not been tested with a real speech engine before.
 
 ## ZB-QA-1: Inputs that open the same microphone are not detected
 
-**Status**: Fixed in the working tree (BR12.6), not yet committed.
+**Status**: Fixed (BR12.6).
 
 **Observed**: three saved audio inputs, none with a capture device, all opened the Mac's default
 microphone. The screen showed three live lines with the same speech.
@@ -16,7 +16,7 @@ the three saved inputs: one captured, two were refused.
 
 ## ZB-QA-2: One shared live line for all inputs
 
-**Status**: Fixed in the working tree, not yet committed.
+**Status**: Fixed.
 
 **Observed**: with several inputs, the live line switched between words (for example "boom" and
 "bloom") until the segment was finalized. Each input's partial result replaced the previous one.
@@ -30,7 +30,7 @@ more than two back, as far as 58 words. Within one input, none did.
 
 ## ZB-QA-3: Live segments run long
 
-**Status**: Fixed in the working tree (BR11.9), not yet committed.
+**Status**: Fixed (BR11.9).
 
 **Observed**: on continuous speech the median segment lasted 9 to 18 s, the longest about 19 s,
 and lines reached 53 to 62 words.
@@ -49,6 +49,21 @@ and lines reached 53 to 62 words.
 
 Earlier runs without the change: 28 to 37 English errors, 37 to 54 French. What ended the other
 segments (a pause, a clause break or a length break) was not counted.
+
+**After review fixes** (same clips, one input):
+
+| | English | French |
+|---|---|---|
+| Segments | 13 | 15 |
+| Ended on a sentence mark | 4 | 6 |
+| Ended on a clause mark | 1 | 1 |
+| No mark, over 140 characters (length break) | 3 | 1 |
+| No mark, shorter (probably a pause) | 5 | 7 |
+| Longest, seconds | 11.8 | 7.9 |
+| Word errors | 31 of 242 | 36 of 235 |
+
+The largest group of breaks outside a sentence end is probably the 1.2 s pause rule. Whether to
+lengthen it is undecided.
 
 ## Later feature: noise cancellation
 

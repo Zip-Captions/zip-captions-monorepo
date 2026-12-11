@@ -609,15 +609,23 @@ class _CaptionPreview extends ConsumerStatefulWidget {
 }
 
 class _CaptionPreviewState extends ConsumerState<_CaptionPreview> {
-  String? _latestText;
+  /// The latest text of each input, so that one never replaces another's.
+  final _latest = <String, String>{};
   StreamSubscription<CaptionEvent>? _sub;
 
   @override
   void initState() {
     super.initState();
     _sub = ref.read(captionBusProvider).stream.listen((event) {
-      if (event is SttResultEvent && mounted) {
-        setState(() => _latestText = event.result.text);
+      if (!mounted) return;
+      switch (event) {
+        case SttResultEvent(:final result):
+          setState(() => _latest[result.sourceId] = result.text);
+        // An input dropped since the last start leaves no line behind.
+        case SessionStateEvent(state: RecordingActiveState()):
+          setState(_latest.clear);
+        case SessionStateEvent():
+          break;
       }
     });
   }
@@ -634,7 +642,11 @@ class _CaptionPreviewState extends ConsumerState<_CaptionPreview> {
       key: const Key('broadcast-caption-preview'),
       child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Text(_latestText ?? widget.l10n.broadcastCaptionPreviewEmpty),
+        child: Text(
+          _latest.isEmpty
+              ? widget.l10n.broadcastCaptionPreviewEmpty
+              : _latest.values.join('\n'),
+        ),
       ),
     );
   }

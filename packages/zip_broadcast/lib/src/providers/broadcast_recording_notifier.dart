@@ -46,6 +46,9 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
   /// The microphone each engine in [_engines] was made for.
   final Map<String, String?> _microphones = {};
 
+  /// What each input has said that is not yet final.
+  final Map<String, SttResult> _live = {};
+
   InputEnginePlan? _plan;
   String _localeId = '';
   CaptionBus? _captionBus;
@@ -437,7 +440,17 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
     _inputs[id] = nextInputState(current, event, message: message);
   }
 
-  void _drop(String id) => _engines.remove(id)?.dispose();
+  void _drop(String id) {
+    _engines.remove(id)?.dispose();
+    // No final will come from a dropped engine, so what it had heard is made
+    // final here; no output is left with a line that never ends.
+    final unfinished = _live.remove(id);
+    if (unfinished != null && state is BroadcastActiveState) {
+      _captionBus!.publish(
+        SttResultEvent(unfinished.copyWith(isFinal: true)),
+      );
+    }
+  }
 
   /// A lasting error of one input (BR12.2, BR12.3).
   void _inputFailed(String id) {
@@ -492,6 +505,8 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
   ) async {
     _log.info('Session paused: ${reason.name}');
     _cancelSilenceTimer();
+    // Every output ends its live lines on a pause.
+    _live.clear();
     state = BroadcastPausedState(
       sessionId: sessionId,
       perEngineStates: _snapshot(),
@@ -547,7 +562,13 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
     // An input in error delivers nothing (TP-14).
     if (!(_inputs[inputId]?.deliversResults ?? false)) return;
     _armSilenceTimer();
-    _captionBus!.publish(SttResultEvent(raw.copyWith(sourceId: inputId)));
+    final result = raw.copyWith(sourceId: inputId);
+    if (result.isFinal) {
+      _live.remove(inputId);
+    } else {
+      _live[inputId] = result;
+    }
+    _captionBus!.publish(SttResultEvent(result));
   }
 
   void _disposeEngines() {
@@ -555,6 +576,7 @@ class BroadcastRecordingNotifier extends _$BroadcastRecordingNotifier {
       engine.dispose();
     }
     _engines.clear();
+    _live.clear();
     _plan = null;
   }
 }

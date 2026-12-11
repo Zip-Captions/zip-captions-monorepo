@@ -271,7 +271,21 @@ void main() {
       expect(decoded.entries.last.entryId, 'e399');
     });
 
-    test('the interim entry is dropped before any final entry', () {
+    test('a long history is trimmed and the live line stays', () {
+      final snapshot = CaptionOverlaySnapshot(
+        activity: OverlayActivity.live,
+        entries: [for (var i = 0; i < 400; i++) _entry('e$i', 'x' * 100)],
+        interim: _entry('live', 'words', isFinal: false),
+        settings: _settings,
+      );
+
+      final decoded = decodeSnapshot(encodeSnapshot(snapshot))!;
+
+      expect(decoded.interim?.entryId, 'live');
+      expect(decoded.entries.last.entryId, 'e399');
+    });
+
+    test('an interim entry too large for any frame is dropped', () {
       final snapshot = CaptionOverlaySnapshot(
         activity: OverlayActivity.live,
         entries: [_entry('a', 'x' * 200)],

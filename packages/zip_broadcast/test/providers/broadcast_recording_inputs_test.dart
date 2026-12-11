@@ -409,6 +409,28 @@ void main() {
     expect(behind(), isFalse);
   });
 
+  test('an input that fails mid-sentence has its words made final', () async {
+    final container = await started();
+    source.last('a')
+      ..emit(
+        SttResult(
+          text: 'half a',
+          isFinal: false,
+          confidence: 1,
+          timestamp: DateTime.utc(2026),
+          sourceId: 'raw',
+        ),
+      )
+      ..fail();
+    await pumpEventQueue();
+
+    final results = bus.published.whereType<SttResultEvent>().toList();
+    expect(results.last.result.isFinal, isTrue);
+    expect(results.last.result.sourceId, 'a');
+    expect(results, hasLength(2));
+    expect(inputsOf(container)['a'], isA<EngineErrorState>());
+  });
+
   test('D5: each input opens its own device', () async {
     await started();
 

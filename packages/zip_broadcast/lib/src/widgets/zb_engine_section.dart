@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zip_broadcast/src/l10n/zip_broadcast_localizations.dart';
+import 'package:zip_broadcast/src/models/audio_input_config.dart';
 import 'package:zip_broadcast/src/models/broadcast_session_state.dart';
 import 'package:zip_broadcast/src/providers/audio_input_config_notifier.dart';
 import 'package:zip_broadcast/src/providers/broadcast_engine_source_provider.dart';
@@ -283,17 +284,20 @@ class _ZbEngineSectionState extends ConsumerState<ZbEngineSection> {
         perEngineStates,
       _ => const <String, EngineSessionState>{},
     };
-    // An input that shares a microphone needs its settings changed, not a
-    // retry.
+    final configs = ref.watch(audioInputConfigNotifierProvider);
+    // An input that shares a microphone needs its settings changed before a
+    // retry can help.
+    bool stillShared(String id) =>
+        configs.any((c) => c.deviceId == id && sharesMicrophone(c, configs));
     final failed = [
       for (final entry in inputs.entries)
         if (entry.value case EngineErrorState(:final message)
-            when message != sharedMicrophoneError)
+            when message != sharedMicrophoneError || !stillShared(entry.key))
           entry.key,
     ];
     if (failed.isEmpty) return const [];
     final names = {
-      for (final config in ref.watch(audioInputConfigNotifierProvider))
+      for (final config in configs)
         config.deviceId: config.label.isNotEmpty ? config.label : config.name,
     };
     return [

@@ -90,6 +90,17 @@ void main() {
     expect(results().last, ('Four', false));
   });
 
+  test('BR11.9: several sentences in one step, then an endpoint with nothing '
+      'left', () {
+    host.openStream(1, 'en-US');
+    hear('One. Two. Three');
+    expect(results(), [('One.', true), ('Two.', true), ('Three', false)]);
+
+    hear('One. Two. Three.', endpoint: true);
+    hear('Four');
+    expect(results().skip(3), [('Three.', true), ('Four', false)]);
+  });
+
   test('BR11.9: stopping delivers only what is not yet final', () {
     host.openStream(1, 'en-US');
     hear('One. Two');

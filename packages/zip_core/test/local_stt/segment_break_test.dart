@@ -15,6 +15,14 @@ void main() {
     expect(cut('Is it? Yes'), 'Is it?');
     expect(cut('« Voilà. » Ensuite'), '« Voilà. »');
     expect(cut('終わりました。次'), '終わりました。');
+    expect(cut('यह ठीक है। अब'), 'यह ठीक है।');
+    expect(cut('هل هذا صحيح؟ نعم'), 'هل هذا صحيح؟');
+  });
+
+  test('closing punctuation stays with its sentence', () {
+    for (final text in ['他说「好。」', '本当！？', '終わり。。']) {
+      expect(cut(text), isNull, reason: text);
+    }
   });
 
   test('a full stop inside a sentence does not break it', () {
@@ -24,6 +32,14 @@ void main() {
       'It was J. Doe',
       'See p. five',
       'Fruit, e.g. apples',
+      'the U.S. Government said',
+      'J.F. Kennedy',
+      'e.g. The thing',
+      'see No. 5 today',
+      'about approx. 20 people',
+      'at 5 p.m. Monday',
+      'Ask Mt. Fuji',
+      'Am 3. Oktober kommen',
     ]) {
       expect(cut(text), isNull, reason: text);
     }

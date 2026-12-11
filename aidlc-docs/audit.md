@@ -5747,3 +5747,10 @@ Awaiting the owner's approval of the record.
 **Context**: Construction Phase 2, Unit 15, Code Generation Part 2
 
 ---
+
+## Unit 15: review of 0110d66, fixes and CI
+**Timestamp**: 2026-12-11T17:00:00Z
+**User Input**: "yes, commit and push, then let's plan what we need to do next"; "yes" (local review); "fix them all and commit. I'm finished with my meeting now, you can proceed with testing and QA"
+**AI Response**: A subagent reviewed the commit. Fixed: a failed input's live line is made final; splitter abbreviations, initials, German dates, Indic and Arabic marks, CJK closing punctuation; Retry once a shared microphone is changed; dashboard preview keeps a line per input; the external and pop-out windows trim old finals before the live line; transcript merging adds no space between Chinese or Japanese characters. CI test CAP-6 gave two inputs the same microphone and was corrected. Analyze clean; zip_core 1521 passed and 5 skipped, zip_broadcast 254, zip_captions 461, macOS app suite 45. Mac real-model run: word errors English 31 of 242, French 36 of 235; longest segment 11.8 s. CI Android job hung to its 30 minute limit with no output; cause unknown. macOS and iOS CI jobs got no runner.
+
+---

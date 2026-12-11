@@ -3,18 +3,22 @@ library;
 
 import 'package:zip_core/src/local_stt/local_stt_constants.dart';
 
-/// A sentence end: the mark, and any closing quote or bracket. Latin marks need
-/// a following word that does not start in lower case; CJK marks need nothing.
+/// A sentence end: the mark, and any closing quote or bracket. Latin, Indic and
+/// Arabic marks need a following word that does not start in lower case; CJK
+/// marks need only something that is not more punctuation.
 final _sentenceEnd = RegExp(
-  r'(?:[.!?…]+(?:\s?»|["”’)\]])*(?=\s+[^\s\p{Ll}»])|[。！？]+[」』”’)]*(?=\s*\S))',
+  r'(?:[.!?…।॥؟۔]+(?:\s?»|["”’)\]])*(?=\s+[^\s\p{Ll}»])'
+  r'|[。！？]+[」』”’)]*(?=\s*[^\s。！？」』”’)]))',
   unicode: true,
 );
 
-final _clauseEnd = RegExp(r'(?:[,;:](?=\s)|[，、；：])');
+final _clauseEnd = RegExp(r'(?:[,;:،؛](?=\s)|[，、；：])');
 
-/// Titles whose full stop does not end a sentence.
-final _title = RegExp(
-  r'(?:^|\s)(?:Mr|Mrs|Ms|Dr|Prof|St|Mme|Mlle|Me|Sr|Jr|vs|\p{Lu})\.$',
+/// A full stop that does not end a sentence: after a title or short form, an
+/// initial, dotted initials, or a day or other small number.
+final _notAnEnd = RegExp(
+  r'(?:^|\s)(?:(?:Mr|Mrs|Ms|Dr|Prof|St|Mt|Mme|Mlle|Me|Sr|Jr|vs|No|Nr|approx)'
+  r'|\p{Lu}|(?:\p{L}\.)+\p{L}|\d{1,2})\.$',
   unicode: true,
 );
 
@@ -26,7 +30,7 @@ final _title = RegExp(
 /// the last word, which may still be growing.
 int? segmentBreak(String text) {
   for (final match in _sentenceEnd.allMatches(text)) {
-    if (!_title.hasMatch(text.substring(0, match.end))) return match.end;
+    if (!_notAnEnd.hasMatch(text.substring(0, match.end))) return match.end;
   }
   if (text.length <= segmentSoftLength) return null;
 
