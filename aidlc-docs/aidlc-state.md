@@ -274,11 +274,11 @@
 - **Branch**: `develop` at `38a5670`. PR #83 (stop tracking `opencode.json`) is open.
 - **Not verified (listed in the PR)**: a real USB microphone and unplugging an input; delay, memory and long sessions; the Zip Broadcast browser source, pop-out, external display, OBS and saved transcript with real speech. OpenHands asked for live evidence of these; the owner decided on 2026-12-11 to merge without it.
 - **Open from Unit 15**: whether to lengthen the 1.2 s pause rule (the likely cause of the remaining mid-sentence breaks); the transcript writer's 2 s merge may rejoin split sentences in saved transcripts; noise cancellation is a later feature; the Android app tests CI job hung once for 30 minutes (cause unknown).
+- **Done 2026-12-11**: #59 closed as completed and #58 closed as not planned.
 - **Next, in order:**
-  1. **Close #59** after the scope check against what shipped, and decide **#58** (likely moot now that the local model is primary).
-  2. **#72 documentation drift**: one docs PR for the remaining findings.
-  3. **Define the macOS distribution unit** (Developer ID signing and notarisation) for the Zip Broadcast alpha; the owner assigns the number. The desktop engine, its other prerequisite, is done.
-  4. **Toolchain window before about February 2027**: #54, AGP 9 / Gradle 9.1 / Kotlin 2.3.20, #55; then #57, branding (#56), #81, and Unit 9 (Phase 2 close), which Units 12 and 13 (Alpha 2) wait for.
+  1. **#72 documentation drift**: one docs PR for the remaining findings.
+  2. **Define the macOS distribution unit** (Developer ID signing and notarisation) for the Zip Broadcast alpha; the owner assigns the number. The desktop engine, its other prerequisite, is done.
+  3. **Toolchain window before about February 2027**: #54, AGP 9 / Gradle 9.1 / Kotlin 2.3.20, #55; then #57, branding (#56), #81, and Unit 9 (Phase 2 close), which Units 12 and 13 (Alpha 2) wait for.
   The 2026-12-08 block below is history.
 
 **Current Stage (updated 2026-12-08, after the PR #74 merge)**: CONSTRUCTION Phase 2, between units. Unit 14 Tier A is merged: desktop (PR #69, `ed9ab09`) and mobile (PR #74, `30295aa`, 2026-12-08T19:36Z). Android app tests run in CI; iOS app tests run locally only (owner, 2026-12-08). Summary, runbook and CI record: `construction/automated-test-suite/code/mobile-code-summary.md`. Android CI has one clean run since the emulator popup fix, so its stability is not yet shown. The 2026-12-06 block below is history.

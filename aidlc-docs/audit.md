@@ -5776,8 +5776,6 @@ Awaiting the owner's approval of the record.
 
 ---
 
----
-
 ## Unit 15: merged; local cleanup
 **Timestamp**: 2026-12-11T19:30:00Z
 **User Input**: "No, we do not need to provide openhands with any proof. Let's merge the PR and move forward"; "we need to get rid of the opencode.json from version control and ignore it locally. we need to delete the ai-dlc clone directory ..."; "yes" (close-out of Unit 15 and the #59 and #58 check, then the macOS distribution unit)
