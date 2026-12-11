@@ -1,6 +1,7 @@
 # Functional Design Amendment 03: silent continuous captioning on Android, and the emulator QA decisions
 
 **Unit**: 10, Mobile Platform Readiness (S-22). **Date**: 2026-10-26. **Revision**: 1. **Status**: APPROVED by James Petersen, 2026-10-26, with D-1 = refuse below Android 13 and D-2 = 60 minutes (section 12). Sections 6 to 8 record decisions James Petersen has already made (2026-10-26); they are being built under plan Step 29b and are listed here so the design record is complete.
+**Superseded in part by Unit 15 (merged 2026-12-11, issue #59):** the engine choice below no longer applies. The local Nemotron 3.5 model is the primary engine on iOS and Android, and the device recogniser described here is the labelled fallback, used when no local model is ready or it fails to start. This document is otherwise unchanged. See `construction/local-model-stt/functional-design/functional-spec.md`, section 1.
 **Amendments 01 and 02 stand.** This amendment replaces Amendment 01's restart loop **on Android only** (iOS keeps it) and adds rules; every change to earlier documents is named in section 10.
 **Why**: the Step 30 emulator QA answered the Amendment 01 device-pass observation (a), "Does Android play a chime on each internal restart? Acceptable for Alpha 1?", with **no** (James Petersen, 2026-10-26: "it should be silently running, with only the sound emitting on user interaction (start/stop/pause)"). NFR section 8 says a "no" returns to design, not to tuning.
 

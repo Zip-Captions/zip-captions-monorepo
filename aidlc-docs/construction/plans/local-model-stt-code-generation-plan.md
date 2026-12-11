@@ -100,7 +100,7 @@ All interactive widgets in steps 35 to 40 get stable keys for tests.
 - [x] **43. macOS Zip Broadcast** (BR12.5). `com.apple.security.device.audio-input` in `Release.entitlements` and `DebugProfile.entitlements`; `NSMicrophoneUsageDescription` with the text in the specification.
 - [x] **44. Backup exclusion channel** (D4; BR4.8). iOS and macOS Runners, called by the installer after creating the model directory.
 - [x] **45. Release check** (CI). `release-check.yml` and a script in `tool/`: print the bundle's merged-manifest permissions, fail on one outside the expected set or if the network security configuration is missing. The set is fixed from the first release build's output and shown to the owner. Path filters extended.
-- [ ] **46. Build verify.** No change expected. Confirm Linux, Windows and macOS still compile on the first CI run (after a PR is approved); a missing Linux build library goes in that job's `ci_apt_install.sh` arguments.
+- [x] **46. Build verify.** No change expected. Confirm Linux, Windows and macOS still compile on the first CI run (after a PR is approved); a missing Linux build library goes in that job's `ci_apt_install.sh` arguments. Done 2026-12-11: the CI builds for Linux, Windows, macOS, Android and iOS passed on `a146f0d` (PR #82).
 
 ### Part H: cleanup, app flows, gates
 

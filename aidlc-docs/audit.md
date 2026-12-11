@@ -5775,3 +5775,12 @@ Awaiting the owner's approval of the record.
 **AI Response**: Ran the real model with two inputs on different microphones: the built-in microphone, and BlackHole 2ch as a virtual microphone fed a second clip through `ffmpeg`. Each input captioned only its own clip (13 errors of 256 against its own, 210 of 174 against the other; 31 of 242 and 203 of 107 for the second). Both inputs were set through the settings screen. A real USB microphone and unplugging were not covered. Temporary tests removed; saved inputs restored.
 
 ---
+
+---
+
+## Unit 15: merged; local cleanup
+**Timestamp**: 2026-12-11T19:30:00Z
+**User Input**: "No, we do not need to provide openhands with any proof. Let's merge the PR and move forward"; "we need to get rid of the opencode.json from version control and ignore it locally. we need to delete the ai-dlc clone directory ..."; "yes" (close-out of Unit 15 and the #59 and #58 check, then the macOS distribution unit)
+**AI Response**: PR #82 squash-merged into `develop` (`38a5670`; #75 closed). OpenHands' second review (head `5e016b4`) found no code defect and asked only for live evidence; the owner chose to merge without it. PR #83 stops tracking `opencode.json` (per-machine permissions); the `ai-dlc` clone was deleted by the owner. Merged remote branches were deleted after checking each tip against its PR. Close-out edits: state file (Unit 15 marked merged, new Current Stage, G10 and silence-rule backlog entries marked resolved), plan step 46 ticked.
+
+---
