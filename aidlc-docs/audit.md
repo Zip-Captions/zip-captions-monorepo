@@ -5754,3 +5754,17 @@ Awaiting the owner's approval of the record.
 **AI Response**: A subagent reviewed the commit. Fixed: a failed input's live line is made final; splitter abbreviations, initials, German dates, Indic and Arabic marks, CJK closing punctuation; Retry once a shared microphone is changed; dashboard preview keeps a line per input; the external and pop-out windows trim old finals before the live line; transcript merging adds no space between Chinese or Japanese characters. CI test CAP-6 gave two inputs the same microphone and was corrected. Analyze clean; zip_core 1521 passed and 5 skipped, zip_broadcast 254, zip_captions 461, macOS app suite 45. Mac real-model run: word errors English 31 of 242, French 36 of 235; longest segment 11.8 s. CI Android job hung to its 30 minute limit with no output; cause unknown. macOS and iOS CI jobs got no runner.
 
 ---
+
+## Unit 15: real model on the iPhone 11 Pro after the segment changes
+**Timestamp**: 2026-12-11T16:50:00Z
+**User Input**: "ready, proceed"; "You're supposed to drive the device fully without me, you can use the same approach for testing on the device using xcode as we did before"; "make a note in our project that this is the method for testing on a physical iOS device"; "done"
+**AI Response**: CI green on a146f0d (CodeRabbit skipped). Patrol test driven by Xcode, same 90 s clips played from the Mac: English 35 word errors of 242, 15 segments (8 sentence, 1 clause, 2 length, 4 short), longest 11.2 s; French 43 of 235, 15 segments (4 sentence, 2 clause, 1 length, 8 short), longest 9.0 s. The device first needed its passcode to enable UI Automation. Method recorded in `packages/zip_captions/AGENTS.md`. Temporary tests removed.
+
+---
+
+## Unit 15: real model on the Pixel 6
+**Timestamp**: 2026-12-11T17:30:00Z
+**User Input**: "pixel is free, proceed testing on it"; "proceed"
+**AI Response**: Patrol test on the Pixel 6, debug build. The model was offered, downloaded and installed through the app in 166 s, and the microphone dialog answered. Same 90 s clips played from the Mac: English 29 word errors of 242, 17 segments (9 sentence, 2 clause, 1 length, 5 short), longest 9.5 s; French 51 of 235, 15 segments (7 sentence, 2 clause, 1 length, 5 short), longest 7.8 s. The screen was held awake for the run and released after. Temporary test removed. Delay, memory and a long session were not measured.
+
+---
