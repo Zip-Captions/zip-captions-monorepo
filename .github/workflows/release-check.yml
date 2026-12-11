@@ -17,6 +17,7 @@ on:
       - "packages/*/pubspec.yaml"
       - "packages/zip_captions/android/**"
       - "tool/check_release_has_no_patrol.sh"
+      - "tool/check_release_manifest.sh"
       - ".github/workflows/release-check.yml"
 
 permissions:
@@ -77,3 +78,9 @@ jobs:
           args=("$out/bundle/release/app-release.aab")
           if [ -f "$mapping" ]; then args+=("$mapping"); fi
           bash tool/check_release_has_no_patrol.sh "${args[@]}"
+
+      - name: Check the release permissions and network configuration
+        run: |
+          bash tool/check_release_manifest.sh \
+            packages/zip_captions/build/app/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml \
+            packages/zip_captions/android/app/src/main/res/xml

@@ -11,7 +11,9 @@ import 'package:zip_captions/src/widgets/language_pack_section.dart';
 import 'package:zip_captions/src/widgets/pop_out_controls.dart';
 import 'package:zip_captions/src/widgets/pop_out_scope.dart';
 import 'package:zip_captions/src/widgets/recording_controls_bar.dart';
+import 'package:zip_captions/src/widgets/session_engine_views.dart';
 import 'package:zip_captions/src/widgets/speech_explainer_gate.dart';
+import 'package:zip_captions/src/widgets/speech_model_offer.dart';
 import 'package:zip_captions/src/widgets/start_failure_view.dart';
 import 'package:zip_core/zip_core.dart';
 
@@ -89,6 +91,44 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
     setState(() {
       _startFailure = state is IdleState && error != null ? error : null;
     });
+    if (_startFailure == null) await _offerModelAtStart();
+  }
+
+  /// BR4.1: where the device recogniser stands in for a model that is not
+  /// installed, the model is offered once per launch.
+  Future<void> _offerModelAtStart() async {
+    final selection = ref.read(sessionEngineStatusNotifierProvider).selection;
+    if (selection?.reason != ReasonKind.noModelInstalledUsingDevice) return;
+    final model = await ref
+        .read(modelDownloadControllerProvider.notifier)
+        .takeStartOffer(ref.read(resolvedLocaleIdProvider));
+    if (model == null || !mounted) return;
+    await offerSpeechModel(context, ref, model, sessionActive: true);
+  }
+
+  /// Runs one of the ways forward of a refused start (BR1.5).
+  Future<void> _recover(
+    RecoveryAction action,
+    SelectionResult selection,
+  ) async {
+    switch (action) {
+      case RecoveryAction.retry:
+        await _retry();
+      case RecoveryAction.useAutomaticThisSession:
+        ref.read(sessionEnginePickerProvider)?.useAutomaticOnce();
+        await _retry();
+      case RecoveryAction.downloadModel:
+      case RecoveryAction.downloadAgain:
+        final models = await ref.read(localModelsProvider.future);
+        final matches = models.where((m) => m.modelId == selection.modelId);
+        if (matches.isEmpty || !mounted) return;
+        final installed = await offerSpeechModel(context, ref, matches.first);
+        if (installed && mounted) await _retry();
+      case RecoveryAction.checkModel:
+      case RecoveryAction.openEngineSettings:
+      case RecoveryAction.changeLanguage:
+        await context.push<void>('/settings');
+    }
   }
 
   /// Re-runs `start()` from the failure panel's "Try again".
@@ -173,7 +213,10 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
         int? inactivityMinutes;
         if (stopReason == SessionStopReason.inactivity) {
           final timeout = ref.read(speechInactivityTimeoutProvider);
-          inactivityMinutes = timeout.inMinutes < 1 ? 1 : timeout.inMinutes;
+          final minutes = timeout?.inMinutes;
+          if (minutes != null) {
+            inactivityMinutes = minutes < 1 ? 1 : minutes;
+          }
         }
         // The save outcome. Q-2 (Amendment 03 section 7, Step 29b): the
         // outcome read here is this session's, because the writer target owns
@@ -229,6 +272,27 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
       onStart: _startIfNeeded,
       onBackToHome: () => context.go('/'),
       builder: (context) {
+        final selection = ref.watch(
+          sessionEngineStatusNotifierProvider.select(
+            (status) => status.selection,
+          ),
+        );
+        if (failure != null &&
+            strings != null &&
+            selection != null &&
+            startNeedsAction(selection)) {
+          return Scaffold(
+            body: StartOutcomeMessage(
+              selection: selection,
+              language: languageDisplayName(
+                ref.read(resolvedLocaleIdProvider),
+              ),
+              strings: strings,
+              onAction: (action) => unawaited(_recover(action, selection)),
+              onBack: () => context.go('/'),
+            ),
+          );
+        }
         if (failure != null && strings != null) {
           // BR-U10-10: the failure panel replaces the caption area, and the
           // controls bar is gone with it (it would spin forever on
@@ -267,9 +331,21 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
           state: state,
           notifier: notifier,
           recordingNotifier: recordingNotifier,
+          strings: strings,
         );
       },
     );
+  }
+
+  /// BR1.8: a download that finished while a fallback captions is used from
+  /// the next start.
+  bool _modelReady(WidgetRef ref) {
+    final status = ref.watch(sessionEngineStatusNotifierProvider);
+    if (!(status.selection?.isFallback ?? false)) return false;
+    return ref
+        .watch(modelDownloadControllerProvider)
+        .values
+        .any((progress) => progress.phase == InstallPhase.done);
   }
 
   Widget _buildCaptionBody({
@@ -279,6 +355,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
     required RecordingState state,
     required DisplaySettingsNotifier notifier,
     required RecordingStateNotifier recordingNotifier,
+    required ZcStrings? strings,
   }) {
     return Scaffold(
       body: Stack(
@@ -287,6 +364,14 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
             onTap: () => setState(() => _showAppearancePanel = false),
             child: Column(
               children: [
+                if (strings != null)
+                  Consumer(
+                    builder: (context, ref, _) => SessionEngineBanner(
+                      status: ref.watch(sessionEngineStatusNotifierProvider),
+                      strings: strings,
+                      modelReady: _modelReady(ref),
+                    ),
+                  ),
                 // UX-PIP-05 as v1 ships it: while popped out the captions are
                 // in the pop-out, so the hint and the return action take the
                 // caption surface's place in the main window. They go with

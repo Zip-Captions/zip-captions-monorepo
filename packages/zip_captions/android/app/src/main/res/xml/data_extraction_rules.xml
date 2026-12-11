@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unit 15 (BR4.8): the downloaded speech models are neither backed up nor
+     transferred (Android 12 and later). -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="speech_models/"/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="speech_models/"/>
+    </device-transfer>
+</data-extraction-rules>

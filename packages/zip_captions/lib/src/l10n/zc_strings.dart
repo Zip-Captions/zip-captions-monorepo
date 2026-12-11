@@ -50,6 +50,10 @@ class ZcStrings {
 
   String _value(String key) => _values[key] ?? key;
 
+  /// The copy of [key], or the key itself where there is none. For the
+  /// getters kept in extensions.
+  String copy(String key) => _value(key);
+
   /// Fills the one `{sessionName}` placeholder in [key].
   String _withName(String key, String sessionName) =>
       _value(key).replaceAll('{sessionName}', sessionName);
@@ -349,6 +353,9 @@ class ZcStrings {
 
   /// Settings section header for app information (NFR-U11-PRV-01).
   String get settingsAboutSection => _value('settingsAboutSection');
+
+  /// Settings row that opens the licences screen.
+  String get settingsLicences => _value('settingsLicences');
 
   /// Settings row that opens the public privacy policy.
   String get settingsPrivacyPolicy => _value('settingsPrivacyPolicy');

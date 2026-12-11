@@ -1,0 +1,42 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "local-model-stt",
+  "upstream_ids": [
+    "NFR-U15-PERF-01", "NFR-U15-PERF-02", "NFR-U15-PERF-03", "NFR-U15-PERF-04", "NFR-U15-PERF-05", "NFR-U15-PERF-06",
+    "NFR-U15-SEC-01", "NFR-U15-SEC-02", "NFR-U15-SEC-03", "NFR-U15-SEC-04", "NFR-U15-SEC-05", "NFR-U15-SEC-06",
+    "NFR-U15-SCAL-01", "NFR-U15-SCAL-02", "NFR-U15-SCAL-03",
+    "NFR-U15-REL-01", "NFR-U15-REL-02", "NFR-U15-REL-03", "NFR-U15-REL-04", "NFR-U15-REL-05", "NFR-U15-REL-06",
+    "NFR-U15-OBS-01", "NFR-U15-OBS-02",
+    "NFR-U15-TEST-01", "NFR-U15-TEST-02", "NFR-U15-TEST-03", "NFR-U15-TEST-04", "NFR-U15-TEST-05"
+  ],
+  "coverage": [
+    { "id": "NFR-U15-PERF-01", "status": "OK", "target": "monitoring-design.md metrics (Build and Test harness)" },
+    { "id": "NFR-U15-PERF-02", "status": "N/A", "target": "in-process isolate; no infrastructure" },
+    { "id": "NFR-U15-PERF-03", "status": "OK", "target": "monitoring-design.md metrics; install progress needs no infrastructure" },
+    { "id": "NFR-U15-PERF-04", "status": "OK", "target": "monitoring-design.md metrics; harness kept outside packages/ and release builds" },
+    { "id": "NFR-U15-PERF-05", "status": "N/A", "target": "memory budget; no infrastructure" },
+    { "id": "NFR-U15-PERF-06", "status": "OK", "target": "monitoring-design.md metrics" },
+    { "id": "NFR-U15-SEC-01", "status": "OK", "target": "monitoring-design.md logs: localSttLog only, no upload" },
+    { "id": "NFR-U15-SEC-02", "status": "OK", "target": "infrastructure-specification.md section 1: https only, catalog-listed hosts only, cleartext forbidden (Android network security configuration), no inbound networking" },
+    { "id": "NFR-U15-SEC-03", "status": "OK", "target": "infrastructure-specification.md section 3 row 5 (pubspec changes only after the SECURITY-10 approvals)" },
+    { "id": "NFR-U15-SEC-04", "status": "OK", "target": "infrastructure-specification.md section 2: pinned size and SHA-256 per file; section 1 storage" },
+    { "id": "NFR-U15-SEC-05", "status": "OK", "target": "infrastructure-specification.md section 1: docs/licences/nemotron-3.5.md, LicenseRegistry, no acceptance step" },
+    { "id": "NFR-U15-SEC-06", "status": "OK", "target": "infrastructure-specification.md section 1: app-private directory excluded from backups" },
+    { "id": "NFR-U15-SCAL-01", "status": "N/A", "target": "in-process; no infrastructure" },
+    { "id": "NFR-U15-SCAL-02", "status": "OK", "target": "infrastructure-specification.md section 3 rows 3 and 4: macOS audio-input entitlement and usage string" },
+    { "id": "NFR-U15-SCAL-03", "status": "OK", "target": "infrastructure-specification.md section 1: catalog file with URL lists per file set" },
+    { "id": "NFR-U15-REL-01", "status": "N/A", "target": "application behaviour; no infrastructure" },
+    { "id": "NFR-U15-REL-02", "status": "N/A", "target": "application behaviour; catalog holds the limit" },
+    { "id": "NFR-U15-REL-03", "status": "N/A", "target": "application behaviour; no infrastructure" },
+    { "id": "NFR-U15-REL-04", "status": "OK", "target": "infrastructure-specification.md section 1: sizing and the 1.5 GB figure" },
+    { "id": "NFR-U15-REL-05", "status": "N/A", "target": "accepted risk carried to Build and Test; no infrastructure" },
+    { "id": "NFR-U15-REL-06", "status": "OK", "target": "cicd-pipeline.md rollback: catalog edit in an app release; installed models untouched" },
+    { "id": "NFR-U15-OBS-01", "status": "OK", "target": "monitoring-design.md: no telemetry, local logs only" },
+    { "id": "NFR-U15-OBS-02", "status": "OK", "target": "monitoring-design.md metrics, numbers only" },
+    { "id": "NFR-U15-TEST-01", "status": "OK", "target": "cicd-pipeline.md: ci.yml melos test" },
+    { "id": "NFR-U15-TEST-02", "status": "OK", "target": "cicd-pipeline.md: property tests in ci.yml, catalog parse test" },
+    { "id": "NFR-U15-TEST-03", "status": "N/A", "target": "test seams; no infrastructure" },
+    { "id": "NFR-U15-TEST-04", "status": "N/A", "target": "Build and Test activity; no infrastructure" },
+    { "id": "NFR-U15-TEST-05", "status": "N/A", "target": "Build and Test activity; no infrastructure" }
+  ]
+}

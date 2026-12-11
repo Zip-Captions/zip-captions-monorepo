@@ -16,11 +16,12 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AudioInputConfig {
 
-/// Platform device identifier, used as the STT sourceId.
+/// Identifies this input; used as the STT sourceId.
  String get deviceId;/// Human-readable device name from the OS.
  String get name;/// Display label assigned by the user (e.g. "Presenter").
  String get label;/// Colour index (0–3) selecting from AudioInputVisualStyle.
- int get colorIndex;
+ int get colorIndex;/// The microphone to open; `null` is the system default (BR6.3).
+ String? get captureDeviceId;
 /// Create a copy of AudioInputConfig
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -34,20 +35,20 @@ $AudioInputConfigCopyWith<AudioInputConfig> get copyWith => _$AudioInputConfigCo
 @override
 bool operator ==(Object other) {
   final _this = this as AudioInputConfig;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AudioInputConfig&&(identical(other.deviceId, _this.deviceId) || other.deviceId == _this.deviceId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.colorIndex, _this.colorIndex) || other.colorIndex == _this.colorIndex));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AudioInputConfig&&(identical(other.deviceId, _this.deviceId) || other.deviceId == _this.deviceId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.colorIndex, _this.colorIndex) || other.colorIndex == _this.colorIndex)&&(identical(other.captureDeviceId, _this.captureDeviceId) || other.captureDeviceId == _this.captureDeviceId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as AudioInputConfig;
-  return Object.hash(runtimeType,_this.deviceId,_this.name,_this.label,_this.colorIndex);
+  return Object.hash(runtimeType,_this.deviceId,_this.name,_this.label,_this.colorIndex,_this.captureDeviceId);
 }
 
 @override
 String toString() {
   final _this = this as AudioInputConfig;
-  return 'AudioInputConfig(deviceId: ${_this.deviceId}, name: ${_this.name}, label: ${_this.label}, colorIndex: ${_this.colorIndex})';
+  return 'AudioInputConfig(deviceId: ${_this.deviceId}, name: ${_this.name}, label: ${_this.label}, colorIndex: ${_this.colorIndex}, captureDeviceId: ${_this.captureDeviceId})';
 }
 
 
@@ -58,7 +59,7 @@ abstract mixin class $AudioInputConfigCopyWith<$Res>  {
   factory $AudioInputConfigCopyWith(AudioInputConfig value, $Res Function(AudioInputConfig) _then) = _$AudioInputConfigCopyWithImpl;
 @useResult
 $Res call({
- String deviceId, String name, String label, int colorIndex
+ String deviceId, String name, String label, int colorIndex, String? captureDeviceId
 });
 
 
@@ -75,13 +76,14 @@ class _$AudioInputConfigCopyWithImpl<$Res>
 
 /// Create a copy of AudioInputConfig
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? deviceId = null,Object? name = null,Object? label = null,Object? colorIndex = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? deviceId = null,Object? name = null,Object? label = null,Object? colorIndex = null,Object? captureDeviceId = freezed,}) {
   return _then(AudioInputConfig(
 deviceId: null == deviceId ? _self.deviceId : deviceId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String,colorIndex: null == colorIndex ? _self.colorIndex : colorIndex // ignore: cast_nullable_to_non_nullable
-as int,
+as int,captureDeviceId: freezed == captureDeviceId ? _self.captureDeviceId : captureDeviceId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -166,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String deviceId,  String name,  String label,  int colorIndex)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String deviceId,  String name,  String label,  int colorIndex,  String? captureDeviceId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AudioInputConfig() when $default != null:
-return $default(_that.deviceId,_that.name,_that.label,_that.colorIndex);case _:
+return $default(_that.deviceId,_that.name,_that.label,_that.colorIndex,_that.captureDeviceId);case _:
   return orElse();
 
 }
@@ -187,10 +189,10 @@ return $default(_that.deviceId,_that.name,_that.label,_that.colorIndex);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String deviceId,  String name,  String label,  int colorIndex)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String deviceId,  String name,  String label,  int colorIndex,  String? captureDeviceId)  $default,) {final _that = this;
 switch (_that) {
 case _AudioInputConfig():
-return $default(_that.deviceId,_that.name,_that.label,_that.colorIndex);case _:
+return $default(_that.deviceId,_that.name,_that.label,_that.colorIndex,_that.captureDeviceId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +209,10 @@ return $default(_that.deviceId,_that.name,_that.label,_that.colorIndex);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String deviceId,  String name,  String label,  int colorIndex)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String deviceId,  String name,  String label,  int colorIndex,  String? captureDeviceId)?  $default,) {final _that = this;
 switch (_that) {
 case _AudioInputConfig() when $default != null:
-return $default(_that.deviceId,_that.name,_that.label,_that.colorIndex);case _:
+return $default(_that.deviceId,_that.name,_that.label,_that.colorIndex,_that.captureDeviceId);case _:
   return null;
 
 }
@@ -222,10 +224,10 @@ return $default(_that.deviceId,_that.name,_that.label,_that.colorIndex);case _:
 @JsonSerializable()
 
 class _AudioInputConfig implements AudioInputConfig {
-  const _AudioInputConfig({required this.deviceId, required this.name, this.label = '', this.colorIndex = 0});
+  const _AudioInputConfig({required this.deviceId, required this.name, this.label = '', this.colorIndex = 0, this.captureDeviceId});
   factory _AudioInputConfig.fromJson(Map<String, dynamic> json) => _$AudioInputConfigFromJson(json);
 
-/// Platform device identifier, used as the STT sourceId.
+/// Identifies this input; used as the STT sourceId.
 @override final  String deviceId;
 /// Human-readable device name from the OS.
 @override final  String name;
@@ -233,6 +235,8 @@ class _AudioInputConfig implements AudioInputConfig {
 @override@JsonKey() final  String label;
 /// Colour index (0–3) selecting from AudioInputVisualStyle.
 @override@JsonKey() final  int colorIndex;
+/// The microphone to open; `null` is the system default (BR6.3).
+@override final  String? captureDeviceId;
 
 /// Create a copy of AudioInputConfig
 /// with the given fields replaced by the non-null parameter values.
@@ -247,18 +251,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AudioInputConfig&&(identical(other.deviceId, deviceId) || other.deviceId == deviceId)&&(identical(other.name, name) || other.name == name)&&(identical(other.label, label) || other.label == label)&&(identical(other.colorIndex, colorIndex) || other.colorIndex == colorIndex));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AudioInputConfig&&(identical(other.deviceId, deviceId) || other.deviceId == deviceId)&&(identical(other.name, name) || other.name == name)&&(identical(other.label, label) || other.label == label)&&(identical(other.colorIndex, colorIndex) || other.colorIndex == colorIndex)&&(identical(other.captureDeviceId, captureDeviceId) || other.captureDeviceId == captureDeviceId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,deviceId,name,label,colorIndex);
+    return Object.hash(runtimeType,deviceId,name,label,colorIndex,captureDeviceId);
 }
 
 @override
 String toString() {
-    return 'AudioInputConfig(deviceId: $deviceId, name: $name, label: $label, colorIndex: $colorIndex)';
+    return 'AudioInputConfig(deviceId: $deviceId, name: $name, label: $label, colorIndex: $colorIndex, captureDeviceId: $captureDeviceId)';
 }
 
 
@@ -269,7 +273,7 @@ abstract mixin class _$AudioInputConfigCopyWith<$Res> implements $AudioInputConf
   factory _$AudioInputConfigCopyWith(_AudioInputConfig value, $Res Function(_AudioInputConfig) _then) = __$AudioInputConfigCopyWithImpl;
 @override @useResult
 $Res call({
- String deviceId, String name, String label, int colorIndex
+ String deviceId, String name, String label, int colorIndex, String? captureDeviceId
 });
 
 
@@ -286,13 +290,14 @@ class __$AudioInputConfigCopyWithImpl<$Res>
 
 /// Create a copy of AudioInputConfig
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? deviceId = null,Object? name = null,Object? label = null,Object? colorIndex = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? deviceId = null,Object? name = null,Object? label = null,Object? colorIndex = null,Object? captureDeviceId = freezed,}) {
   return _then(_AudioInputConfig(
 deviceId: null == deviceId ? _self.deviceId : deviceId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String,colorIndex: null == colorIndex ? _self.colorIndex : colorIndex // ignore: cast_nullable_to_non_nullable
-as int,
+as int,captureDeviceId: freezed == captureDeviceId ? _self.captureDeviceId : captureDeviceId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

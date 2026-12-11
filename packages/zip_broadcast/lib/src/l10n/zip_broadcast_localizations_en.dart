@@ -248,6 +248,23 @@ class ZipBroadcastLocalizationsEn extends ZipBroadcastLocalizations {
   String get audioSourceRemoveTooltip => 'Remove';
 
   @override
+  String get audioSourceDevice => 'Microphone';
+
+  @override
+  String get audioInputSharedMicrophone =>
+      'Not captioning: another input may use this microphone. Choose a different microphone for each input.';
+
+  @override
+  String get audioSourceSystemDefault => 'System default';
+
+  @override
+  String get audioSourceDeviceUnavailable => 'Not connected';
+
+  @override
+  String get audioSourceOneInputOnly =>
+      'This computer can open one microphone at a time. Only the first input will caption.';
+
+  @override
   String get audioSourceNewInputName => 'New Input';
 
   @override
@@ -434,6 +451,12 @@ class ZipBroadcastLocalizationsEn extends ZipBroadcastLocalizations {
   String get broadcastAudioInputStatusActive => 'active';
 
   @override
+  String get broadcastAudioInputStatusStarting => 'starting';
+
+  @override
+  String get broadcastAudioInputStatusPaused => 'paused';
+
+  @override
   String get broadcastAudioInputStatusError => 'error';
 
   @override
@@ -523,4 +546,299 @@ class ZipBroadcastLocalizationsEn extends ZipBroadcastLocalizations {
 
   @override
   String get popOutOpenFailed => 'The pop-out window could not be opened';
+
+  @override
+  String get modelOfferTitle => 'Download the speech model';
+
+  @override
+  String modelOfferBody(String size) {
+    return 'Captions run on this computer. The model is $size and is needed once.';
+  }
+
+  @override
+  String modelOfferRequirements(String storage, String memory) {
+    return 'Needs $storage of free space while installing and about $memory of memory.';
+  }
+
+  @override
+  String get modelOfferWifiAdvice => 'Wi-Fi is recommended.';
+
+  @override
+  String get modelOfferConnectionWarning =>
+      'This app cannot tell whether you are on Wi-Fi or mobile data. Mobile data charges may apply.';
+
+  @override
+  String modelLicenceLine(String licenceName) {
+    return 'Licence: $licenceName';
+  }
+
+  @override
+  String get modelNotNow => 'Not now';
+
+  @override
+  String get modelDownload => 'Download';
+
+  @override
+  String get modelCancel => 'Cancel';
+
+  @override
+  String get modelPhaseDownloading => 'Downloading';
+
+  @override
+  String get modelPhaseVerifying => 'Checking';
+
+  @override
+  String get modelPhaseExtracting => 'Installing';
+
+  @override
+  String modelPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get modelDownloadDone => 'The speech model is installed.';
+
+  @override
+  String get modelDownloadFailedNetwork =>
+      'The download was interrupted. You can try again and it will continue.';
+
+  @override
+  String get modelDownloadFailedIntegrity =>
+      'The downloaded file did not pass its check. Download it again.';
+
+  @override
+  String modelDownloadFailedStorage(String size) {
+    return 'Not enough free space. $size is needed.';
+  }
+
+  @override
+  String get modelDownloadFailedGeneric =>
+      'The model could not be installed. Download it again.';
+
+  @override
+  String get modelDownloadTryAgain => 'Try again';
+
+  @override
+  String get modelStateNotInstalled => 'Not installed';
+
+  @override
+  String get modelStateInstalled => 'Installed';
+
+  @override
+  String get modelStateCorrupt => 'Needs to be downloaded again';
+
+  @override
+  String get modelRemoveDownload => 'Remove download';
+
+  @override
+  String get modelRemove => 'Remove';
+
+  @override
+  String get modelRemoveInUse => 'In use by this session';
+
+  @override
+  String get modelCheck => 'Check model';
+
+  @override
+  String get modelCheckOk => 'The model files are complete.';
+
+  @override
+  String get modelCheckCorrupt =>
+      'The model files are damaged. Download it again.';
+
+  @override
+  String get engineSettingTitle => 'Speech engine';
+
+  @override
+  String get engineAutomatic => 'Automatic';
+
+  @override
+  String engineInUse(String name) {
+    return 'Engine: $name';
+  }
+
+  @override
+  String reasonFitsAndCoversLanguage(String language) {
+    return 'Fits this computer and covers $language';
+  }
+
+  @override
+  String get reasonOnlyModelFits =>
+      'The only speech model that fits this computer';
+
+  @override
+  String get reasonExplicitChoiceNotInstalled =>
+      'The speech model you chose is not installed.';
+
+  @override
+  String get reasonExplicitChoiceNeedsDownloadAgain =>
+      'The speech model you chose is damaged. Download it again.';
+
+  @override
+  String get reasonExplicitChoiceNotSupportedHere =>
+      'The speech model you chose cannot run on this computer.';
+
+  @override
+  String reasonExplicitChoiceLanguageNotCovered(String language) {
+    return 'The speech model you chose does not cover $language.';
+  }
+
+  @override
+  String get reasonExplicitChoiceFailedToStart =>
+      'The speech model you chose could not start.';
+
+  @override
+  String get engineDeviceRecogniser => 'Device recogniser';
+
+  @override
+  String get engineFallbackSuffix => 'fallback';
+
+  @override
+  String get reasonNoModelInstalledUsingDevice =>
+      'No speech model is installed yet, so the device recogniser is used';
+
+  @override
+  String get reasonLocalFailedUsingDevice =>
+      'The speech model could not start, so the device recogniser is used for this session';
+
+  @override
+  String get reasonDeviceBelowRequirementsUsingDevice =>
+      'This device is below the speech model\'s requirements, so the device recogniser is used';
+
+  @override
+  String reasonLanguageNotCoveredUsingDevice(String language) {
+    return 'No speech model covers $language, so the device recogniser is used';
+  }
+
+  @override
+  String get reasonWaitingForModel =>
+      'Captioning starts when the speech model is installed.';
+
+  @override
+  String get reasonNoModelFitsThisComputer =>
+      'No speech model fits this computer.';
+
+  @override
+  String reasonNoModelCoversLanguage(String language) {
+    return 'No speech model covers $language.';
+  }
+
+  @override
+  String labelAccuracyHigh(String language) {
+    return 'High accuracy for $language';
+  }
+
+  @override
+  String labelAccuracyGood(String language) {
+    return 'Good accuracy for $language';
+  }
+
+  @override
+  String labelAccuracyFair(String language) {
+    return 'Fair accuracy for $language';
+  }
+
+  @override
+  String labelAccuracyLower(String language) {
+    return 'Lower accuracy for $language';
+  }
+
+  @override
+  String get labelDelayHalfSecond => 'Captions appear in about half a second';
+
+  @override
+  String get labelDelayUnderSecond => 'Captions appear in under a second';
+
+  @override
+  String get labelDelaySecondOrTwo => 'Captions appear in a second or two';
+
+  @override
+  String get labelDelaySeveral => 'Captions can lag by several seconds';
+
+  @override
+  String labelNotYetTested(String language) {
+    return 'Not yet tested for $language on this kind of computer';
+  }
+
+  @override
+  String labelLanguageNotCovered(String language) {
+    return 'Does not cover $language';
+  }
+
+  @override
+  String get settingsLicences => 'Licences';
+
+  @override
+  String labelDownloadSize(String size) {
+    return '$size download';
+  }
+
+  @override
+  String labelMemory(String memory) {
+    return 'Needs about $memory of memory';
+  }
+
+  @override
+  String get noticeAudioInterrupted =>
+      'Captioning paused because another app is using the microphone.';
+
+  @override
+  String get noticePreparing => 'Preparing the speech model';
+
+  @override
+  String get noticeBehind => 'Captions are running behind.';
+
+  @override
+  String get bannerNoEngine =>
+      'No speech engine is available on this computer.';
+
+  @override
+  String get bannerUntestedHardware =>
+      'The speech model has not been tested on this kind of computer.';
+
+  @override
+  String noticeAutoPausedSilence(int minutes) {
+    return 'Captioning paused automatically after $minutes minutes without speech.';
+  }
+
+  @override
+  String get noticeInputsLost =>
+      'Captioning paused because every audio input was lost.';
+
+  @override
+  String get inputRetry => 'Retry';
+
+  @override
+  String get sessionResume => 'Resume';
+
+  @override
+  String get silenceSettingTitle => 'Pause after silence';
+
+  @override
+  String get silenceSettingMinutes => 'Minutes of silence';
+
+  @override
+  String get actionDownloadModel => 'Download model';
+
+  @override
+  String get actionDownloadAgain => 'Download again';
+
+  @override
+  String get actionCheckModel => 'Check model';
+
+  @override
+  String get actionChangeLanguage => 'Change language';
+
+  @override
+  String get actionUseAutomaticThisSession => 'Use Automatic for this session';
+
+  @override
+  String get actionRetry => 'Retry';
+
+  @override
+  String get actionOpenEngineSettings => 'Speech engine settings';
+
+  @override
+  String get linuxAudioInputMissing =>
+      'The microphone cannot be opened. Install pulseaudio-utils, which provides parecord.';
 }

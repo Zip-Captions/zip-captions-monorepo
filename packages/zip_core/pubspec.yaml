@@ -27,6 +27,12 @@ dependencies:
   # directly (Infrastructure Design §7). Read-only window creation over a
   # first-party platform channel: no network, no telemetry, no permissions.
   desktop_multi_window: ^0.2.1
+  # device_info_plus: reads physical memory for the speech-model hard limit
+  # (Unit 15). SECURITY-10: nfr-design/security-10-dependency-records.md,
+  # approved 2026-12-10. Imported only by PhysicalMemoryProbe. 13.x needs
+  # win32 6, which share_plus 11 does not allow. Exact: 12.4.0 needs the iOS
+  # 26.1 SDK, and the release Mac has Xcode 26.0.1.
+  device_info_plus: 12.3.0
   dio: ^5.7.0
   drift: ^2.35.3
   flutter:
@@ -56,7 +62,9 @@ dependencies:
   meta: ^1.15.0
   path_provider: ^2.1.5
   permission_handler: ^11.3.1
-  record: ^5.1.2
+  # record: PCM capture for the local engine (Unit 15). SECURITY-10 record
+  # approved 2026-12-10.
+  record: ^7.2.0
   riverpod_annotation: ^4.0.7
   # screen_retriever: display enumeration and connect/disconnect events for the
   # promoted external display enumerator (Unit 8.1). Its supply-chain
@@ -69,7 +77,9 @@ dependencies:
   # (monorepo floor: >=3.10.0 / >=3.38.0).
   screen_retriever: ^0.2.2
   shared_preferences: ^2.5.0
-  sherpa_onnx: ^1.10.31
+  # sherpa_onnx: pinned exactly, a federated set of native binaries (Unit 15;
+  # SECURITY-10 record approved 2026-12-10). Upgrades are deliberate changes.
+  sherpa_onnx: 2.0.3
   speech_to_text: ^7.5.0
   sqlite3: ^3.8.0
   # supabase_flutter: broadcaster auth backend (Unit 2, S-15/SR-01, FR-1.1).
@@ -93,3 +103,8 @@ dev_dependencies:
   plugin_platform_interface: ^2.1.8
   riverpod_generator: ^4.0.9
   very_good_analysis: ^10.0.0
+
+flutter:
+  assets:
+    - assets/licences/nemotron-3.5.md
+    - assets/models/catalog.json

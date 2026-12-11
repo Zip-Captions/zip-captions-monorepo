@@ -86,6 +86,17 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
 
   static const _targetIdValue = 'transcript_writer';
   static const _mergeWindowMs = 2000;
+
+  /// Chinese and Japanese characters, which are written without spaces.
+  static final _unspaced = RegExp(r'[\u3000-\u30ff\u3400-\u9fff\uff00-\uff9f]');
+
+  static String _joined(String first, String second) =>
+      first.isNotEmpty &&
+          second.isNotEmpty &&
+          _unspaced.hasMatch(first[first.length - 1]) &&
+          _unspaced.hasMatch(second[0])
+      ? '$first$second'
+      : '$first $second';
   static const _uuid = Uuid();
   static final _log = Logger('zip_core.TranscriptWriterTarget');
 
@@ -275,7 +286,7 @@ class TranscriptWriterTarget implements CaptionOutputTarget {
       // Within merge window: extend the existing segment in-place.
       // startTimeMs of the prior segment is preserved intentionally.
       final merged = prior.copyWith(
-        text: '${prior.text} ${result.text}',
+        text: _joined(prior.text, result.text),
         endTimeMs: now - sessionStart,
       );
       _lastFinalBySource[sourceId] = merged;

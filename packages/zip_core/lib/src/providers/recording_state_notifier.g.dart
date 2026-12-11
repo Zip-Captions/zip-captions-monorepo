@@ -78,7 +78,7 @@ final class RecordingStateNotifierProvider
 }
 
 String _$recordingStateNotifierHash() =>
-    r'7774fd09a30753b487a72dd443482081a9341243';
+    r'a8bc7c81de19cceb544bfe54d5669054d9fd5925';
 
 /// Recording state machine (BR-01, BR-02, BR-03).
 ///

@@ -10,6 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:zip_broadcast/src/app.dart';
 import 'package:zip_broadcast/src/auth/auth_provider_config.dart';
 import 'package:zip_broadcast/src/providers/broadcast_captioning_starter.dart';
+import 'package:zip_broadcast/src/providers/broadcast_engine_source_provider.dart';
 import 'package:zip_core/overlay.dart';
 import 'package:zip_core/zip_core.dart';
 
@@ -39,6 +40,7 @@ void main(List<String> args) async {
   }
 
   GoogleFonts.config.allowRuntimeFetching = false;
+  registerModelLicences();
   _initLogging();
   final prefs = await SharedPreferences.getInstance();
 
@@ -67,6 +69,21 @@ void main(List<String> args) async {
           ),
         ),
         captioningStarterProvider.overrideWith(BroadcastCaptioningStarter.new),
+        // BR8.3: off until the broadcaster turns it on, and it pauses.
+        silenceDefaultsProvider.overrideWithValue(
+          const SilencePolicy(enabled: false, action: SilenceAction.pause),
+        ),
+        // Scripted captions replace the local model only in a debug build that
+        // asks for them.
+        if (!(kDebugMode && const bool.fromEnvironment('ZIP_FAKE_STT'))) ...[
+          broadcastEngineSourceProvider.overrideWith(localEnginePicker),
+          localSpeechEngineProvider.overrideWithValue(true),
+          broadcastInputLimitProvider.overrideWith(
+            (ref) => ref.watch(pcmCaptureServiceProvider).canOpenSeveralInputs
+                ? maxBroadcastInputs
+                : 1,
+          ),
+        ],
       ],
       child: const ZipBroadcastApp(),
     ),

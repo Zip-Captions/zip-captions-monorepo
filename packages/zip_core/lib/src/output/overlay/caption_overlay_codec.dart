@@ -82,24 +82,18 @@ abstract final class CaptionOverlayCodec {
   /// Encodes [snapshot] to its wire shape.
   ///
   /// The result always fits [maxEncodedBytes]: the oldest final entries are
-  /// dropped until it does. An interim entry is dropped before any final entry,
+  /// dropped until it does, so that the live line stays. An interim entry is
+  /// dropped first only if it could not fit in any frame,
   /// and a final entry that alone exceeds the budget is truncated by codepoints
   /// so a single pathological line cannot make the frame unsendable. The
   /// receiver would reject an oversized payload anyway (BR-U8-24); trimming
   /// here keeps the window on a live frame instead of freezing on the last one.
   static String encodeSnapshot(CaptionOverlaySnapshot snapshot) {
-    var entries = snapshot.entries;
-    var interim = snapshot.interim;
-    var encoded = _encodeSnapshotJson(snapshot, entries, interim);
-
-    while (!_fits(encoded) && (entries.isNotEmpty || interim != null)) {
-      if (interim != null) {
-        interim = null;
-      } else {
-        entries = entries.sublist(1);
-      }
-      encoded = _encodeSnapshotJson(snapshot, entries, interim);
-    }
+    final encoded = _trimmed(
+      snapshot.entries,
+      snapshot.interim,
+      (entries, interim) => _encodeSnapshotJson(snapshot, entries, interim),
+    );
     if (_fits(encoded)) return encoded;
 
     // A single frame with no entries left still does not fit: only the
@@ -108,6 +102,30 @@ abstract final class CaptionOverlayCodec {
   }
 
   static bool _fits(String payload) => _withinSizeGuard(payload);
+
+  /// Encodes with as much dropped as it takes to fit: an interim entry too
+  /// large for any frame first, then the oldest final entries, then the live
+  /// lines of other inputs, and the interim entry last.
+  static String _trimmed(
+    List<CaptionDisplayEntry> allEntries,
+    CaptionDisplayEntry? liveEntry,
+    String Function(List<CaptionDisplayEntry>, CaptionDisplayEntry?) encode,
+  ) {
+    var entries = allEntries;
+    var interim = liveEntry;
+    if (interim != null && !_fits(encode(const [], interim))) interim = null;
+    var encoded = encode(entries, interim);
+    while (!_fits(encoded) && (entries.isNotEmpty || interim != null)) {
+      if (entries.isEmpty) {
+        interim = null;
+      } else {
+        final oldestFinal = entries.indexWhere((entry) => entry.isFinal);
+        entries = [...entries]..removeAt(oldestFinal < 0 ? 0 : oldestFinal);
+      }
+      encoded = encode(entries, interim);
+    }
+    return encoded;
+  }
 
   static String _encodeSnapshotJson(
     CaptionOverlaySnapshot snapshot,
@@ -149,29 +167,16 @@ abstract final class CaptionOverlayCodec {
   /// part of what crosses the channel, and trimming to a snapshot-only budget
   /// would leave an oversized launch by exactly the envelope's size.
   static String encodeLaunch(OverlayWindowLaunch launch) {
-    var entries = launch.snapshot.entries;
-    var interim = launch.snapshot.interim;
-    var encoded = _encodeLaunchJson(
-      launch.config,
-      launch.snapshot,
-      entries,
-      interim,
-    );
-
-    while (!_fits(encoded) && (entries.isNotEmpty || interim != null)) {
-      if (interim != null) {
-        interim = null;
-      } else {
-        entries = entries.sublist(1);
-      }
-      encoded = _encodeLaunchJson(
+    return _trimmed(
+      launch.snapshot.entries,
+      launch.snapshot.interim,
+      (entries, interim) => _encodeLaunchJson(
         launch.config,
         launch.snapshot,
         entries,
         interim,
-      );
-    }
-    return encoded;
+      ),
+    );
   }
 
   static String _encodeLaunchJson(

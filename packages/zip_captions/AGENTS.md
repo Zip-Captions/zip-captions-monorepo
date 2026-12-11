@@ -71,6 +71,30 @@ test/
 - Screen wake lock during active captioning
 - Microphone permission handling per platform
 
+## Testing on a physical iOS device
+
+Drive the whole session with Patrol, which Xcode runs on the device. Nobody taps the phone.
+
+1. Write a temporary test in `patrol_test/` that starts the real app with `runZipCaptions`, taps
+   through the app's own controls, and handles the explainer and system dialogs only if they show.
+   Delete it afterwards; never commit it.
+2. Put the signing team in an xcconfig file outside the repository (`DEVELOPMENT_TEAM`,
+   `CODE_SIGN_STYLE = Automatic`).
+3. Run it:
+
+   ```sh
+   XCODE_XCCONFIG_FILE=<that file> patrol test -t patrol_test/<file> \
+     --device <device id> --release --no-uninstall --verbose
+   ```
+
+   `--no-uninstall` keeps the downloaded speech model and the granted permissions.
+   If the run fails with "Timed out while enabling automation mode", the device is asking for its
+   passcode to enable UI Automation. A person has to enter it; take a screenshot to confirm.
+4. A release build's prints do not reach the log. Show results as text on screen and capture them
+   with `flutter screenshot -d <device id>`. Print counts only, never recognised text.
+5. For speech, play a recorded clip from the computer's speaker next to the device, after a
+   screenshot shows the app recording.
+
 ## Do Not
 
 - Import from `package:zip_broadcast` — the two apps never depend on each other

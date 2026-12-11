@@ -37,6 +37,8 @@
 	<string>$(PRODUCT_COPYRIGHT)</string>
 	<key>NSMainNibFile</key>
 	<string>MainMenu</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Zip Broadcast uses the microphone to turn speech into live captions on this Mac. It doesn't send your audio anywhere.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

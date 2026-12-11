@@ -16,9 +16,6 @@ import 'package:zip_core/src/models/connection_status.dart';
 import 'package:zip_core/src/models/display_settings.dart';
 import 'package:zip_core/src/models/enums.dart';
 import 'package:zip_core/src/models/recording_state.dart';
-import 'package:zip_core/src/models/sherpa_model_catalog.dart';
-import 'package:zip_core/src/models/sherpa_model_download_progress.dart';
-import 'package:zip_core/src/models/sherpa_model_info.dart';
 import 'package:zip_core/src/models/signaling_message.dart';
 import 'package:zip_core/src/models/stt_result.dart';
 import 'package:zip_core/src/models/transcript_search_result.dart';
@@ -183,53 +180,6 @@ final Generator<WakeLockSettings> arbitraryWakeLockSettings = any.combine2(
   (enabled, releaseOnPause) => WakeLockSettings(
     enabled: enabled,
     releaseOnPause: releaseOnPause,
-  ),
-);
-
-/// Generates [SherpaModelCatalogEntry] instances.
-final Generator<SherpaModelCatalogEntry> arbitrarySherpaModelCatalogEntry = any
-    .combine4(
-      any.letterOrDigits,
-      arbitraryLocaleId,
-      any.intInRange(1000, 500000000),
-      any.letterOrDigits,
-      (modelId, locale, sizeBytes, checksum) {
-        final normalizedModelId = modelId.isEmpty ? 'model-0' : modelId;
-        return SherpaModelCatalogEntry(
-          modelId: normalizedModelId,
-          displayName: 'Model $normalizedModelId',
-          primaryLocaleId: locale,
-          downloadSizeBytes: sizeBytes,
-          downloadUrl: 'https://example.com/$normalizedModelId.tar.bz2',
-          sha256Checksum: checksum.isEmpty ? '0' * 64 : checksum,
-        );
-      },
-    );
-
-/// Generates [SherpaModelInfo] instances.
-final Generator<SherpaModelInfo> arbitrarySherpaModelInfo = any.combine2(
-  arbitrarySherpaModelCatalogEntry,
-  any.boolGen,
-  (entry, isDownloaded) => SherpaModelInfo(
-    catalogEntry: entry,
-    isDownloaded: isDownloaded,
-    localPath: isDownloaded ? '/models/${entry.modelId}' : null,
-  ),
-);
-
-/// Generates [SherpaModelDownloadProgress] instances with valid invariants.
-///
-/// `downloadedBytes` is varied across 0%, partial, and 100% to cover all
-/// progress edge cases.
-final Generator<SherpaModelDownloadProgress>
-arbitrarySherpaModelDownloadProgress = any.combine3(
-  any.letterOrDigits,
-  any.intInRange(1, 500000000),
-  any.doubleInRange(0, 1),
-  (modelId, totalBytes, fraction) => SherpaModelDownloadProgress(
-    modelId: modelId.isEmpty ? 'model-0' : modelId,
-    downloadedBytes: (totalBytes * fraction).round(),
-    totalBytes: totalBytes,
   ),
 );
 

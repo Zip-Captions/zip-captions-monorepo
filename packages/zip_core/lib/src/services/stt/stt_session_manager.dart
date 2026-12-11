@@ -6,6 +6,7 @@ import 'package:zip_core/src/models/stt_result.dart';
 import 'package:zip_core/src/services/stt/stt_engine_registry.dart';
 import 'package:zip_core/src/stt/stt_engine.dart';
 import 'package:zip_core/src/stt/stt_error_source.dart';
+import 'package:zip_core/src/stt/stt_session_event_source.dart';
 
 /// Owns the full STT engine lifecycle for a single captioning session.
 ///
@@ -34,6 +35,9 @@ class SttSessionManager {
 
   /// The currently active engine, if any.
   SttEngine? get activeEngine => _engine;
+
+  /// Who hears the engine's session events, from the next [initialize].
+  void Function(SttSessionEvent)? sessionEventListener;
 
   /// Resolves the engine, checks microphone permission, and initializes.
   ///
@@ -86,6 +90,9 @@ class SttSessionManager {
     // a failed initialize leaves no stale listener behind.
     if (_engine case final SttErrorSource source) {
       source.setErrorListener(_forwardEngineError);
+    }
+    if (_engine case final SttSessionEventSource source) {
+      source.setSessionEventListener(sessionEventListener);
     }
 
     _log.info('Engine $engineId initialized for locale $localeId');
@@ -206,6 +213,9 @@ class SttSessionManager {
   void dispose() {
     if (_engine case final SttErrorSource source) {
       source.setErrorListener(null);
+    }
+    if (_engine case final SttSessionEventSource source) {
+      source.setSessionEventListener(null);
     }
     _engine?.dispose();
     _engine = null;

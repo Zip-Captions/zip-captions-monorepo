@@ -1,0 +1,42 @@
+{
+  "stage": "nfr-design",
+  "unit": "local-model-stt",
+  "upstream_ids": [
+    "NFR-U15-PERF-01", "NFR-U15-PERF-02", "NFR-U15-PERF-03", "NFR-U15-PERF-04", "NFR-U15-PERF-05", "NFR-U15-PERF-06",
+    "NFR-U15-SEC-01", "NFR-U15-SEC-02", "NFR-U15-SEC-03", "NFR-U15-SEC-04", "NFR-U15-SEC-05", "NFR-U15-SEC-06",
+    "NFR-U15-SCAL-01", "NFR-U15-SCAL-02", "NFR-U15-SCAL-03",
+    "NFR-U15-REL-01", "NFR-U15-REL-02", "NFR-U15-REL-03", "NFR-U15-REL-04", "NFR-U15-REL-05", "NFR-U15-REL-06",
+    "NFR-U15-OBS-01", "NFR-U15-OBS-02",
+    "NFR-U15-TEST-01", "NFR-U15-TEST-02", "NFR-U15-TEST-03", "NFR-U15-TEST-04", "NFR-U15-TEST-05"
+  ],
+  "coverage": [
+    { "id": "NFR-U15-PERF-01", "status": "OK", "target": "nfr-design.md section 1 (end-to-end stamps on feed and result) and section 5 (harness)" },
+    { "id": "NFR-U15-PERF-02", "status": "OK", "target": "Section 1: RecogniserHost isolate, protocol, localEngineThreads = 4; logical-components RecogniserHost" },
+    { "id": "NFR-U15-PERF-03", "status": "OK", "target": "Section 1: preparing state with spinner and message; install progress per step (section 0 measurement)" },
+    { "id": "NFR-U15-PERF-04", "status": "OK", "target": "Section 5: Build and Test harness, host-side adb sampling on Android, native thermal reader on iOS" },
+    { "id": "NFR-U15-PERF-05", "status": "OK", "target": "Section 1 install pipeline (engine not loaded during install); logical-components shared resources" },
+    { "id": "NFR-U15-PERF-06", "status": "OK", "target": "Section 3 round-robin decode; section 5 harness records cost per added stream" },
+    { "id": "NFR-U15-SEC-01", "status": "OK", "target": "Section 2: localSttLog typed fields; TP-15" },
+    { "id": "NFR-U15-SEC-02", "status": "OK", "target": "Section 2: host isolate has no network code; only the download uses https" },
+    { "id": "NFR-U15-SEC-03", "status": "OK", "target": "security-10-dependency-records.md (drafts for approval)" },
+    { "id": "NFR-U15-SEC-04", "status": "OK", "target": "Section 1 install pipeline and section 2 archive safety" },
+    { "id": "NFR-U15-SEC-05", "status": "OK", "target": "Section 2: licence shown by name and link; acceptance step left to Infrastructure Design" },
+    { "id": "NFR-U15-SEC-06", "status": "OK", "target": "Section 2: app-private directory, excluded from backups" },
+    { "id": "NFR-U15-SCAL-01", "status": "OK", "target": "Section 3: stream map, maxBroadcastInputs = 4, round robin" },
+    { "id": "NFR-U15-SCAL-02", "status": "OK", "target": "Section 3: PcmCaptureService multi-device capability, limit 1 where unsupported" },
+    { "id": "NFR-U15-SCAL-03", "status": "OK", "target": "Section 3: catalog-driven components; TP-1 and TP-2 with several-entry catalogs" },
+    { "id": "NFR-U15-REL-01", "status": "OK", "target": "Section 4: host failure through SttErrorSource; unsafe-archive rejection; fail closed" },
+    { "id": "NFR-U15-REL-02", "status": "OK", "target": "Section 4: PhysicalMemoryProbe, unreadable counts as met" },
+    { "id": "NFR-U15-REL-03", "status": "OK", "target": "Section 4: device_info_plus fields per platform; Linux via /proc/meminfo, so no platform channel or issue is needed" },
+    { "id": "NFR-U15-REL-04", "status": "OK", "target": "Section 4 free space: no pre-check, confirmation figure changes to about 1.5 GB (section 7)" },
+    { "id": "NFR-U15-REL-05", "status": "OK", "target": "Accepted risk carried into the Build and Test report (nfr-design.md section 6)" },
+    { "id": "NFR-U15-REL-06", "status": "OK", "target": "Section 4 install durability; TP-11, TP-13" },
+    { "id": "NFR-U15-OBS-01", "status": "OK", "target": "Section 5: localSttLog events, numeric fields only; no telemetry" },
+    { "id": "NFR-U15-OBS-02", "status": "OK", "target": "Section 5: harness reports numbers only" },
+    { "id": "NFR-U15-TEST-01", "status": "OK", "target": "Section 6: 80% coverage per package carried to the Code Generation plan" },
+    { "id": "NFR-U15-TEST-02", "status": "OK", "target": "Section 6: shim in three packages, generators listed, seed reproduction, no shrinking" },
+    { "id": "NFR-U15-TEST-03", "status": "OK", "target": "Section 6: RecogniserHost logic in a plain class behind the adapter seam" },
+    { "id": "NFR-U15-TEST-04", "status": "OK", "target": "Section 6: Build and Test checks capture defaults, thresholds and the French lead-in" },
+    { "id": "NFR-U15-TEST-05", "status": "OK", "target": "Section 6: seeds logged at Build and Test" }
+  ]
+}

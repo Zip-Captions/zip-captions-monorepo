@@ -14,16 +14,14 @@ part of 'broadcast_engine_available_provider.dart';
 ///
 /// It derives from the configured audio inputs, not from
 /// `SttEngineRegistry`. Nothing in this app registers into the registry: it
-/// builds one engine per audio source through `sttEngineFactoryProvider`, so
-/// the registry is permanently empty here and would disable the pop-out with
+/// builds one engine per audio source through `broadcastEngineSourceProvider`,
+/// so the registry is permanently empty here and would disable the pop-out with
 /// "No speech recognition engine" on every machine. Watching the config list
 /// also means the value rebuilds when the user adds or removes a source, which
 /// watching the registry could not do.
 ///
-/// It does not consult `sttEngineFactoryProvider`: that provider throws when
-/// it has no override, and a provider that throws is not a value a control can
-/// render. The factory is an app-startup precondition (main overrides it in
-/// every build), so the gate is the source list and nothing else.
+/// Whether a model is ready is decided at start, which says why if it is not,
+/// so the gate is the source list and nothing else.
 
 @ProviderFor(broadcastEngineAvailable)
 final broadcastEngineAvailableProvider = BroadcastEngineAvailableProvider._();
@@ -34,16 +32,14 @@ final broadcastEngineAvailableProvider = BroadcastEngineAvailableProvider._();
 ///
 /// It derives from the configured audio inputs, not from
 /// `SttEngineRegistry`. Nothing in this app registers into the registry: it
-/// builds one engine per audio source through `sttEngineFactoryProvider`, so
-/// the registry is permanently empty here and would disable the pop-out with
+/// builds one engine per audio source through `broadcastEngineSourceProvider`,
+/// so the registry is permanently empty here and would disable the pop-out with
 /// "No speech recognition engine" on every machine. Watching the config list
 /// also means the value rebuilds when the user adds or removes a source, which
 /// watching the registry could not do.
 ///
-/// It does not consult `sttEngineFactoryProvider`: that provider throws when
-/// it has no override, and a provider that throws is not a value a control can
-/// render. The factory is an app-startup precondition (main overrides it in
-/// every build), so the gate is the source list and nothing else.
+/// Whether a model is ready is decided at start, which says why if it is not,
+/// so the gate is the source list and nothing else.
 
 final class BroadcastEngineAvailableProvider
     extends $FunctionalProvider<bool, bool, bool>
@@ -54,16 +50,14 @@ final class BroadcastEngineAvailableProvider
   ///
   /// It derives from the configured audio inputs, not from
   /// `SttEngineRegistry`. Nothing in this app registers into the registry: it
-  /// builds one engine per audio source through `sttEngineFactoryProvider`, so
-  /// the registry is permanently empty here and would disable the pop-out with
+  /// builds one engine per audio source through `broadcastEngineSourceProvider`,
+  /// so the registry is permanently empty here and would disable the pop-out with
   /// "No speech recognition engine" on every machine. Watching the config list
   /// also means the value rebuilds when the user adds or removes a source, which
   /// watching the registry could not do.
   ///
-  /// It does not consult `sttEngineFactoryProvider`: that provider throws when
-  /// it has no override, and a provider that throws is not a value a control can
-  /// render. The factory is an app-startup precondition (main overrides it in
-  /// every build), so the gate is the source list and nothing else.
+  /// Whether a model is ready is decided at start, which says why if it is not,
+  /// so the gate is the source list and nothing else.
   BroadcastEngineAvailableProvider._()
     : super(
         from: null,

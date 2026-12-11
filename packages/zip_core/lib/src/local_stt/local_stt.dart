@@ -1,0 +1,30 @@
+/// Speech recognition with a downloaded model: what the apps use.
+library;
+
+export 'audio/pcm_capture_service.dart';
+export 'catalog/model_catalog.dart';
+export 'device/device_profile.dart';
+export 'host/recogniser_client.dart';
+export 'install/download_transport.dart';
+export 'install/install_progress.dart';
+export 'install/install_state.dart';
+export 'install/model_installer.dart';
+export 'install/model_store.dart';
+export 'install/readiness_checker.dart';
+export 'local_stt_constants.dart';
+export 'model_licences.dart';
+export 'selection/engine_choice.dart';
+export 'selection/engine_choice_provider.dart';
+export 'selection/language_names.dart';
+export 'selection/model_labels.dart';
+export 'selection/selection_resolver.dart';
+export 'selection/selection_result.dart';
+export 'session/input_engine_source.dart';
+export 'session/local_stt_providers.dart';
+export 'session/model_check.dart';
+export 'session/model_download_controller.dart';
+export 'session/session_engine_picker.dart';
+export 'session/session_engine_providers.dart';
+export 'session/speech_engine_view.dart';
+export 'silence/silence_policy.dart';
+export 'silence/silence_policy_provider.dart';

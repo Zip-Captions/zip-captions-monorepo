@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unit 15 (BR11.8): no cleartext, and only the system's certificate
+     authorities. Dart's own sockets do not read this file; the https rule for
+     the model download is enforced in the code. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -36,7 +36,11 @@ class OnScreenCaptionTarget implements CaptionOutputTarget {
   final TranscriptRepository? _repository;
 
   final _buffer = <CaptionDisplayEntry>[];
-  CaptionDisplayEntry? _currentInterim;
+
+  /// The live line of each source, so that one input's partial result never
+  /// replaces another's. Iteration order is the order the lines first appeared,
+  /// and an update keeps its place.
+  final _interims = <String, CaptionDisplayEntry>{};
   Timer? _debounceTimer;
   final _controller =
       StreamController<List<CaptionDisplayEntry>>.broadcast();
@@ -54,11 +58,11 @@ class OnScreenCaptionTarget implements CaptionOutputTarget {
 
   /// Synchronous snapshot of the currently visible captions.
   ///
-  /// Returns final buffer entries followed by the current interim entry,
-  /// if any.
+  /// Returns final buffer entries followed by the interim entry of each source
+  /// that has one.
   List<CaptionDisplayEntry> get visibleCaptions => [
         ..._buffer,
-        ?_currentInterim,
+        ..._interims.values,
       ];
 
   @override
@@ -68,10 +72,10 @@ class OnScreenCaptionTarget implements CaptionOutputTarget {
         final result = event.result;
         if (result.isFinal) {
           _buffer.add(_makeEntry(result));
-          _currentInterim = null;
+          _interims.remove(result.sourceId);
           if (_buffer.length > _maxBufferSegments) _buffer.removeAt(0);
         } else {
-          _currentInterim = _makeInterimEntry(result);
+          _interims[result.sourceId] = _makeInterimEntry(result);
         }
         _scheduleEmit();
       case SessionStateEvent():
@@ -133,21 +137,21 @@ class OnScreenCaptionTarget implements CaptionOutputTarget {
         if (state.sessionId != _currentSessionId) {
           _currentSessionId = state.sessionId;
           _buffer.clear();
-          _currentInterim = null;
+          _interims.clear();
           _log.fine(
             'session started: targetId=$_targetId'
             ' sessionId=${state.sessionId}',
           );
         } else {
           // Resume after pause — keep buffer, clear interim only.
-          _currentInterim = null;
+          _interims.clear();
           _log.fine(
             'session resumed: targetId=$_targetId'
             ' sessionId=${state.sessionId}',
           );
         }
       case PausedState():
-        _currentInterim = null;
+        _interims.clear();
         if (_currentSessionId != null) {
           _buffer.add(
             CaptionDisplayEntry(
@@ -162,12 +166,12 @@ class OnScreenCaptionTarget implements CaptionOutputTarget {
         }
       case StoppedState():
         _currentSessionId = null;
-        _currentInterim = null;
+        _interims.clear();
         _log.fine('session stopped: targetId=$_targetId');
       case IdleState():
         _currentSessionId = null;
         _buffer.clear();
-        _currentInterim = null;
+        _interims.clear();
       case ReconnectingState():
         break;
     }

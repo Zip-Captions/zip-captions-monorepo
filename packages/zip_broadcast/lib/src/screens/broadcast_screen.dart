@@ -12,6 +12,7 @@ import 'package:zip_broadcast/src/providers/audio_input_config_notifier.dart';
 import 'package:zip_broadcast/src/providers/audio_level_provider.dart';
 import 'package:zip_broadcast/src/providers/broadcast_recording_notifier.dart';
 import 'package:zip_broadcast/src/widgets/output_targets_panel.dart';
+import 'package:zip_broadcast/src/widgets/zb_engine_section.dart';
 import 'package:zip_core/zip_core.dart'
     hide AudioInputConfig, AudioInputVisualStyle;
 
@@ -432,6 +433,7 @@ class _LiveDashboardView extends ConsumerWidget {
               const SizedBox(height: 16),
               _CaptionPreview(l10n: l10n),
               const SizedBox(height: 16),
+              const ZbEngineSection(),
               _CaptioningControls(recordingState: recordingState, l10n: l10n),
               const SizedBox(height: 16),
               Text(
@@ -607,15 +609,23 @@ class _CaptionPreview extends ConsumerStatefulWidget {
 }
 
 class _CaptionPreviewState extends ConsumerState<_CaptionPreview> {
-  String? _latestText;
+  /// The latest text of each input, so that one never replaces another's.
+  final _latest = <String, String>{};
   StreamSubscription<CaptionEvent>? _sub;
 
   @override
   void initState() {
     super.initState();
     _sub = ref.read(captionBusProvider).stream.listen((event) {
-      if (event is SttResultEvent && mounted) {
-        setState(() => _latestText = event.result.text);
+      if (!mounted) return;
+      switch (event) {
+        case SttResultEvent(:final result):
+          setState(() => _latest[result.sourceId] = result.text);
+        // An input dropped since the last start leaves no line behind.
+        case SessionStateEvent(state: RecordingActiveState()):
+          setState(_latest.clear);
+        case SessionStateEvent():
+          break;
       }
     });
   }
@@ -632,7 +642,11 @@ class _CaptionPreviewState extends ConsumerState<_CaptionPreview> {
       key: const Key('broadcast-caption-preview'),
       child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Text(_latestText ?? widget.l10n.broadcastCaptionPreviewEmpty),
+        child: Text(
+          _latest.isEmpty
+              ? widget.l10n.broadcastCaptionPreviewEmpty
+              : _latest.values.join('\n'),
+        ),
       ),
     );
   }
@@ -692,6 +706,10 @@ class _AudioInputRow extends StatelessWidget {
     final engineState = perEngine[config.deviceId];
     return switch (engineState) {
       recording.EngineActiveState() => l10n.broadcastAudioInputStatusActive,
+      recording.EngineStartingState() => l10n.broadcastAudioInputStatusStarting,
+      recording.EnginePausedState() => l10n.broadcastAudioInputStatusPaused,
+      recording.EngineErrorState(message: sharedMicrophoneError) =>
+        l10n.audioInputSharedMicrophone,
       recording.EngineErrorState() => l10n.broadcastAudioInputStatusError,
       null => l10n.broadcastAudioInputStatusInactive,
     };

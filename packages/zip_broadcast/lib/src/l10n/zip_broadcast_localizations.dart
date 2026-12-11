@@ -517,6 +517,36 @@ abstract class ZipBroadcastLocalizations {
   /// **'Remove'**
   String get audioSourceRemoveTooltip;
 
+  /// Label of the microphone dropdown on an audio input card
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone'**
+  String get audioSourceDevice;
+
+  /// Shown for an audio input that will not capture because its microphone is, or may be, used by another input
+  ///
+  /// In en, this message translates to:
+  /// **'Not captioning: another input may use this microphone. Choose a different microphone for each input.'**
+  String get audioInputSharedMicrophone;
+
+  /// Microphone dropdown choice that follows the operating system
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get audioSourceSystemDefault;
+
+  /// Microphone dropdown choice shown when the saved microphone is absent
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get audioSourceDeviceUnavailable;
+
+  /// Shown on the audio inputs screen when more inputs are configured than can open
+  ///
+  /// In en, this message translates to:
+  /// **'This computer can open one microphone at a time. Only the first input will caption.'**
+  String get audioSourceOneInputOnly;
+
   /// Default name given to a newly added audio input
   ///
   /// In en, this message translates to:
@@ -847,6 +877,18 @@ abstract class ZipBroadcastLocalizations {
   /// **'active'**
   String get broadcastAudioInputStatusActive;
 
+  /// Per-input audio row status while capture is being opened
+  ///
+  /// In en, this message translates to:
+  /// **'starting'**
+  String get broadcastAudioInputStatusStarting;
+
+  /// Per-input audio row status while the session is paused
+  ///
+  /// In en, this message translates to:
+  /// **'paused'**
+  String get broadcastAudioInputStatusPaused;
+
   /// Per-input audio row status when the engine failed
   ///
   /// In en, this message translates to:
@@ -1014,6 +1056,480 @@ abstract class ZipBroadcastLocalizations {
   /// In en, this message translates to:
   /// **'The pop-out window could not be opened'**
   String get popOutOpenFailed;
+
+  /// Title of the speech model offer (Unit 15, BR4.1)
+  ///
+  /// In en, this message translates to:
+  /// **'Download the speech model'**
+  String get modelOfferTitle;
+
+  /// Body of the speech model offer
+  ///
+  /// In en, this message translates to:
+  /// **'Captions run on this computer. The model is {size} and is needed once.'**
+  String modelOfferBody(String size);
+
+  /// Space and memory the speech model needs
+  ///
+  /// In en, this message translates to:
+  /// **'Needs {storage} of free space while installing and about {memory} of memory.'**
+  String modelOfferRequirements(String storage, String memory);
+
+  /// Advice in the speech model offer
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi is recommended.'**
+  String get modelOfferWifiAdvice;
+
+  /// Prominent warning before a large download (BR4.2)
+  ///
+  /// In en, this message translates to:
+  /// **'This app cannot tell whether you are on Wi-Fi or mobile data. Mobile data charges may apply.'**
+  String get modelOfferConnectionWarning;
+
+  /// Names the licence of the speech model; opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Licence: {licenceName}'**
+  String modelLicenceLine(String licenceName);
+
+  /// Declines the speech model offer
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get modelNotNow;
+
+  /// Starts the speech model download
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get modelDownload;
+
+  /// Cancels a download, a check or the confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get modelCancel;
+
+  /// Download view phase
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading'**
+  String get modelPhaseDownloading;
+
+  /// Download view phase
+  ///
+  /// In en, this message translates to:
+  /// **'Checking'**
+  String get modelPhaseVerifying;
+
+  /// Download view phase
+  ///
+  /// In en, this message translates to:
+  /// **'Installing'**
+  String get modelPhaseExtracting;
+
+  /// Progress of a download or a model check
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String modelPercent(int percent);
+
+  /// Download view when finished
+  ///
+  /// In en, this message translates to:
+  /// **'The speech model is installed.'**
+  String get modelDownloadDone;
+
+  /// Download failure: network
+  ///
+  /// In en, this message translates to:
+  /// **'The download was interrupted. You can try again and it will continue.'**
+  String get modelDownloadFailedNetwork;
+
+  /// Download failure: integrity
+  ///
+  /// In en, this message translates to:
+  /// **'The downloaded file did not pass its check. Download it again.'**
+  String get modelDownloadFailedIntegrity;
+
+  /// Download failure: storage
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough free space. {size} is needed.'**
+  String modelDownloadFailedStorage(String size);
+
+  /// Download failure: any other cause
+  ///
+  /// In en, this message translates to:
+  /// **'The model could not be installed. Download it again.'**
+  String get modelDownloadFailedGeneric;
+
+  /// Retries a failed download
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get modelDownloadTryAgain;
+
+  /// State of a model row
+  ///
+  /// In en, this message translates to:
+  /// **'Not installed'**
+  String get modelStateNotInstalled;
+
+  /// State of a model row
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get modelStateInstalled;
+
+  /// State of a model row
+  ///
+  /// In en, this message translates to:
+  /// **'Needs to be downloaded again'**
+  String get modelStateCorrupt;
+
+  /// Removes a partial download
+  ///
+  /// In en, this message translates to:
+  /// **'Remove download'**
+  String get modelRemoveDownload;
+
+  /// Removes an installed model
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get modelRemove;
+
+  /// Why Remove is disabled (BR4.10)
+  ///
+  /// In en, this message translates to:
+  /// **'In use by this session'**
+  String get modelRemoveInUse;
+
+  /// Verifies the installed model files (BR5.4)
+  ///
+  /// In en, this message translates to:
+  /// **'Check model'**
+  String get modelCheck;
+
+  /// Result of Check model
+  ///
+  /// In en, this message translates to:
+  /// **'The model files are complete.'**
+  String get modelCheckOk;
+
+  /// Result of Check model
+  ///
+  /// In en, this message translates to:
+  /// **'The model files are damaged. Download it again.'**
+  String get modelCheckCorrupt;
+
+  /// Settings section for the engine choice
+  ///
+  /// In en, this message translates to:
+  /// **'Speech engine'**
+  String get engineSettingTitle;
+
+  /// Engine choice
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get engineAutomatic;
+
+  /// Dashboard badge of the engine in use (BR1.7)
+  ///
+  /// In en, this message translates to:
+  /// **'Engine: {name}'**
+  String engineInUse(String name);
+
+  /// Why this engine (BR3.3)
+  ///
+  /// In en, this message translates to:
+  /// **'Fits this computer and covers {language}'**
+  String reasonFitsAndCoversLanguage(String language);
+
+  /// Why this engine (BR3.3)
+  ///
+  /// In en, this message translates to:
+  /// **'The only speech model that fits this computer'**
+  String get reasonOnlyModelFits;
+
+  /// Why captioning did not start (BR1.5)
+  ///
+  /// In en, this message translates to:
+  /// **'The speech model you chose is not installed.'**
+  String get reasonExplicitChoiceNotInstalled;
+
+  /// Why captioning did not start (BR1.5)
+  ///
+  /// In en, this message translates to:
+  /// **'The speech model you chose is damaged. Download it again.'**
+  String get reasonExplicitChoiceNeedsDownloadAgain;
+
+  /// Why captioning did not start (BR1.5)
+  ///
+  /// In en, this message translates to:
+  /// **'The speech model you chose cannot run on this computer.'**
+  String get reasonExplicitChoiceNotSupportedHere;
+
+  /// Why captioning did not start (BR1.5)
+  ///
+  /// In en, this message translates to:
+  /// **'The speech model you chose does not cover {language}.'**
+  String reasonExplicitChoiceLanguageNotCovered(String language);
+
+  /// Why captioning did not start (BR1.5)
+  ///
+  /// In en, this message translates to:
+  /// **'The speech model you chose could not start.'**
+  String get reasonExplicitChoiceFailedToStart;
+
+  /// Shared engine text; phones only
+  ///
+  /// In en, this message translates to:
+  /// **'Device recogniser'**
+  String get engineDeviceRecogniser;
+
+  /// Shared engine text; phones only
+  ///
+  /// In en, this message translates to:
+  /// **'fallback'**
+  String get engineFallbackSuffix;
+
+  /// Shared engine text; phones only
+  ///
+  /// In en, this message translates to:
+  /// **'No speech model is installed yet, so the device recogniser is used'**
+  String get reasonNoModelInstalledUsingDevice;
+
+  /// Shared engine text; phones only
+  ///
+  /// In en, this message translates to:
+  /// **'The speech model could not start, so the device recogniser is used for this session'**
+  String get reasonLocalFailedUsingDevice;
+
+  /// Shared engine text; phones only
+  ///
+  /// In en, this message translates to:
+  /// **'This device is below the speech model\'s requirements, so the device recogniser is used'**
+  String get reasonDeviceBelowRequirementsUsingDevice;
+
+  /// Shared engine text; phones only
+  ///
+  /// In en, this message translates to:
+  /// **'No speech model covers {language}, so the device recogniser is used'**
+  String reasonLanguageNotCoveredUsingDevice(String language);
+
+  /// Why captioning waits
+  ///
+  /// In en, this message translates to:
+  /// **'Captioning starts when the speech model is installed.'**
+  String get reasonWaitingForModel;
+
+  /// Why there is no engine
+  ///
+  /// In en, this message translates to:
+  /// **'No speech model fits this computer.'**
+  String get reasonNoModelFitsThisComputer;
+
+  /// Why there is no engine
+  ///
+  /// In en, this message translates to:
+  /// **'No speech model covers {language}.'**
+  String reasonNoModelCoversLanguage(String language);
+
+  /// Model label (BR2.7)
+  ///
+  /// In en, this message translates to:
+  /// **'High accuracy for {language}'**
+  String labelAccuracyHigh(String language);
+
+  /// Model label (BR2.7)
+  ///
+  /// In en, this message translates to:
+  /// **'Good accuracy for {language}'**
+  String labelAccuracyGood(String language);
+
+  /// Model label (BR2.7)
+  ///
+  /// In en, this message translates to:
+  /// **'Fair accuracy for {language}'**
+  String labelAccuracyFair(String language);
+
+  /// Model label (BR2.7)
+  ///
+  /// In en, this message translates to:
+  /// **'Lower accuracy for {language}'**
+  String labelAccuracyLower(String language);
+
+  /// Model label (BR2.7)
+  ///
+  /// In en, this message translates to:
+  /// **'Captions appear in about half a second'**
+  String get labelDelayHalfSecond;
+
+  /// Model label (BR2.7)
+  ///
+  /// In en, this message translates to:
+  /// **'Captions appear in under a second'**
+  String get labelDelayUnderSecond;
+
+  /// Model label (BR2.7)
+  ///
+  /// In en, this message translates to:
+  /// **'Captions appear in a second or two'**
+  String get labelDelaySecondOrTwo;
+
+  /// Model label (BR2.7)
+  ///
+  /// In en, this message translates to:
+  /// **'Captions can lag by several seconds'**
+  String get labelDelaySeveral;
+
+  /// Model label for an unmeasured combination
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet tested for {language} on this kind of computer'**
+  String labelNotYetTested(String language);
+
+  /// Model label
+  ///
+  /// In en, this message translates to:
+  /// **'Does not cover {language}'**
+  String labelLanguageNotCovered(String language);
+
+  /// Opens the licences screen
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get settingsLicences;
+
+  /// Model label
+  ///
+  /// In en, this message translates to:
+  /// **'{size} download'**
+  String labelDownloadSize(String size);
+
+  /// Model label
+  ///
+  /// In en, this message translates to:
+  /// **'Needs about {memory} of memory'**
+  String labelMemory(String memory);
+
+  /// Dashboard notice (BR6.4)
+  ///
+  /// In en, this message translates to:
+  /// **'Captioning paused because another app is using the microphone.'**
+  String get noticeAudioInterrupted;
+
+  /// Shown while the model loads (BR11.5)
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the speech model'**
+  String get noticePreparing;
+
+  /// Shown while audio is being dropped (BR11.5)
+  ///
+  /// In en, this message translates to:
+  /// **'Captions are running behind.'**
+  String get noticeBehind;
+
+  /// Dashboard banner (BR9.1)
+  ///
+  /// In en, this message translates to:
+  /// **'No speech engine is available on this computer.'**
+  String get bannerNoEngine;
+
+  /// Dismissible dashboard banner (BR9.2)
+  ///
+  /// In en, this message translates to:
+  /// **'The speech model has not been tested on this kind of computer.'**
+  String get bannerUntestedHardware;
+
+  /// Dashboard notice of an automatic pause (BR8.3)
+  ///
+  /// In en, this message translates to:
+  /// **'Captioning paused automatically after {minutes} minutes without speech.'**
+  String noticeAutoPausedSilence(int minutes);
+
+  /// Dashboard notice (BR12.3)
+  ///
+  /// In en, this message translates to:
+  /// **'Captioning paused because every audio input was lost.'**
+  String get noticeInputsLost;
+
+  /// Reopens one audio input (BR12.2)
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get inputRetry;
+
+  /// Resumes an automatically paused session
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get sessionResume;
+
+  /// Silence setting switch (BR8.1)
+  ///
+  /// In en, this message translates to:
+  /// **'Pause after silence'**
+  String get silenceSettingTitle;
+
+  /// Silence setting field (BR8.1)
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes of silence'**
+  String get silenceSettingMinutes;
+
+  /// Start outcome action (BR1.5)
+  ///
+  /// In en, this message translates to:
+  /// **'Download model'**
+  String get actionDownloadModel;
+
+  /// Start outcome action (BR1.5)
+  ///
+  /// In en, this message translates to:
+  /// **'Download again'**
+  String get actionDownloadAgain;
+
+  /// Start outcome action (BR1.5)
+  ///
+  /// In en, this message translates to:
+  /// **'Check model'**
+  String get actionCheckModel;
+
+  /// Start outcome action (BR1.5)
+  ///
+  /// In en, this message translates to:
+  /// **'Change language'**
+  String get actionChangeLanguage;
+
+  /// Start outcome action (BR1.5)
+  ///
+  /// In en, this message translates to:
+  /// **'Use Automatic for this session'**
+  String get actionUseAutomaticThisSession;
+
+  /// Start outcome action (BR1.5)
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get actionRetry;
+
+  /// Start outcome action (BR1.5)
+  ///
+  /// In en, this message translates to:
+  /// **'Speech engine settings'**
+  String get actionOpenEngineSettings;
+
+  /// Linux input error when parecord is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone cannot be opened. Install pulseaudio-utils, which provides parecord.'**
+  String get linuxAudioInputMissing;
 }
 
 class _ZipBroadcastLocalizationsDelegate

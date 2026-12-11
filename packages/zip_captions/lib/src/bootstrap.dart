@@ -62,6 +62,7 @@ Future<void> runZipCaptions(
   }
 
   GoogleFonts.config.allowRuntimeFetching = false;
+  registerModelLicences();
   _initLogging();
   final prefs = await SharedPreferences.getInstance();
 
@@ -93,6 +94,13 @@ Future<void> runZipCaptions(
       languagePackServiceProvider.overrideWithValue(
         MethodChannelLanguagePackService(),
       ),
+      // Unit 15: a start picks a downloaded model or the device recogniser.
+      if (usesLocalEngine(
+        platform: defaultTargetPlatform,
+        isWeb: isWeb ?? kIsWeb,
+        forceFake: kDebugMode && const bool.fromEnvironment('ZIP_FAKE_STT'),
+      ))
+        sessionEnginePickerProvider.overrideWith(localSessionEnginePicker),
     ],
   );
 

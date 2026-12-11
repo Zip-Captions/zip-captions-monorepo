@@ -8,11 +8,12 @@ part of 'stt_engine_factory_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Factory that creates an [SttEngine] for a given [sourceId] (device ID).
+/// Factory for the scripted-caption engine of [sourceId] (device ID).
 ///
-/// Must be overridden at app startup (e.g. in `main.dart`) with a concrete
-/// implementation, typically [PlatformSttEngine]. Tests override with
-/// `MockSttEngine` instances.
+/// Real captioning does not come through here: the app installs the
+/// local-model source over `broadcastEngineSourceProvider`. A debug build run
+/// with `--dart-define=ZIP_FAKE_STT=true` leaves that source out and gets
+/// [FakeSttEngine]. Tests override this provider.
 ///
 /// The returned engine is NOT managed by Riverpod's lifecycle.
 /// `BroadcastRecordingNotifier` owns and disposes engines directly.
@@ -20,11 +21,12 @@ part of 'stt_engine_factory_provider.dart';
 @ProviderFor(sttEngineFactory)
 final sttEngineFactoryProvider = SttEngineFactoryFamily._();
 
-/// Factory that creates an [SttEngine] for a given [sourceId] (device ID).
+/// Factory for the scripted-caption engine of [sourceId] (device ID).
 ///
-/// Must be overridden at app startup (e.g. in `main.dart`) with a concrete
-/// implementation, typically [PlatformSttEngine]. Tests override with
-/// `MockSttEngine` instances.
+/// Real captioning does not come through here: the app installs the
+/// local-model source over `broadcastEngineSourceProvider`. A debug build run
+/// with `--dart-define=ZIP_FAKE_STT=true` leaves that source out and gets
+/// [FakeSttEngine]. Tests override this provider.
 ///
 /// The returned engine is NOT managed by Riverpod's lifecycle.
 /// `BroadcastRecordingNotifier` owns and disposes engines directly.
@@ -32,11 +34,12 @@ final sttEngineFactoryProvider = SttEngineFactoryFamily._();
 final class SttEngineFactoryProvider
     extends $FunctionalProvider<SttEngine, SttEngine, SttEngine>
     with $Provider<SttEngine> {
-  /// Factory that creates an [SttEngine] for a given [sourceId] (device ID).
+  /// Factory for the scripted-caption engine of [sourceId] (device ID).
   ///
-  /// Must be overridden at app startup (e.g. in `main.dart`) with a concrete
-  /// implementation, typically [PlatformSttEngine]. Tests override with
-  /// `MockSttEngine` instances.
+  /// Real captioning does not come through here: the app installs the
+  /// local-model source over `broadcastEngineSourceProvider`. A debug build run
+  /// with `--dart-define=ZIP_FAKE_STT=true` leaves that source out and gets
+  /// [FakeSttEngine]. Tests override this provider.
   ///
   /// The returned engine is NOT managed by Riverpod's lifecycle.
   /// `BroadcastRecordingNotifier` owns and disposes engines directly.
@@ -91,13 +94,14 @@ final class SttEngineFactoryProvider
   }
 }
 
-String _$sttEngineFactoryHash() => r'1d45dbf64625d03eff3dbaee569a2d2792c17898';
+String _$sttEngineFactoryHash() => r'ff548755daa91b7ab50c7b0f6a54ce30d7c6f58d';
 
-/// Factory that creates an [SttEngine] for a given [sourceId] (device ID).
+/// Factory for the scripted-caption engine of [sourceId] (device ID).
 ///
-/// Must be overridden at app startup (e.g. in `main.dart`) with a concrete
-/// implementation, typically [PlatformSttEngine]. Tests override with
-/// `MockSttEngine` instances.
+/// Real captioning does not come through here: the app installs the
+/// local-model source over `broadcastEngineSourceProvider`. A debug build run
+/// with `--dart-define=ZIP_FAKE_STT=true` leaves that source out and gets
+/// [FakeSttEngine]. Tests override this provider.
 ///
 /// The returned engine is NOT managed by Riverpod's lifecycle.
 /// `BroadcastRecordingNotifier` owns and disposes engines directly.
@@ -113,11 +117,12 @@ final class SttEngineFactoryFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// Factory that creates an [SttEngine] for a given [sourceId] (device ID).
+  /// Factory for the scripted-caption engine of [sourceId] (device ID).
   ///
-  /// Must be overridden at app startup (e.g. in `main.dart`) with a concrete
-  /// implementation, typically [PlatformSttEngine]. Tests override with
-  /// `MockSttEngine` instances.
+  /// Real captioning does not come through here: the app installs the
+  /// local-model source over `broadcastEngineSourceProvider`. A debug build run
+  /// with `--dart-define=ZIP_FAKE_STT=true` leaves that source out and gets
+  /// [FakeSttEngine]. Tests override this provider.
   ///
   /// The returned engine is NOT managed by Riverpod's lifecycle.
   /// `BroadcastRecordingNotifier` owns and disposes engines directly.

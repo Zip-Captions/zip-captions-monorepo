@@ -22,8 +22,10 @@ class _DynamicInputConfigNotifier extends AudioInputConfigNotifier {
   final List<String> deviceIds;
 
   @override
-  List<AudioInputConfig> build() =>
-      deviceIds.map((id) => AudioInputConfig(deviceId: id, name: id)).toList();
+  List<AudioInputConfig> build() => [
+    for (final id in deviceIds)
+      AudioInputConfig(deviceId: id, name: id, captureDeviceId: 'mic-$id'),
+  ];
 }
 
 ProviderContainer _buildContainer({

@@ -1,11 +1,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Unit 10: captioning records the microphone. Nothing else is added:
-         no INTERNET and no Bluetooth permission (BR-U10-32). -->
+    <!-- Unit 10: captioning records the microphone. No Bluetooth permission. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <!-- Unit 15: to download the speech model, and to join a broadcast. The
+         app contacts only https hosts it knows; Android has no per-host
+         permission. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="Zip Captions"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules">
         <activity
             android:name=".MainActivity"
             android:exported="true"
