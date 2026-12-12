@@ -631,6 +631,104 @@ Builder per the owner's choice at Code Generation.
 
 ---
 
+### Unit 16: macOS Distribution (Zip Broadcast Alpha) (APPROVED 2026-12-11)
+
+**Raised**: 2026-12-11. The owner's roadmap order (2026-10-31) puts the Zip Broadcast alpha on macOS after the Zip Captions alpha. Its two prerequisites were the desktop speech engine (G10, delivered by Unit 15, PR #82) and macOS distribution (this unit). **Status: APPROVED 2026-12-11 by James Petersen** ("approved"), including the number 16. All eleven questions were answered A on 2026-12-11 (`aidlc-docs/construction/plans/macos-distribution-unit-definition-questions.md`):
+
+| Q | Answer |
+|---|---|
+| Q1 | A: Unit 16, next; Units 9, 12 and 13 follow |
+| Q2 | A: TestFlight for macOS for the alpha; Developer ID and notarisation move to a later unit, before any public download |
+| Q3 | A: the bundle ID becomes `app.zipcaptions.broadcast` before it is registered |
+| Q4 | A: a release-build audit first; `network.server` added for the browser source; every other entitlement only on audit evidence |
+| Q5 | A: the alpha covers captioning on the Mac; sign-in and broadcasting show "Not available in this alpha" |
+| Q6 | A: a universal build; Apple silicon verified, Intel supported but not verified |
+| Q7 | A: install from TestFlight and a real-speech session covering the Unit 15 "not verified" list |
+| Q8 | A: repeat the Unit 11 export-compliance audit for Zip Broadcast; category `public.app-category.productivity` |
+| Q9 | A: no in-app updater; builds by hand, delivered through TestFlight |
+| Q10 | A: branding stays in #56 |
+| Q11 | A: NFR Requirements, Infrastructure Design, Code Generation |
+
+**Unit kind**: packaging (build and distribution artifacts). It has no business logic apart from the Q5 notice.
+
+**Starting point** (verified against `develop` at `38a5670`, 2026-12-11):
+- Bundle ID `com.zipcaptions.zipBroadcast` (`macos/Runner/Configs/AppInfo.xcconfig`, plus `RunnerTests`); version `0.1.0`; deployment target macOS 12.0; App Sandbox on.
+- No `DEVELOPMENT_TEAM` (the iOS app uses `6RFWZWPM8H`), no hardened runtime, and Release signs ad hoc (`-`).
+- `Release.entitlements`: `app-sandbox`, `network.client`, `device.audio-input`. `DebugProfile.entitlements` (used by Debug and Profile) also has `network.server` and `cs.allow-jit`.
+- `Info.plist` has no `ITSAppUsesNonExemptEncryption` and no `LSApplicationCategoryType`.
+- Every macOS run so far was a debug build (the Unit 11 smoke, the Unit 15 real-model runs). No release build of Zip Broadcast has been launched.
+- The backend defaults point at `localhost` (G8) until Unit 12.
+
+**Finding carried into scope**: `BrowserSourceServer` listens through `shelf_io` (an `HttpServer`). Without `com.apple.security.network.server` in `Release.entitlements`, a sandboxed release build most likely cannot accept OBS's connection. `flutter_secure_storage` (the OBS password and the desktop auth session) may also need `keychain-access-groups` once the app is signed with a real team. Both are confirmed on a signed release build (scope item 2).
+
+**Packages**:
+- `zip_broadcast`: the macOS project (bundle ID, team, entitlements, `Info.plist`), the Q5 notice and its ARB string.
+- `docs/RELEASING.md`: the macOS part of the runbook (a `docs/` change, approved per change at Documentation Refinement).
+- `tool/` or CI: a release guard for the macOS configuration, if Infrastructure Design calls for one. CI keeps building the macOS app unsigned.
+
+**Stories**: S-22 (continued: Zip Broadcast installs from the macOS test track).
+
+**Scope** (from Q1-Q11):
+1. **Bundle ID** (Q3): `app.zipcaptions.broadcast` for the app and `app.zipcaptions.broadcast.RunnerTests` for its tests, changed before Apple registration. The OAuth URL scheme `io.zipcaptions.broadcast` does not change. Saved settings from earlier debug builds do not carry over (developers only).
+2. **Release-build audit** (Q4), the first step of Code Generation: build, sign and launch a release build on the build Mac and exercise every feature that touches the sandbox: the browser source server, the OBS connection, the keychain, the model download and its storage, saved transcripts (inside the sandbox container), the pop-out and external display windows, and the minimum macOS version of every bundled library against the 12.0 target. `network.server` is added to `Release.entitlements`; any other entitlement is added only on audit evidence, with the reason recorded.
+3. **Signing for TestFlight** (Q2): team `6RFWZWPM8H`, an Apple Distribution certificate and a Mac App Store provisioning profile, all on the build Mac. Signing never happens in CI.
+4. **Store keys** (Q8): Unit 11's export-compliance audit repeated for Zip Broadcast, which adds WebRTC (DTLS-SRTP) and the signaling privacy code (Unit 3.1). `ITSAppUsesNonExemptEncryption = false` only if every item is exempt; otherwise stop and ask. `LSApplicationCategoryType = public.app-category.productivity`.
+5. **Alpha notice** (Q5): sign-in and broadcasting stay visible and show "Not available in this alpha" instead of failing against `localhost`. Unit 12 removes the notice. The exact behaviour is specified in Code Generation Part 1 (Q11).
+6. **Architectures** (Q6): a universal build. Apple silicon is verified on the build Mac; Intel is supported but not verified unless a tester has an Intel Mac. The Intel-banner rule (2026-12-08) stays for any future engine without an Intel build.
+7. **Runbook**: the macOS part of `docs/RELEASING.md` (archive, validate, upload, TestFlight internal group, release-log row), following the Unit 11 rules.
+
+**Out of scope**:
+- Developer ID signing, the hardened runtime, notarisation and a DMG (a later unit, before any public download; Q2).
+- An in-app updater (Q9).
+- Branding (#56; Q10).
+- Hosted backend, sign-in and broadcasting to viewers (Unit 12).
+- Windows and Linux distribution.
+
+**Carried over from Unit 11** (`docs/RELEASING.md`): no signed build is ever public; testers are internal only; no secret in the repository, logs or artifacts; release guards fail by naming a key, never a value; signing on the build Mac; build numbers per the release log.
+
+**Human prerequisites**: the macOS platform added to an App Store Connect record for `app.zipcaptions.broadcast`; an Apple Distribution certificate and a Mac App Store profile on the build Mac; a TestFlight internal group for the Mac app. For the gate: a USB microphone and an external display.
+
+**Stages** (Q11):
+1. NFR Requirements: signing secrets, the entitlement set, export compliance.
+2. Infrastructure Design: the Apple setup, the build Mac runbook, the release guards.
+3. Code Generation: the audit (scope item 2), then the bundle ID, entitlements, `Info.plist`, project settings, the notice, guards and tests.
+4. Build and Test, ending with the gate.
+
+Functional Design and NFR Design are skipped.
+
+**Exit (the Zip Broadcast alpha gate, Q7)**: an internal tester installs from TestFlight (not a local build) and runs a session with real speech that covers the Unit 15 "not verified" list:
+- a USB microphone, unplugged and plugged back in during the session;
+- a session of at least 60 minutes, with delay and memory recorded at the start and end;
+- the browser source in OBS, the pop-out and an external display;
+- the saved transcript.
+
+The gate is recorded in an evidence file, as Unit 11's were.
+
+**Dependencies**: Unit 15 (merged) and Unit 11's release process (merged). Not Unit 9 or Unit 12: the alpha needs no backend (Q5).
+
+---
+
+## Backend Gaps for Broadcast and View (recorded 2026-12-11)
+
+James Petersen asked for the work remaining before a broadcaster's captions reach a viewer outside the developer machine. Broadcasting and viewing are built, but they have been tested only against the local Docker stack. The table records the gaps and the unit that closes each one; it reopens no unit. Checked against `develop` at `38a5670`.
+
+| # | Gap | Evidence | Closed by |
+|---|---|---|---|
+| BG1 | **No hosted backend.** Needs hosted Supabase and Coturn; the four `--dart-define` values (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `ICE_SERVER_URLS`, `BROADCAST_BASE_URL`); the Google OAuth provider and redirect URLs on the hosted project; TURN secret handling; a firewall opening for the Coturn relay range (49152 to 65535); TLS. The app defaults point at `localhost` | G8 above; `zip_core`'s `supabase_config.dart` and `turn_config.dart`; `phase2-build-and-test.md` §2.4 (Google OAuth blocked: no credentials) and §5.3 (the local TURN secret is the documented placeholder) | Unit 12 (gate SR-05) |
+| BG2 | **Unit 9's exit criteria are open.** PR #45 (2026-10-30) merged Unit 9's automated part only: viewer relay credentials, the macOS network entitlement and route reporting, checked against the local stack. Not done: two-device P2P on one network; captions carried through TURN in the app; capacity refusal at the cap; reconnection after a network change; the signed-out regression; Unit 8's five manual checks and the Windows and Linux runner callback compile; Unit 8.1's always-on-top and multi-monitor checks; the OS-close checks A7 and B4. Unit 9 is therefore not closed, and Phase 2's close waits on it | `construction/build-and-test/phase2-build-and-test.md` §3 and §4 (every check that needs a person is "not verified" or "deferred"; reconnection, the signed-out regression, A7 and B4 are not mentioned); Unit 9 above | Unit 9 (its interactive checks) |
+| BG3 | **Capacity is unproven.** Spike 2.1 was paused: join success at N=50 was 74 to 78 percent unpaced and 84 percent with 50 ms pacing, narrowed to the broadcaster's SCTP/DCEP handling but not fixed. `maxViewers = 50`, `presenceTimeout = 60s` and `reconnectWindow = 120s` are placeholders. Coturn was only smoke-tested at 10 clients. EC5 ("other viewers unaffected") and M3 (50 concurrent viewers) are deferred | `construction/spikes/spike-2.1-report.md`; `phase2-build-and-test.md` §3; `aidlc-state.md` Backlog (`BroadcastLimits` interim values, Coturn load test) | Unassigned: needs Spike 2.1 resumed or a swarm harness; owner decision |
+| BG4 | **The Realtime server version is old.** The self-hosted image is `supabase/realtime:v2.76.5`. The send-only path needs v2.97.0 or later, which forced the join-request redesign in Unit 3.1, and the Spike 2.1 Realtime load test hit an unresolved JWT signature error | `packages/zip_supabase/docker-compose.yml`; `construction/plans/signaling-channel-privacy-functional-design-plan.md`; `spike-2.1-report.md` | Unit 12: choose the hosted Realtime version deliberately and re-run the signaling tests against it |
+| BG5 | **Coturn cannot write its configured log file.** It falls back to `/var/tmp` (payload-free, so a diagnosability defect, not a privacy one) | `phase2-build-and-test.md` §5.1 | Unit 12, before the hosted relay is relied on |
+| BG6 | **Windows OAuth redirect registration and the Linux GTK patch** are not done. Not needed for the macOS alpha | `aidlc-state.md` Backlog ("Windows/Linux OAuth redirect registration incomplete") | Unassigned: Windows and Linux distribution |
+
+**Not a Phase 2 gap**: the opt-in server relay ("Allow server relay", warning text, encrypted payloads) was moved to Phase 3 by Phase 2 clarification Q3:C (`inception/requirements/phase2-requirements.md`). `docs/03-roadmap.md` still lists it under Phase 2; that is documentation drift for #72.
+
+**Not needed for the first end-to-end experience**: production VPS and backups (Phase 6), alerting, accounts and encryption (Phase 3), premium URLs (Phase 4).
+
+**Order** (Unit 16 Q1 = A): Unit 16 (macOS distribution), then Unit 9, then Unit 12, then Unit 13 (the Alpha 2 gate, where a phone views a live Mac session). BG3 and BG6 have no unit yet.
+
+---
+
 ## Construction Stage Summary
 
 | Unit | FD | NFR-R | NFR-D | ID | CG | Gate |
@@ -652,3 +750,4 @@ Builder per the owner's choice at Code Generation.
 | 13 Mobile Viewer Verification | — | yes | — | — | yes, then Build and Test | Alpha 2: a tester on each platform views a live session; runs after Unit 9 |
 | 14 Automated Test Suite (Tier A approved 2026-12-06; Tier B proposed) | yes | yes | yes | yes | yes, then Build and Test | `patrol`/`patrol_cli` + audio-playback dependency record (SECURITY-10) before CG; a Tier B test counts as passing only when it has run on the device, a Tier A test only when green in CI on the platform it claims |
 | 15 Local-Model Speech Engine (approved 2026-12-06) | yes | yes | yes | yes (model distribution) | yes, then Build and Test | Measurement spike before NFR-R approval (Q3); `sherpa_onnx`/`record` upgrade records (SECURITY-10) before CG; model files SHA-256-verified; physical pass on the Pixel 6, iPhone 11 Pro and this Mac |
+| 16 macOS Distribution (approved 2026-12-11) | — | yes | — | yes (Apple setup, runbook) | yes (release-build audit first), then Build and Test | Zip Broadcast alpha: install from TestFlight and a real-speech session covering the Unit 15 "not verified" list |
