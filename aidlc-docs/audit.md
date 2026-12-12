@@ -5782,3 +5782,11 @@ Awaiting the owner's approval of the record.
 **AI Response**: PR #82 squash-merged into `develop` (`38a5670`; #75 closed). OpenHands' second review (head `5e016b4`) found no code defect and asked only for live evidence; the owner chose to merge without it. PR #83 stops tracking `opencode.json` (per-machine permissions); the `ai-dlc` clone was deleted by the owner. Merged remote branches were deleted after checking each tip against its PR. Close-out edits: state file (Unit 15 marked merged, new Current Stage, G10 and silence-rule backlog entries marked resolved), plan step 46 ticked.
 
 ---
+
+## Unit 16: macOS distribution unit defined and approved
+**Timestamp**: 2026-12-11T21:37:00Z
+**User Input**: "done" (all eleven answers in `macos-distribution-unit-definition-questions.md` are A); "approved. correct the current block. add the backend gap list as described"
+**AI Response**: Units Generation for one packaging unit. The question file was written from facts checked in the repository: Release lacks `network.server` while the browser source binds an `HttpServer`; no release build of Zip Broadcast had been launched; `flutter_secure_storage` may need a keychain entitlement once signed; the bundle IDs of the two apps differ in pattern. The ambiguity check found nothing to follow up. Unit 16 (macOS Distribution, Zip Broadcast alpha) written to `phase2-unit-of-work.md` and approved with the number 16: TestFlight for macOS, bundle ID `app.zipcaptions.broadcast`, a signed release-build audit first, the alpha notice for sign-in and broadcasting, NFR Requirements, Infrastructure Design, Code Generation, Build and Test. Unit 9 contradiction resolved: PR #45 merged Unit 9's automated part; its interactive exit criteria, including A7 and B4, are open, so Unit 9 and Phase 2 are not closed (correction added to the current state block; the 2026-11-02 block kept as written). Backend gaps BG1-BG6 recorded in `phase2-unit-of-work.md`; the opt-in server relay is Phase 3 (Q3:C), not a gap. Opened as PR #85, first stacked on PR #84; after "merge 84, it's approved" and "83 is approved as well, merge that one", #84 (`37c9ff0`) and #83 (`47dc0cf`) were squash-merged and the branch was rebased onto `develop`.
+**Context**: Inception, Units Generation (Phase 2 Unit 16)
+
+---
