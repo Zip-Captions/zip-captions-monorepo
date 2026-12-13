@@ -5790,3 +5790,51 @@ Awaiting the owner's approval of the record.
 **Context**: Inception, Units Generation (Phase 2 Unit 16)
 
 ---
+
+## Unit 16: NFR Requirements plan written, questions raised
+**Timestamp**: 2026-12-12T09:00:00Z
+**User Input**: "Continue work ... Unit 16 (macOS Distribution, Zip Broadcast alpha), stage NFR Requirements. Model: Sonnet." (session start prompt with the eight topics to cover)
+**AI Response**: Branch `feature/macos-distribution` created from `develop` at `d2346a7`. Read the stage page, the Security Baseline, the definition, Unit 11's NFR precedent and `docs/RELEASING.md`. Wrote `construction/plans/macos-distribution-nfr-requirements-plan.md` with 13 repository facts, 4 platform facts (Apple Upload builds, TestFlight overview, Flutter macOS release guide) and 12 questions on: signing custody, the Xcode signing path, the entitlement allow-list, the keychain remedy, the camera string and category, export compliance, release guards, the notice guarantees, the minimum macOS version, the gate thresholds, the gate's other items, and other non-functional requirements. Findings that change the definition's wording: (1) Unit 11's iOS export audit already covered `zip_broadcast`'s `lib/` tree, WebRTC and the signaling code, but classed `obs_websocket` as dev tooling although it is now a runtime dependency; (2) a local Release build shows `sqlite3.framework` and `objective_c.framework` at a macOS 13.0 minimum against the 12.0 target (indicative, October build); (3) iOS build 2 was rejected for a missing camera usage string because of the bundled WebRTC framework, and the macOS app bundles the same framework; (4) no in-app delay or memory report exists, so the gate's measurements are external. Stopped for answers. No code or `docs/` file changed.
+**Context**: Construction, NFR Requirements (Unit 16)
+
+---
+
+## Unit 16: NFR Requirements answers recorded; ambiguity check
+**Timestamp**: 2026-12-13T09:00:00Z
+**User Input**: Before the answers, a question on Q5 ("are there any webrtc frameworks that do not request camera permission?"): answered from the bundled sources (the camera code is in both the `flutter_webrtc` plugin and the standard libwebrtc framework; the usage string grants no access and the camera entitlement is not added). Then "done, proceed": Q1 to Q9, Q11 and Q12 answered A; Q10 "A but the USB microphone is optional".
+**AI Response**: Ambiguity check found three open points and no contradictions between the security answers. Raised `macos-distribution-nfr-requirements-clarification-questions.md`: (1) with the USB microphone optional, how the gate records the Unit 15 item; (2) Q10's delay method (end of sentence to caption) cannot meet the 1.0 s limit because a sentence closes only after the 1.2 s pause rule, so the caption event to time must be chosen; (3) whether Zip Broadcast's build numbers continue the shared sequence (next 4) or start at 1 for the new app record. Stopped for answers. The artifacts are not written. Opus is recommended for the artifact review (signing, entitlements, secrets).
+**Context**: Construction, NFR Requirements (Unit 16)
+
+---
+
+## Unit 16: NFR Requirements clarifications answered
+**Timestamp**: 2026-12-13T09:30:00Z
+**User Input**: "done" (Clarification 1 A, 2 A, 3 A in `macos-distribution-nfr-requirements-clarification-questions.md`); the owner asked for a prompt for a fresh Opus session for the artifact stage instead of switching this one.
+**AI Response**: Recorded: (1) the gate may pass without the USB microphone, which is recorded as not verified with the reason and carried to the Backlog as an open Unit 15 item; a virtual device does not count; (2) delay is timed on the first word of each sentence, limits p90 at or below 1.0 s and none above 2.0 s, at minutes 1 to 5 and 55 to 60; (3) Zip Broadcast has its own build-number sequence starting at 1, with the app named in each release-log row. Ambiguity check closed. Next: write the artifacts and ask for approval, in a fresh Opus session.
+**Context**: Construction, NFR Requirements (Unit 16)
+
+---
+
+## Unit 16: NFR Requirements artifacts written; blocking Security Baseline findings
+**Timestamp**: 2026-12-13T12:00:00Z
+**User Input**: "Continue work ... Unit 16 (macOS Distribution, Zip Broadcast alpha), stage NFR Requirements, Steps 5 to 7: write the artifacts and ask for approval. Model: Opus ..." (session prompt with the answers, the findings to carry and the constraints)
+**AI Response**: Re-verified the repository at `d2346a7` (nothing new on `develop`): entitlements, `Info.plist`, bundle ID, signing settings, deployment target, `Supabase.initialize` in `main()`, `obs_websocket` at runtime, Flutter pin 3.47.9. Nothing built, signed or launched. Wrote `construction/macos-distribution/nfr-requirements/` (`nfr-requirements.md`, `tech-stack-decisions.md`, `handoff-summary.md`, `traceability.json`): 46 requirements `NFR-U16-<category>-nn` (P, SIGN, ENT, PLIST, EXP, NET, GUARD, GATE, REL, OBS, SUP, TEST), each with its source answer and the inception NFR it refines; traceability written by hand against every P1 and P2 NFR (no engine installed; no Unit 16 story-map rows). Carried: the Q9 minimum-macOS re-measure, the Q8 `Supabase.initialize` audit, the camera string only if Validate asks, the `obs_websocket` correction to Unit 11's table, the WebRTC and sherpa native binaries in the export audit. New findings: (1) CI's `flutter build macos` and macOS integration tests are likely to try a team identity once `DEVELOPMENT_TEAM` is committed (SIGN-04, open for Infrastructure Design); (2) `speech_to_text` is still linked, so the "only if Validate asks" rule is applied to `NSSpeechRecognitionUsageDescription` too (to confirm); (3) Q1 A is read as no AI-run signing build of any kind, ad hoc included (to confirm). **Blocking Security Baseline findings**, raised because `network.server` puts the existing browser source server into a signed release build for the first time: **SECURITY-04** (F1: the HTML response sets none of the required headers); **SECURITY-08 and SECURITY-11** (F2: the server binds to loopback, so every client is "localhost" and the `/captions` token check never applies; no `Host` check, and `/` embeds the token, so a web page could read live captions through DNS rebinding); **SECURITY-15** (F3: `_defaultIsLocalhost` returns true when connection info is missing). From reading `browser_source_server.dart`; not demonstrated. Proposed: Option A (recommended) adds `Host` allow-list, fail-closed check and headers as NFR-U16-BSRC-01 to 03; B a documented exception for internal testers; C drop `network.server` from the alpha. Plan steps 4 to 7 ticked. Stage presented with "Request Changes" only. `aidlc-state.md` not changed.
+**Context**: Construction, NFR Requirements (Unit 16)
+
+---
+
+## Unit 16: NFR Requirements revised after the owner's decisions
+**Timestamp**: 2026-12-13T13:00:00Z
+**User Input**: "A, and yes to findings 1, 2 and 3. We've already determined that CI for mobile is unreliable, I think it makes sense to consider the same for desktop and not rely on CI to gate things provided we're running those gates on the local development machine."
+**AI Response**: Option A recorded: F1 to F3 (SECURITY-04, 08, 11, 15) are now requirements NFR-U16-BSRC-01 (`Host` allow-list on every route, 403, case-insensitive host, missing `Host` rejected), BSRC-02 (`_defaultIsLocalhost` fails closed) and BSRC-03 (CSP with a per-response nonce, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`; HSTS a documented N/A on loopback HTTP), test-first, with the approach approved in Code Generation Part 1. Findings 1 to 3 confirmed: CI's macOS jobs are expected to need a team identity once `DEVELOPMENT_TEAM` is committed; the "only if Validate asks" rule covers `NSSpeechRecognitionUsageDescription`; Q1 A means no AI-run signing build of any kind. New NFR-U16-P-08: local gates on the development machine are authoritative (analyze, tests, the macOS integration test, the source guard), recorded in the PR and the release log; CI is advisory and never signs. SIGN-04 and GUARD-01 changed accordingly (Q7 A amended on where the source guard runs). TEST-01 and TEST-02 extended (a property test for the `Host` predicate and the nonce). Security Baseline: no non-compliant rule; no blocking findings. 50 requirements. The Unit 14 Backlog item on making the desktop suite a required check is affected and left for the owner. One edit to `nfr-requirements.md` was applied by a script through Bash, against the Read/Edit/Write rule; read back and checked. Stage presented with Approve / Request Changes.
+**Context**: Construction, NFR Requirements (Unit 16)
+
+---
+
+## Unit 16: NFR Requirements APPROVED
+**Timestamp**: 2026-12-13T13:30:00Z
+**User Input**: "approve, proceed"
+**AI Response**: NFR Requirements for Unit 16 approved by James Petersen (`construction/macos-distribution/nfr-requirements/`, 50 requirements, no blocking Security Baseline findings). Plan step 8 ticked; Unit 16 added to the `aidlc-state.md` unit list with NFR Requirements ticked; the Current Stage "Next" item now points at Unit 16 Infrastructure Design. Infrastructure Design not started in this session, per the session's scope. Nothing committed.
+**Context**: Construction, NFR Requirements (Unit 16)
+
+---
