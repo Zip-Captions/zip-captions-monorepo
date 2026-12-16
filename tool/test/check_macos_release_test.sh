@@ -327,10 +327,11 @@ vt_slice() {
 
 new_bundle() {
   rm -rf "$work/bundle" "$dd"
-  mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Frameworks" "$dd"
+  mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Frameworks" "$bundle/Contents/Resources" "$dd"
   local i=$bundle/Contents/Info.plist
   plutil -create xml1 "$i"
   plutil -insert CFBundleIdentifier -string app.zipcaptions.broadcast "$i"
+  plutil -insert CFBundleExecutable -string zipbroadcast "$i"
   plutil -insert CFBundleShortVersionString -string 0.1.0 "$i"
   plutil -insert CFBundleVersion -string 7 "$i"
   plutil -insert LSApplicationCategoryType -string public.app-category.productivity "$i"
@@ -509,7 +510,27 @@ a8c() { rm "$dd/lipo.libx.dylib"; }
 case2 "A8 lipo failure on a Mach-O file fails closed" "GUARD-02 FAIL Contents/Frameworks/libx.dylib: architectures cannot be read" a8c
 # No Mach-O in Contents/MacOS: nothing was examined, so the guard cannot pass.
 a8d() { echo "not code" >"$bundle/Contents/MacOS/zipbroadcast"; }
-case2 "A8 no Mach-O executable fails closed" "GUARD-02 FAIL Contents/MacOS: Mach-O executable none found" a8d
+case2 "A8 no Mach-O executable fails closed" "GUARD-02 FAIL Contents/MacOS/zipbroadcast: Mach-O executable none found" a8d
+# The executable named by CFBundleExecutable must be a Mach-O; a helper beside
+# a script is not enough.
+a8e() {
+  echo "#!/bin/sh" >"$bundle/Contents/MacOS/zipbroadcast"
+  printf '\xcf\xfa\xed\xfe' >"$bundle/Contents/MacOS/helper"
+  echo "x86_64 arm64" >"$dd/lipo.helper"
+  { vt_slice x86_64 LC_BUILD_VERSION 13.0; vt_slice arm64 LC_BUILD_VERSION 13.0; } >"$dd/vtool.helper"
+}
+case2 "A8 a helper Mach-O does not stand in for the executable" "GUARD-02 FAIL Contents/MacOS/zipbroadcast: Mach-O executable none found" a8e
+a8f() { plutil -remove CFBundleExecutable "$bundle/Contents/Info.plist"; }
+case2 "A8 Info.plist without CFBundleExecutable fails" "GUARD-02 FAIL Contents/Info.plist: CFBundleExecutable missing" a8f
+# 64-bit fat archives are Mach-O too: with no lipo answer they fail, not skip.
+a8g() { printf '\xca\xfe\xba\xbf' >"$bundle/Contents/Frameworks/libx.dylib"; rm "$dd/lipo.libx.dylib"; }
+case2 "A8 a fat-64 file lipo cannot read fails" "GUARD-02 FAIL Contents/Frameworks/libx.dylib: architectures cannot be read" a8g
+a8h() { printf '\xbf\xba\xfe\xca' >"$bundle/Contents/Frameworks/libx.dylib"; rm "$dd/lipo.libx.dylib"; }
+case2 "A8 a byte-swapped fat-64 file lipo cannot read fails" "GUARD-02 FAIL Contents/Frameworks/libx.dylib: architectures cannot be read" a8h
+# A file the guard cannot read is a failure, not a skip.
+a8i() { echo secret >"$bundle/Contents/Resources/locked.bin"; chmod 000 "$bundle/Contents/Resources/locked.bin"; }
+case2 "A8 an unreadable file fails closed" "GUARD-02 FAIL Contents/Resources/locked.bin: file cannot be read" a8i
+
 
 printf '\n%d passed, %d failed\n' "$passed" "$failed"
 [[ $failed -eq 0 ]]

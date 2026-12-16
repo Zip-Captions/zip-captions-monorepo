@@ -39,7 +39,7 @@ No dependency was added. No `docs/` file was touched.
 
 | Gate | Result |
 |---|---|
-| `bash tool/test/check_macos_release_test.sh` | 91 passed, 0 failed (83 at the first gate run; 8 added after the adversarial review) |
+| `bash tool/test/check_macos_release_test.sh` | 96 passed, 0 failed (83 at the first gate run; 13 added after the two adversarial reviews) |
 | `bash tool/check_macos_release_source.sh` | `GUARD-01 passed (14 checks)` |
 | `bash tool/check_macos_release_source.sh --debug-only` | `GUARD-01 debug-only passed (2 checks)` |
 | `tool/check_macos_signed_app.sh` on the exported app | `GUARD-02 passed (9 checks)` |
@@ -61,23 +61,36 @@ No dependency was added. No `docs/` file was touched.
 5. **Fixed: flaky macOS app tests (found by the full gate, 2026-12-15).** The gate failed twice on the macOS integration test, on a different test each time (EXT-3, then LIVE-3), with a Flutter assertion, `elapsedInSeconds >= 0.0`. Known since Unit 14 (`audit.md`, LIVE-8). Cause, shown by logging in `integration_test/support/frame_keeper.dart`: the keeper draws frames of its own when macOS delivers none. Under load the UI thread stalls, and a real frame then arrives with its older vsync stamp, 6 ms to 1.8 s behind a stamp the keeper had issued; an animation started on the keeper's frame sees time go backwards. The failing run logged 21 such frames; the two passing runs logged none. Fix: every stamp, real or synthetic, goes through `MonotonicStamps`, which never returns less than the last one issued (the real handler is wrapped after `ensureFrameCallbacksRegistered`). Test: `test/integration_support/frame_keeper_test.dart` (4 tests, Red first as a compile failure). After the fix 4 of 4 full runs passed at load averages of 9 to 17; before it, 3 of 5 failed. The new unit test checks the stamp rule, not the thread stall itself.
 6. **Observation, outside the unit.** A stale gitignored `zip_captions/patrol_test/test_bundle.dart` breaks `melos run analyze` (pre-existing).
 
-## Adversarial review of PR #89 (2026-12-16) and what was done
+## Adversarial reviews of PR #89 (2026-12-16) and what was done
 
-A sub-agent reviewed the PR read-only. No blocking finding. Fixed, test first (Red shown for each):
+Two read-only sub-agent passes. The first found no blocking finding; the second reviewed only the fix commits and found none either. Every fix was written test first (Red shown).
 
-1. **GUARD-02 fail-open on `lipo`.** A `lipo` failure skipped the file as "not a Mach-O". Mach-O files are now found by magic bytes; a Mach-O that `lipo` cannot read fails ("architectures cannot be read"); a bundle with no Mach-O in `Contents/MacOS` fails. 2 new tests.
-2. **GUARD-01 gap in the project file.** `PROVISIONING_PROFILE`, `OTHER_CODE_SIGN_FLAGS`, `CODE_SIGN_INJECT_BASE_ENTITLEMENTS` and `ENABLE_HARDENED_RUNTIME` were banned only in xcconfig files. They are now banned in every configuration of the project file (`ZB_PROJECT_BANNED_SETTINGS`). 6 new tests.
-3. **Account screen.** A stored session showed the signed-in card (with a sign-out control that calls the backend) while no backend is available. It now shows the sign-in card with the notice. 1 new test.
-5. **Frame keeper wiring.** The wrapper around the engine's begin-frame handler is now a function, `monotonicBeginFrame`, with its own tests. That it is installed on the dispatcher is covered by the macOS app tests, not a unit test: the unit-test dispatcher does not expose the engine's handler.
+**First pass, fixed**
 
-Recorded, not changed:
+- **R1-1, GUARD-02 fail-open on `lipo`.** A `lipo` failure skipped the file as "not a Mach-O". Mach-O files are now found by magic bytes; a Mach-O that `lipo` cannot read fails ("architectures cannot be read").
+- **R1-2, GUARD-01 gap in the project file.** `PROVISIONING_PROFILE`, `OTHER_CODE_SIGN_FLAGS`, `CODE_SIGN_INJECT_BASE_ENTITLEMENTS` and `ENABLE_HARDENED_RUNTIME` were banned only in xcconfig files. They are now banned in every configuration of the project file (`ZB_PROJECT_BANNED_SETTINGS`).
+- **R1-3, Account screen.** A stored session showed the signed-in card (with a sign-out control that calls the backend) while no backend is available. It now shows the sign-in card with the notice.
+- **R1-5, Frame keeper wiring.** The wrapper around the engine's begin-frame handler is now a function, `monotonicBeginFrame`, with its own tests. That it is installed on the dispatcher is covered by the macOS app tests, not a unit test: the unit-test dispatcher does not expose the engine's handler.
 
-4. **NET-02's evidence test uses empty local storage.** It proves the no-stored-session case only, which is the case the NFR scopes. A Mac whose keychain holds a development session would refresh against the local default address on launch.
-6. **GUARD-02 does not verify the signature or nested code** (`codesign --verify --deep --strict`). GUARD-02 as written in the NFR does not require it; a candidate for a later unit.
-7. **CI job name.** `build-verify.yml`'s macOS job is now named "macOS debug". P-08 says no check is required, so nothing waits for the old name; confirm in the repository settings.
-8. **Test counts** in this file were stale after the frame keeper fix; corrected above.
+**Second pass, fixed**
 
-CI on the PR: the two Windows jobs fail in `subosito/flutter-action` (`unzip: command not found`) before any repository code runs. Not caused by this PR.
+- **R2-1, fat-64 magic numbers.** `cafebabf` and `bfbafeca` are now recognised as Mach-O.
+- **R2-2, the main executable.** GUARD-02 now reads `CFBundleExecutable` from `Info.plist` (a missing key fails) and requires that file to be an examined Mach-O; a helper beside a script no longer passes.
+- **R2-3, unreadable files.** A file the guard cannot read fails ("file cannot be read") instead of being skipped. The fixture bundle also gained the `Contents/Resources` directory it lacked, so its non-code file really exists.
+- **R2-4, R2-5, this record.** The frame keeper test count and the numbering are corrected.
+
+Together: guard tests 83 to 96; `zip_broadcast` unit tests 296 to 303.
+
+**Recorded, not changed**
+
+- **R1-4, NET-02's evidence test uses empty local storage.** It proves the no-stored-session case only, which is the case the NFR scopes. A Mac whose keychain holds a development session would refresh against the local default address on launch.
+- **R1-6, GUARD-02 does not verify the signature or nested code** (`codesign --verify --deep --strict`). GUARD-02 as written in the NFR does not require it; a candidate for a later unit.
+- **R1-7, CI job name.** `build-verify.yml`'s macOS job is now named "macOS debug". P-08 says no check is required, so nothing waits for the old name; confirm in the repository settings.
+- **R2-6, a second `keepFramesComing` call** would not share timestamps with the first (each call has its own `MonotonicStamps`). Only `app_test.dart` calls it.
+- **R2-7, GUARD-01 scans the Runner target and the project level only**, not `RunnerTests` or the Flutter Assemble aggregate target. Neither ships in the app.
+- **R1-8, test counts** in this file were stale after the frame keeper fix; corrected.
+
+CI on the PR: the two Windows jobs fail in `subosito/flutter-action` (`unzip: command not found`) before any repository code runs; PR #90 updates the action. The macOS and iOS jobs sat without a runner and were cancelled.
 
 ## Not verified
 

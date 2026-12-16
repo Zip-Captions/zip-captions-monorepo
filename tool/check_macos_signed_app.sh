@@ -151,9 +151,14 @@ if [[ -f $info ]] && plutil -lint "$info" >/dev/null 2>>"$errf"; then
     *) fail "$info_rel" ITSAppUsesNonExemptEncryption "differs from policy" ;;
   esac
   minos_policy=$(get LSMinimumSystemVersion)
+  exe_name=$(get CFBundleExecutable)
+  case $exe_name in
+    "" | */* | . | ..) fail "$info_rel" CFBundleExecutable missing; exe_name="" ;;
+  esac
 else
   fail "$info_rel" file "missing or unreadable"
   minos_policy=""
+  exe_name=""
 fi
 
 # --- A8, A9: every Mach-O file ----------------------------------------------------
@@ -180,16 +185,21 @@ is_macho() {
   local magic
   magic=$(head -c 4 "$1" 2>>"$errf" | od -An -tx1 | tr -d ' \n')
   case $magic in
-    feedface | feedfacf | cefaedfe | cffaedfe | cafebabe | bebafeca) return 0 ;;
+    feedface | feedfacf | cefaedfe | cffaedfe | cafebabe | bebafeca | cafebabf | bfbafeca) return 0 ;;
   esac
   return 1
 }
 
-main_examined=0
+exe_examined=0
 while IFS= read -r -d '' f; do
   rel=${f#"$app"/}
+  # A file that cannot be read cannot be shown to be data: it fails.
+  if [[ ! -r $f ]]; then
+    fail "$rel" file "cannot be read"
+    continue
+  fi
   is_macho "$f" || continue
-  case $rel in Contents/MacOS/*) main_examined=1 ;; esac
+  { [[ -n $exe_name && $rel == "Contents/MacOS/$exe_name" ]]; } && exe_examined=1
   if ! archs=$("${LIPO[@]}" -archs "$f" 2>>"$errf") || [[ -z $archs ]]; then
     fail "$rel" architectures "cannot be read"
     continue
@@ -226,8 +236,11 @@ while IFS= read -r -d '' f; do
   done <<<"$mins"
   [[ $got -ge $count ]] || fail "$rel" "minimum macOS" "no minimum version"
 done < <(find "$app/Contents" -type f -print0 2>>"$errf")
-# Nothing examined in Contents/MacOS means the checks above ran on nothing.
-[[ $main_examined -eq 1 ]] || fail Contents/MacOS "Mach-O executable" "none found"
+# The executable that CFBundleExecutable names must have been examined; a
+# helper beside a script does not count.
+if [[ -n $exe_name && $exe_examined -ne 1 ]]; then
+  fail "Contents/MacOS/$exe_name" "Mach-O executable" "none found"
+fi
 
 # --- result -----------------------------------------------------------------------
 
