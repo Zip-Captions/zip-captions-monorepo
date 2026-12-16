@@ -2,6 +2,24 @@ import 'dart:async';
 
 import 'package:flutter/scheduler.dart';
 
+/// Frame stamps that never go back.
+///
+/// A real frame carries the time of its vsync. Under load the UI thread can be
+/// busy for a second or more, and the frame then arrives later than a frame
+/// the keeper drew itself, with an older stamp. An animation started on the
+/// keeper's frame would see time run backwards (`elapsedInSeconds >= 0.0`).
+/// Every stamp, real or synthetic, goes through [next], which never returns
+/// less than the one before.
+class MonotonicStamps {
+  Duration _last = Duration.zero;
+
+  /// [candidate], or the last stamp issued when that is later.
+  Duration next(Duration candidate) {
+    if (candidate > _last) _last = candidate;
+    return _last;
+  }
+}
+
 /// Draws a frame itself when the platform is overdue with one.
 ///
 /// In an integration test `pump()` completes only when a frame is drawn, and
@@ -12,10 +30,20 @@ import 'package:flutter/scheduler.dart';
 /// It calls the two frame handlers directly. `scheduleWarmUpFrame` is not
 /// used: it locks pointer events until a later frame, and the test binding
 /// drops a tap that was queued during that lock.
-void keepFramesComing({
+Timer keepFramesComing({
   Duration patience = const Duration(milliseconds: 250),
 }) {
   final binding = SchedulerBinding.instance;
+  final stamps = MonotonicStamps();
+  // `ensureFrameCallbacksRegistered` first: the binding registers its handler
+  // only when none is set, so wrapping an unset one would drop it.
+  // The method is protected only by annotation; the keeper stands in for the
+  // binding's own caller of it.
+  // ignore: invalid_use_of_protected_member
+  binding.ensureFrameCallbacksRegistered();
+  final dispatcher = binding.platformDispatcher;
+  final handleBegin = dispatcher.onBeginFrame;
+  dispatcher.onBeginFrame = (stamp) => handleBegin?.call(stamps.next(stamp));
   final sinceLastFrame = Stopwatch()..start();
   binding.addPersistentFrameCallback((_) => sinceLastFrame.reset());
   // Timed apart from drawing: the engine's timestamp can move on a frame that
@@ -23,8 +51,8 @@ void keepFramesComing({
   var lastStamp = Duration.zero;
   final sinceStamp = Stopwatch()..start();
   // The root zone: this timer belongs to the run, not to one test.
-  Zone.root.run(() {
-    Timer.periodic(patience, (_) {
+  return Zone.root.run(() {
+    return Timer.periodic(patience, (_) {
       if (binding.currentSystemFrameTimeStamp != lastStamp) {
         lastStamp = binding.currentSystemFrameTimeStamp;
         sinceStamp.reset();
@@ -38,7 +66,9 @@ void keepFramesComing({
         final behind = sinceStamp.elapsed - patience ~/ 2;
         binding
           ..handleBeginFrame(
-            lastStamp + (behind.isNegative ? Duration.zero : behind),
+            stamps.next(
+              lastStamp + (behind.isNegative ? Duration.zero : behind),
+            ),
           )
           ..handleDrawFrame();
       }
