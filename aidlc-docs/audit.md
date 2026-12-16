@@ -5992,3 +5992,11 @@ Stage presented with "Request Changes" only. Nothing changed in the artifacts ye
 **User Input**: "check the gate result"
 **AI Response**: `tool/prerelease_tests.sh macos` passed on commit `9b0f779` (Flutter 3.47.9, macOS 15.8.3): analyze clean; unit tests `zip_captions` 461, `zip_broadcast` 300, `zip_core` 1521 (5 skipped); guard tests 83; GUARD-01 `--debug-only` and full (14 checks); macOS app tests 45. Plan step 31 ticked. All 34 plan steps are done; the code summary records the gate. The alpha stays blocked by #87. Nothing pushed; no PR opened.
 **Context**: Construction, Code Generation Part 2 complete (Unit 16)
+
+---
+
+## Unit 16: adversarial review of PR #89, fixes
+**Timestamp**: 2026-12-16T19:30:00Z
+**User Input**: "commit the docs, push, and open the PR, add the oh-review label, then delegate an adversarial review to a sub agent."; "yes, fix those and look into the Windows failures"
+**AI Response**: PR #89 opened against `develop` with the `oh-review` label. A read-only sub-agent found no blocking defect; major: GUARD-02 skipped files when `lipo` failed, and GUARD-01 left four signing settings unchecked in the project file; minor: the Account screen showed a stored session as signed in with no backend, and the frame keeper wiring was not unit-tested. All four fixed test first (guard tests 83 to 91, `zip_broadcast` unit tests 300 to 303). NET-02's empty-storage limit, the missing signature verification in GUARD-02, the CI job rename and stale counts are recorded in `code/code-summary.md`. The two failing Windows CI jobs fail in the Flutter setup action (`unzip: command not found`), before repository code runs.
+**Context**: Construction, Code Generation Part 2 (Unit 16)

@@ -6,6 +6,7 @@ import 'package:zip_broadcast/src/l10n/zip_broadcast_localizations.dart';
 import 'package:zip_broadcast/src/providers/backend_available_provider.dart';
 import 'package:zip_broadcast/src/screens/account_section.dart';
 import 'package:zip_broadcast/src/shell/zb_app_shell.dart';
+import 'package:zip_broadcast/src/widgets/alpha_not_available_notice.dart';
 import 'package:zip_core/zip_core.dart';
 
 class _FakeAuthNotifier extends AuthNotifier {
@@ -33,11 +34,12 @@ Widget _wrap(
   Widget child, {
   required _FakeAuthNotifier notifier,
   Future<void> Function()? requestSignOut,
+  bool available = true,
 }) => ProviderScope(
   overrides: [
     // These tests cover live sign-in; the alpha notice has its own tests
     // (`alpha_notice_test.dart`).
-    backendAvailableProvider.overrideWithValue(true),
+    backendAvailableProvider.overrideWithValue(available),
     authNotifierProvider.overrideWith(() => notifier),
   ],
   child: MaterialApp(
@@ -106,6 +108,24 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('user-1'), findsOneWidget);
+    });
+
+    testWidgets('a stored session shows as signed out with no backend', (
+      tester,
+    ) async {
+      // Unit 16 (NET-01): the alpha has no backend, so a session left in the
+      // keychain must not show a sign-out control that would call one.
+      final notifier = _FakeAuthNotifier(
+        const AuthState.signedIn(userId: 'user-1'),
+      );
+      await tester.pumpWidget(
+        _wrap(const AccountSection(), notifier: notifier, available: false),
+      );
+
+      expect(find.byKey(const Key('sign-in-signed-in-card')), findsNothing);
+      expect(find.text('user-1'), findsNothing);
+      expect(find.byType(AlphaNotAvailableNotice), findsOneWidget);
+      expect(notifier.signOutCalls, 0);
     });
 
     testWidgets('AuthFailedState renders the failure alert', (tester) async {

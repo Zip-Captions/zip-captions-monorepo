@@ -54,6 +54,16 @@ ZB_SIGNING_SETTINGS=(
   ENABLE_HARDENED_RUNTIME
 )
 
+# R13, P16: settings that no configuration of the project file (Runner target or
+# project level, any configuration) may set. PROVISIONING_PROFILE_SPECIFIER is
+# also checked for Release by S5 (its own message).
+ZB_PROJECT_BANNED_SETTINGS=(
+  PROVISIONING_PROFILE
+  OTHER_CODE_SIGN_FLAGS
+  CODE_SIGN_INJECT_BASE_ENTITLEMENTS
+  ENABLE_HARDENED_RUNTIME
+)
+
 # R13: the only #include lines the committed xcconfig files may hold.
 # Format: <file relative to the macos folder>|<exact line>
 ZB_ALLOWED_INCLUDES=(

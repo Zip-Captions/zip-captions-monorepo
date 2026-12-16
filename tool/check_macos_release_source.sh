@@ -238,6 +238,17 @@ check_s3_to_s6() {
   { [[ $EFF_SET -eq 0 || -z $EFF ]]; } || fail "$pbx_rel" PROVISIONING_PROFILE_SPECIFIER "not allowed"
   eff Release CODE_SIGN_ENTITLEMENTS
   { [[ $EFF_SET -eq 1 && $EFF == "$ent_rel" ]]; } || fail "$pbx_rel" CODE_SIGN_ENTITLEMENTS "differs from policy"
+  # Nothing the policy bans may be set in any configuration, in any form.
+  local list c i s
+  for list in "$runner_list" "$proj_list"; do
+    i=0
+    while c=$(pget "objects.$list.buildConfigurations.$i"); do
+      for s in "${ZB_PROJECT_BANNED_SETTINGS[@]}"; do
+        ! cfg_sets "$c" "$s" || fail "$pbx_rel" "$s" "not allowed"
+      done
+      i=$((i + 1))
+    done
+  done
 }
 
 # --- S7, S8 (entitlements) ---------------------------------------------------

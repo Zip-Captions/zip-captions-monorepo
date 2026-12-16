@@ -165,6 +165,20 @@ case_fail "S5 style is Manual" "Runner.xcodeproj/project.pbxproj: CODE_SIGN_STYL
 s5b() { pbx_xml; pbx_put RR1 PROVISIONING_PROFILE_SPECIFIER "Wrong Identity"; }
 case_fail "S5 profile pinned" "Runner.xcodeproj/project.pbxproj: PROVISIONING_PROFILE_SPECIFIER not allowed" s5b
 
+# S5: settings that no configuration of the project file may carry (R13, P16).
+s5c() { pbx_xml; pbx_put RR1 OTHER_CODE_SIGN_FLAGS "--deep"; }
+case_fail "S5 code sign flags in the Runner Release" "Runner.xcodeproj/project.pbxproj: OTHER_CODE_SIGN_FLAGS not allowed" s5c
+s5d() { pbx_xml; pbx_put RR1 ENABLE_HARDENED_RUNTIME YES; }
+case_fail "S5 hardened runtime in the Runner Release" "Runner.xcodeproj/project.pbxproj: ENABLE_HARDENED_RUNTIME not allowed" s5d
+s5e() { pbx_xml; pbx_put RR1 CODE_SIGN_INJECT_BASE_ENTITLEMENTS NO; }
+case_fail "S5 base entitlements switch in the Runner Release" "Runner.xcodeproj/project.pbxproj: CODE_SIGN_INJECT_BASE_ENTITLEMENTS not allowed" s5e
+s5f() { pbx_xml; pbx_put RR1 PROVISIONING_PROFILE "Wrong Profile"; }
+case_fail "S5 profile name in the Runner Release" "Runner.xcodeproj/project.pbxproj: PROVISIONING_PROFILE not allowed" s5f
+s5g() { pbx_xml; pbx_put PD1 ENABLE_HARDENED_RUNTIME YES; }
+case_fail "S5 hardened runtime in a project-level configuration" "Runner.xcodeproj/project.pbxproj: ENABLE_HARDENED_RUNTIME not allowed" s5g
+s5h() { pbx_xml; pbx_put RD1 OTHER_CODE_SIGN_FLAGS "--deep"; }
+case_fail "S5 code sign flags in the Runner Debug" "Runner.xcodeproj/project.pbxproj: OTHER_CODE_SIGN_FLAGS not allowed" s5h
+
 # S6
 s6() { pbx_xml; pbx_put RR1 CODE_SIGN_ENTITLEMENTS Runner/DebugProfile.entitlements; }
 case_fail "S6 entitlements file differs" "Runner.xcodeproj/project.pbxproj: CODE_SIGN_ENTITLEMENTS differs from policy" s6
@@ -321,8 +335,10 @@ new_bundle() {
   plutil -insert CFBundleVersion -string 7 "$i"
   plutil -insert LSApplicationCategoryType -string public.app-category.productivity "$i"
   plutil -insert LSMinimumSystemVersion -string 13.0 "$i"
-  : >"$bundle/Contents/MacOS/zipbroadcast"
-  : >"$bundle/Contents/Frameworks/libx.dylib"
+  # A 64-bit Mach-O magic number is enough for the guard to take a file as one.
+  printf '\xcf\xfa\xed\xfe' >"$bundle/Contents/MacOS/zipbroadcast"
+  printf '\xcf\xfa\xed\xfe' >"$bundle/Contents/Frameworks/libx.dylib"
+  echo "not code" >"$bundle/Contents/Resources/notes.txt"
   echo placeholder >"$bundle/Contents/embedded.provisionprofile"
   cat >"$dd/codesign-dvv.txt" <<'TXT'
 Executable=/x
@@ -488,6 +504,12 @@ a9e() { b_info LSMinimumSystemVersion 13.9; { vt_slice x86_64 LC_BUILD_VERSION 1
 case2 "A9 13.10 is above 13.9 (numeric, not text)" "GUARD-02 FAIL Contents/Frameworks/libx.dylib: minimum macOS above LSMinimumSystemVersion" a9e
 a9f() { rm "$dd/vtool.libx.dylib"; }
 case2 "A9 vtool failure fails closed" "GUARD-02 FAIL Contents/Frameworks/libx.dylib: minimum macOS no minimum version" a9f
+# A Mach-O file that lipo cannot read fails; it is not skipped as "not code".
+a8c() { rm "$dd/lipo.libx.dylib"; }
+case2 "A8 lipo failure on a Mach-O file fails closed" "GUARD-02 FAIL Contents/Frameworks/libx.dylib: architectures cannot be read" a8c
+# No Mach-O in Contents/MacOS: nothing was examined, so the guard cannot pass.
+a8d() { echo "not code" >"$bundle/Contents/MacOS/zipbroadcast"; }
+case2 "A8 no Mach-O executable fails closed" "GUARD-02 FAIL Contents/MacOS: Mach-O executable none found" a8d
 
 printf '\n%d passed, %d failed\n' "$passed" "$failed"
 [[ $failed -eq 0 ]]

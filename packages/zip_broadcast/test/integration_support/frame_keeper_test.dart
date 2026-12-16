@@ -41,4 +41,27 @@ void main() {
       }
     }
   });
+
+  test(
+    'the wrapped begin-frame handler passes a late real frame on raised',
+    () {
+      // The real frame reaches the binding through this wrapper, which
+      // `keepFramesComing` installs on the dispatcher. That the wrapper is
+      // installed at all is covered by the macOS app tests: without it the
+      // binding's own handler is lost and every test stops at its first frame.
+      final seen = <Duration>[];
+      final wrapped = monotonicBeginFrame(MonotonicStamps(), seen.add);
+
+      wrapped(ms(1000)); // a frame the keeper drew, or a real one
+      wrapped(ms(994)); // a late real frame, its vsync 6 ms earlier
+      wrapped(ms(1008));
+
+      expect(seen, [ms(1000), ms(1000), ms(1008)]);
+    },
+  );
+
+  test('a begin-frame handler that is not set yet is not called', () {
+    final wrapped = monotonicBeginFrame(MonotonicStamps(), null);
+    expect(() => wrapped(ms(5)), returnsNormally);
+  });
 }

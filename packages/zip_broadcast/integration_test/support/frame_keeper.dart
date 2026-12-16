@@ -2,6 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/scheduler.dart';
 
+/// Wraps the engine's begin-frame handler so every real frame's stamp goes
+/// through [stamps]. A handler that is not set yet (null) is called as nothing.
+void Function(Duration) monotonicBeginFrame(
+  MonotonicStamps stamps,
+  void Function(Duration)? handleBegin,
+) =>
+    (stamp) => handleBegin?.call(stamps.next(stamp));
+
 /// Frame stamps that never go back.
 ///
 /// A real frame carries the time of its vsync. Under load the UI thread can be
@@ -43,7 +51,7 @@ Timer keepFramesComing({
   binding.ensureFrameCallbacksRegistered();
   final dispatcher = binding.platformDispatcher;
   final handleBegin = dispatcher.onBeginFrame;
-  dispatcher.onBeginFrame = (stamp) => handleBegin?.call(stamps.next(stamp));
+  dispatcher.onBeginFrame = monotonicBeginFrame(stamps, handleBegin);
   final sinceLastFrame = Stopwatch()..start();
   binding.addPersistentFrameCallback((_) => sinceLastFrame.reset());
   // Timed apart from drawing: the engine's timestamp can move on a frame that

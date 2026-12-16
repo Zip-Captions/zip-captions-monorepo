@@ -30,6 +30,12 @@ class AccountSection extends ConsumerWidget {
         available: available,
         signingInProviderId: providerId,
       ),
+      // A session left in the keychain counts as signed out while there is no
+      // backend: its sign-out control would call one (NET-01).
+      SignedInState() when !available => _SignInCard(
+        l10n: l10n,
+        available: available,
+      ),
       SignedInState(:final userId) => _SignedInCard(l10n: l10n, userId: userId),
       AuthFailedState(:final providerId) => _AuthFailureCard(
         l10n: l10n,

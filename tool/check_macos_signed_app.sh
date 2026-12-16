@@ -173,10 +173,27 @@ ver_le() {
   return 0
 }
 
+# is_macho file : the first four bytes are a Mach-O or fat-archive magic number.
+# Decided by content, never by whether lipo succeeds: a failing lipo must not
+# make a binary look like data.
+is_macho() {
+  local magic
+  magic=$(head -c 4 "$1" 2>>"$errf" | od -An -tx1 | tr -d ' \n')
+  case $magic in
+    feedface | feedfacf | cefaedfe | cffaedfe | cafebabe | bebafeca) return 0 ;;
+  esac
+  return 1
+}
+
+main_examined=0
 while IFS= read -r -d '' f; do
   rel=${f#"$app"/}
-  archs=$("${LIPO[@]}" -archs "$f" 2>>"$errf") || continue # not Mach-O
-  [[ -n $archs ]] || continue
+  is_macho "$f" || continue
+  case $rel in Contents/MacOS/*) main_examined=1 ;; esac
+  if ! archs=$("${LIPO[@]}" -archs "$f" 2>>"$errf") || [[ -z $archs ]]; then
+    fail "$rel" architectures "cannot be read"
+    continue
+  fi
   have_x86=0 have_arm=0 count=0
   for a in $archs; do
     count=$((count + 1))
@@ -209,6 +226,8 @@ while IFS= read -r -d '' f; do
   done <<<"$mins"
   [[ $got -ge $count ]] || fail "$rel" "minimum macOS" "no minimum version"
 done < <(find "$app/Contents" -type f -print0 2>>"$errf")
+# Nothing examined in Contents/MacOS means the checks above ran on nothing.
+[[ $main_examined -eq 1 ]] || fail Contents/MacOS "Mach-O executable" "none found"
 
 # --- result -----------------------------------------------------------------------
 
