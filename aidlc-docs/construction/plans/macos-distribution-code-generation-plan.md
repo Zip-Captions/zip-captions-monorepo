@@ -90,7 +90,7 @@ Order note: do Part E (steps 19 to 22) before step 14, so the audited build alre
 
 ### Part H: verify, trial export, close
 
-- [ ] **31. Gate, by hand during development; in full after your pre-PR commit.** Run `bash tool/test/check_macos_release_test.sh` and `bash tool/check_macos_release_source.sh --debug-only`; only then the integration test (`flutter test integration_test/app_test.dart -d macos`, Amendment 1); then `tool/prerelease_tests.sh macos`. Its last step needs steps 9 and 30 done. Record the summary.
+- [x] **31. Gate, by hand during development; in full after your pre-PR commit.** Run `bash tool/test/check_macos_release_test.sh` and `bash tool/check_macos_release_source.sh --debug-only`; only then the integration test (`flutter test integration_test/app_test.dart -d macos`, Amendment 1); then `tool/prerelease_tests.sh macos`. Its last step needs steps 9 and 30 done. Record the summary.
 - [x] **32. OWNER: trial export, no upload** (checklist Part 1 step 5; runbook Part 2 steps 6 to 10 with N = 1; Infrastructure Design section 9). You report what each step showed and the GUARD-02 output. I record the observed facts: whether Release-only signing works, the `project.pbxproj` lines Xcode wrote, the export's shape and file names, and the distribution-signed entitlement key set (ENT-02). Any GUARD-02 failure stops Code Generation for your decision; file names not covered by the ignore patterns are added.
 - [x] **33. OWNER: create the internal TestFlight group and prepare the gate account** (checklist 6 and 7), so Build and Test can run the alpha gate.
   - Done 2026-12-15: internal TestFlight group created, owner and one other tester added. The gate account is optional (NFR Amendment 4); the clean-account lines are recorded as not verified.

@@ -47,6 +47,7 @@ No dependency was added. No `docs/` file was touched.
 | `zip_broadcast` coverage | 81.1 percent of 3172 lines, generated and localisation files left out (80.2 percent at the end of Unit 15); `browser_source_server.dart` 90.5 percent; the notice files 100 percent |
 | `dart analyze --fatal-infos lib test` (`zip_broadcast`) | clean |
 | macOS integration test (`flutter test integration_test/app_test.dart -d macos`, ad-hoc Debug, after the debug-only guard) | 45 of 45 |
+| **Full gate** `tool/prerelease_tests.sh macos` (2026-12-16, commit `9b0f779`, Flutter 3.47.9, macOS 15.8.3) | **passed**: analyze clean; unit tests `zip_captions` 461, `zip_broadcast` 300, `zip_core` 1521 (5 skipped); guard tests 83; GUARD-01 `--debug-only` (2 checks); macOS app tests 45; GUARD-01 (14 checks). Two earlier runs stopped at flaky app tests (finding 5) |
 | Signed build, owner-run audit | see `release-build-audit.md` |
 | Trial export, no upload | pass (`release-build-audit.md`, step 32) |
 
@@ -70,7 +71,6 @@ No dependency was added. No `docs/` file was touched.
 
 ## Open items
 
-- **Step 31, full gate**: `tool/prerelease_tests.sh macos` needs a clean tracked tree, so it runs after your pre-PR commit.
 - **#87** must be resolved before the alpha is declared. No upload happens in this unit.
 - Before the PR: commit, then the full gate; the PR targets `develop` and carries the `oh-review` label.
 

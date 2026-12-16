@@ -5984,3 +5984,11 @@ Stage presented with "Request Changes" only. Nothing changed in the artifacts ye
 **User Input**: "yes, commit it and run the full gate"; "investigate the flaky tests"
 **AI Response**: Committed the unit as `6c27c6a`. The full gate stopped first at analyze (a stale gitignored `zip_captions/patrol_test/test_bundle.dart`, moved aside to the scratchpad, not deleted), then twice at the macOS integration test (EXT-3, then LIVE-3, the Flutter `elapsedInSeconds >= 0.0` assertion). Logging in the frame keeper showed real frames arriving with stamps behind the keeper's own frames (6 ms to 1.8 s) in the failing run and none in the passing runs. Fix: `MonotonicStamps` in `integration_test/support/frame_keeper.dart`, with `test/integration_support/frame_keeper_test.dart`. 4 of 4 full macOS runs then passed under load. The temporary logging was removed. Details in `code/code-summary.md`, finding 5.
 **Context**: Construction, Code Generation Part 2 (Unit 16), step 31
+
+---
+
+## Unit 16: full gate passed
+**Timestamp**: 2026-12-16T17:30:00Z
+**User Input**: "check the gate result"
+**AI Response**: `tool/prerelease_tests.sh macos` passed on commit `9b0f779` (Flutter 3.47.9, macOS 15.8.3): analyze clean; unit tests `zip_captions` 461, `zip_broadcast` 300, `zip_core` 1521 (5 skipped); guard tests 83; GUARD-01 `--debug-only` and full (14 checks); macOS app tests 45. Plan step 31 ticked. All 34 plan steps are done; the code summary records the gate. The alpha stays blocked by #87. Nothing pushed; no PR opened.
+**Context**: Construction, Code Generation Part 2 complete (Unit 16)
