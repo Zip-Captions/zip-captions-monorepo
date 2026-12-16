@@ -5838,3 +5838,141 @@ Awaiting the owner's approval of the record.
 **Context**: Construction, NFR Requirements (Unit 16)
 
 ---
+
+## Unit 16: Infrastructure Design plan and questions
+**Timestamp**: 2026-12-13T18:00:00Z
+**User Input**: "Continue work ... Phase: Construction, Unit 16 (macOS Distribution, Zip Broadcast alpha), stage Infrastructure Design, Steps 1 to 4: read, verify, write the plan with questions, and stop for my answers. Model: Opus ..." (session prompt with the reading order, the open items of `nfr-requirements.md` section 13 and the constraints)
+**AI Response**: Read the rules, the NFR handoff summary, then `nfr-requirements.md`, `tech-stack-decisions.md` and `traceability.json` in full. Loading the full prior-stage documents beyond the handoff summary (stage-handoff rule 2) was at the owner's explicit instruction in the session prompt. Also read the `infrastructure-design` stage page (method only), Unit 11's Infrastructure Design, the gate and guard scripts, the macOS CI jobs and `docs/RELEASING.md` and `docs/PLATFORM_SETUP.md` (read only, unchanged). Re-verified the repository: the NFR artifacts are committed on the branch as `d73a1b4` (James Petersen, 2026-12-13), the tree is clean, and `develop` = `origin/develop` = `d2346a7`; entitlements, `Info.plist`, signing settings and the CI jobs are as recorded. Facts: the project-level `CODE_SIGN_IDENTITY = "-"` is inherited by every Runner configuration, so Debug builds, including the macOS integration test, are signed ad hoc. `flutter build macos` 3.47.9 has no code-signing flag. `plutil` reads the project file by key path and names only the path on a miss. Platform facts from App Store Connect Help, Account Help, TN3125, "Creating distribution-signed code for the Mac", the notarisation and Hardened Runtime pages, the build settings reference and Flutter's macOS deployment page (P1-P13). ENT-02 keys: `com.apple.application-identifier` and `com.apple.developer.team-identifier`. SIGN-06: no notarisation for the Mac App Store; the Hardened Runtime is a notarisation requirement; no page names TestFlight. Findings: (1) "Add Platform" would share the Zip Captions bundle ID, so Zip Broadcast needs a new macOS app record; (2) Apple does not document archive signing or re-signing, so GUARD-02 should read a distribution-signed export; (3) under P-03 an AI session cannot run the macOS integration test, an ad-hoc-signed Debug build; (4) SIGN-06 is confirmed for the Mac App Store, and for TestFlight only by inference. Wrote `construction/plans/macos-distribution-infrastructure-design-plan.md`: facts R1-R12 and P1-P13, nine questions (guard shape and file names, guard tests, who runs the integration test, the local gate, where the team is set, CI, the GUARD-02 artefact and distribution path, the record name, SIGN-06), and draft outlines of the Apple checklist and the build Mac runbook. No Security Baseline blocking finding. Nothing built, signed, launched or committed; `aidlc-state.md` not changed. Stopped for answers.
+**Context**: Construction, Infrastructure Design (Unit 16)
+
+---
+
+## Unit 16: Infrastructure Design answers and artifacts
+**Timestamp**: 2026-12-13T19:00:00Z
+**User Input**: "done, proceed". Answers in the plan file: Q1 A, Q2 A, Q3 "B - we only require a manual run of the local macOS gate during the release process, during development an ad-hoc-signed debug build from the integration test is acceptable.", Q4 A, Q5 A, Q6 A, Q7 "A and gitignore artifacts from the process", Q8 A, Q9 A.
+**AI Response**: Answers recorded in the plan; ambiguity check found no contradiction and no follow-up. Q3 B is read narrowly: AI sessions may run only the integration test's ad-hoc Debug build, and only while Debug has no team. Recorded as `nfr-requirements.md` **Amendment 1**, which narrows P-03 and states who runs the P-08 gate; the P-03 and P-08 rows point to it. For Q7, `packages/zip_broadcast/build/` was confirmed already ignored, and no tracked file matches the extra root ignore patterns. Wrote `construction/macos-distribution/infrastructure-design/`:
+- `infrastructure-design.md`: decisions, component mapping, category review, repository changes (settings order, the policy file, GUARD-01 checks S1-S12, GUARD-02 checks A1-A9, failure behaviour, tests, the `macos` gate mode, ignore rules, CI, the release-log header), security design, ENT-02 and SIGN-06 as recorded, Security Baseline compliance, open items;
+- `deployment-architecture.md`;
+- `release-setup-checklist.md`: Part 1 Apple setup in six steps, Part 2 the 14-step runbook, Part 3 the tester script;
+- `traceability.json`: 50 rows, 34 OK and 16 N/A with reasons, checked as valid JSON with `plutil`;
+- `handoff-summary.md`.
+
+Plan steps 4 to 7 ticked. Security Baseline: no blocking findings. Nothing built, signed, launched or committed; `aidlc-state.md` not changed until approval.
+**Context**: Construction, Infrastructure Design (Unit 16)
+
+---
+
+## Unit 16: Infrastructure Design adversarial review; blocking finding
+**Timestamp**: 2026-12-13T20:00:00Z
+**User Input**: "delegate the review to an adversarial sub-agent"
+**AI Response**: A read-only general-purpose subagent reviewed the Infrastructure Design artifacts, the plan and NFR Amendment 1. It built, signed and edited nothing. It reported 20 findings: 1 blocking, 9 major and 10 minor.
+
+**Blocking finding: SECURITY-15 (fail closed) and NFR-U16-REL-01 / GUARD-02, Infrastructure Design.** The runbook's "Distribute App > TestFlight Internal Only, then Export" uploads the build before the Export button appears. GUARD-02 would therefore run after the upload and could not stop it. Verified by the orchestrator against Apple, "Customizing your distribution method". Exporting without uploading is the Custom path: "For App Store Connect, choose whether to upload your build to App Store Connect, or export and upload it later", with a "TestFlight internal testing only" option. Plan fact P9 misread "Distributing your app for beta testing and releases". The owner's Q7 A answer rested on that fact, so Q7 must be asked again.
+
+**Major findings**:
+- Xcode's "Manage version and build number" option can change `CFBundleVersion` (verified on the same page).
+- GUARD-01 ignores the `AppInfo.xcconfig` and project xcconfig layers, so a team set there evades S3-S6 and the Amendment 1 Debug check.
+- GUARD-02 A1 does not require a distribution identity.
+- The design contradicts NFR GUARD-02 ("before Validate App") and SIGN-02 ("Release uses the Apple Distribution identity") without an amendment.
+- The per-configuration "Release tab" in Signing & Capabilities is uncited (P-01).
+- Whether `flutter build macos` works with automatic signing on every release is unverified.
+- The test seams are not closed in the local gate, and the expected pass line is inconsistent.
+- REL-02's clean install needs a clean gate Mac or account.
+- The keys a profile adds on a real distribution export are unverified, so a dry export is needed before the first release.
+
+**Minor findings**: A9/A8 edge cases; no precondition that the export-compliance determination exists before the first upload; the clean-tree check runs once; the team ID format is uncited; `.gitignore` inaccuracies (`*.p12` and `*.app` already ignored; the installer certificate not mentioned); the release-log header and columns; traceability overstated for OBS-01, REL-03 and SIGN-06; deviations from the Q1 A wording; the App Store Connect record wording not amended in the NFR; tool stderr not captured.
+
+Stage presented with "Request Changes" only. Nothing changed in the artifacts yet; waiting for the owner.
+**Context**: Construction, Infrastructure Design (Unit 16)
+
+---
+
+## Unit 16: Infrastructure Design revision after the review
+**Timestamp**: 2026-12-13T21:00:00Z
+**User Input**: "yes, make the revision"
+**AI Response**: Revised the plan and every Infrastructure Design artifact for findings F1-F20, and wrote NFR Amendment 2.
+- **Plan**:
+  - P9 corrected: the presets upload, and only the Custom method exports without uploading.
+  - New facts: R13 (the xcconfig chain), R14 (output formats from a system app), and P14-P17 (Customizing your distribution method; Preparing your app for distribution; build setting precedence; Upload builds).
+  - The Q7 answer is marked superseded and Question 7 is asked again: A, Xcode Custom Export then Upload (recommended); B, Transporter uploads the exported package.
+  - The deviations from the Q1 A wording are listed for approval.
+- **NFR Amendment 2**, which takes effect on approval:
+  - the team is set for Release only;
+  - the exported copy carries the Apple Distribution signature;
+  - the release flow is Custom Export, GUARD-02, Validate, then upload;
+  - GUARD-02 runs on the export, still before Validate App;
+  - a new App Store Connect record, not "add a platform";
+  - a clean install means an account that has never run the app;
+  - Transporter only on a B answer.
+
+  Amendment 1 gains "Enforced by `--debug-only`".
+- **Design**:
+  - GUARD-01 has 14 checks. S13 forbids signing settings in any xcconfig, fixes the includes and fails on unknown conditionals. S14 keeps Debug and Profile team-free.
+  - GUARD-02 has 9 checks. A1 requires an Apple Distribution leaf and the committed team. A2 requires the keys to be `true`. A8 checks every Mach-O file. A9 handles both load commands, compares numerically and fails closed.
+  - Exact pass lines. The gate refuses `ZB_GUARD_*` variables. Tool stderr is captured.
+  - The team is set in the Build Settings tab (P16).
+  - A trial export before the PR merges records what was observed (F6, F7, F10, F15).
+  - The runbook adds a second tree check, the export-compliance precondition and a build-number check.
+  - The release log gets a new title, header and an App column.
+  - Traceability: 33 OK and 17 N/A (REL-02 to OK; REL-03 and OBS-01 to N/A); JSON valid.
+- Nothing was built, signed or launched. `docs/` is untouched. Nothing committed. `aidlc-state.md` is unchanged.
+- Waiting for the revised Question 7 answer, then approval.
+**Context**: Construction, Infrastructure Design (Unit 16)
+
+---
+
+## Unit 16: Infrastructure Design, revised Question 7 answered
+**Timestamp**: 2026-12-13T21:30:00Z
+**User Input**: "7 a. proceed" (and `[Answer]: A` entered in the plan file)
+**AI Response**: Recorded revised Q7 A: Custom Export, GUARD-02 on the export, Validate App, Custom Upload from the same archive with the same options; the second-signing gap is accepted and recorded; Transporter not adopted, P-05 unchanged. Removed the B variants and "pending answer" notes from the plan, NFR Amendment 2, `infrastructure-design.md`, `deployment-architecture.md`, `release-setup-checklist.md`, `handoff-summary.md` and `traceability.json` (JSON valid; still 33 OK, 17 N/A). Plan Steps 7c and 7d ticked. Stage presented for approval; no blocking Security Baseline finding remains. `aidlc-state.md` unchanged until approval; nothing committed.
+**Context**: Construction, Infrastructure Design (Unit 16)
+
+---
+
+## Unit 16: Infrastructure Design approved
+**Timestamp**: 2026-12-13T22:00:00Z
+**User Input**: "approved, proceed"
+**AI Response**: Infrastructure Design for Unit 16 approved by James Petersen, including NFR Amendment 2 (which takes effect now) and the four deviations from the Q1 A wording. Plan Step 8 ticked; `aidlc-state.md` updated (Infrastructure Design APPROVED; Next: Code Generation Part 1); handoff summary status APPROVED. Nothing committed (commit before the PR or a branch switch). Next stage: Code Generation, starting with its Part 1 plan.
+**Context**: Construction, Infrastructure Design (Unit 16)
+
+---
+
+## Unit 16: Code Generation Part 1 (plan) drafted
+**Timestamp**: 2026-12-14T00:00:00Z
+**User Input**: "let's proceed with code generation part 1 for unit 16"
+**AI Response**: Read `AGENTS.md`, `approach.md`, the Code Generation stage page (docs-mcp `ai-dlc`), the Infrastructure Design and NFR Requirements records and handoff summary, and the current browser source server, `main.dart`, macOS project files and `tool/prerelease_tests.sh`. Wrote the 34-step plan (`construction/plans/macos-distribution-code-generation-plan.md`) and `construction/macos-distribution/code/unit-test-instructions.md`. Order: baseline, bundle IDs, entitlements and category, owner's first Release build and the minimum-macOS re-measure, the owner's Apple setup one step at a time, browser source hardening test-first, the owner-built signed-build audit, the alpha notice, the guards and local gate, export compliance, the trial export. Six decisions for approval (D1 to D6): the browser source approach, a new finding F4, the notice mechanism, the NET-02 check, coverage, and the owner-builds rule. **New finding F4** (not in the approved NFR): `BrowserSourceServer` uses shelf's `logRequests()`, which prints the request path and query (`shelf-1.4.3/lib/src/middleware/logger.dart`), and the page requests `/captions?token=<uuid>`, so the session token is printed. Proposed as BSRC-04. Also noted: Unit 15's `zip_broadcast` coverage baseline (77.4%) is under the NFR's 80% floor, so step 1 re-measures and the plan holds changed files to 80% without changing a threshold. Nothing was built, signed or launched; no code or project file changed; nothing committed. Model note: this stage is Opus work per the project's memory (signing, guards, browser source).
+**Context**: Construction, Code Generation Part 1 (Unit 16)
+
+---
+
+## Unit 16: Code Generation plan reviewed and approved
+**Timestamp**: 2026-12-14T01:00:00Z
+**User Input**: "delegate an adversarial review to a sub-agent", then "approved, proceed"
+**AI Response**: A read-only sub-agent reviewed the draft plan (21 findings: 2 blocking, 8 major, 11 minor). Two claims were verified by me before acting: Unit 15 closed `zip_broadcast` at 80.2% (77.4% was its starting figure, `local-model-stt/code/code-summary.md:39,48`) and `melos run test` collects no coverage. Fixes applied to the plan and test instructions: the local gate runs steps 3 to 7 by hand until the pre-PR commit (it refuses a modified tracked file); D5 and step 1 corrected; Part E before the signed-build audit and every owner rebuild listed; test seams `buildHandler()` and `isLocalhostRequest()` approved in section 3; `nosniff` on every response; log middleware error handling; step 22 updates the existing tests the new default breaks; a NET-02 test as evidence; a masked `codesign` pipeline at step 15; PBT-08 recorded as an accepted deviation; traceability rows corrected; EXP-05 amendment added to step 30. **Plan APPROVED by James Petersen**, including D1 to D6 and F4 (BSRC-04). Part 2 starts at step 1. Model note: Sonnet is running this session; Opus is the project's choice for signing, guards and the browser source, and the user proceeded.
+**Context**: Construction, Code Generation Part 1 approved (Unit 16)
+
+---
+
+## Unit 16: Code Generation Part 2 progress (browser source, alpha notice, signing audit, history blocker, guards)
+**Timestamp**: 2026-12-14T18:00:00Z
+**User Input**: "approved, proceed" (Part 2), the owner's step results ("App ID registered", "Record created", "Account is clean", "strip it, then proceed to step 19", "you make that edit for me please"), the launch observations of the signed build, "Capture the history screen as a future unit, file it as an issue in the repo, and then note that we're blocked on alpha until that issue is resolved. Build the guards and the gate mode so you can run the integration tests yourself, and I need to install OBS on this host, give me the homebrew command to use"
+**AI Response**: Browser source hardening (Red 26 failed, Green 86 passing, server coverage 90.5%), alpha not-available notice, NET-02 evidence test, project settings (bundle IDs, deployment target 13.0, category, entitlements), and the owner's dev-signed Release build with masked reads. One error of mine recorded: a named signing identity conflicts with automatic signing (the generic "Apple Development" is required). Owner observation: Zip Broadcast's History screen is a placeholder; I first called that a design choice, the owner corrected me, and it is a delivery gap against S-05 (PR #15). Filed as issue #87; the macOS alpha is blocked until #87 is resolved. Built the guards test-first: policy file, 47 GUARD-01 cases (Red 0/47, then 47/47), GUARD-01, GUARD-02 (30 cases), the `macos` mode of `tool/prerelease_tests.sh`, ignore rules, the advisory CI steps and the release-log retitle. GUARD-01 passes on the real tree (`--debug-only` and full). One deviation: S13 reads only the `Pods-Runner` and `Pods-RunnerTests` xcconfig files. Open: the phone wording in the model download offer on the Mac (owner has not decided); steps 16 (rest), 17, 18, 30 to 34.
+**Context**: Construction, Code Generation Part 2 (Unit 16)
+
+---
+
+---
+
+## Unit 16: Code Generation Part 2, signed-build audit and export compliance
+**Timestamp**: 2026-12-14T23:00:00Z
+**User Input**: "Yes, fix the Mac wording now"; "OBS is installed, next step 16"; "You do it"; "Let's go with 2"; "Pop-out opens and returns fine, next step"; "pass" (external display); "skip it, move on" (on-screen check of the new wording); "Yes, all exempt, add the false key"; "update the docs now, then we can do the trial export."; and the owner's pasted build output and step results.
+**AI Response**: Owner-run signed, sandboxed Release build, checked line by line (`construction/macos-distribution/code/release-build-audit.md`). Pass: launch, alpha notice, model download and storage, transcript database storage, browser source (probed from outside: loopback only, foreign Host and port refused), real OBS 33.0.3 connection test, pop-out, external display, OBS password absent from the log. **Keychain finding**: the OBS password was lost on relaunch; ENT-04 applied (`keychain-access-groups`, the app's own group only), guards and tests updated first, confirmed on a rebuilt build. That rebuild needed `xcodebuild -allowProvisioningUpdates` for the profile, and the owner chose to register the build Mac in the developer account (`-allowProvisioningDeviceRegistration`). Download offer wording changed to Mac wording (not seen on screen). Fail: saved transcript open (#87; alpha blocked). Not verified: test-sentence Console search, Safari rendering. The AI could not drive the app UI (no Accessibility permission), so the owner checked the windows by eye. **Export compliance** (`code/export-compliance-audit.md`): the owner determined every item exempt; `ITSAppUsesNonExemptEncryption=false` and `ZB_EXPORT_KEY_STATE="false"` added (NFR Amendment 3); 83 guard tests and GUARD-01 pass. Plan steps 14 to 18 and 30 ticked; `aidlc-state.md` updated. Nothing committed.
+**Context**: Construction, Code Generation Part 2 (Unit 16)
+
+---
+
+## Unit 16: Code Generation Part 2, trial export, TestFlight group, code summary
+**Timestamp**: 2026-12-15T20:00:00Z
+**User Input**: "start step 33"; "no, unacceptable. where is this restriction coming from?"; "2, the NFR requirement is not a blocker"; "yes, write the code summary"; "yes, write traceability.json, you can read the ai-dlc library in the docs-mcp server for reference"; and the owner's step results for the trial export.
+**AI Response**: Trial export (owner-run): the command-line Release build, Archive and Export all succeeded; the export is a `.pkg` saved at the repository root (ignored by git). I expanded it into the scratchpad and ran GUARD-02: `GUARD-02 passed (9 checks)`; the distribution key set has no `get-task-allow`. Internal TestFlight group created (owner and one other tester). The owner asked where the clean-account gate restriction came from; it is REL-02 and Amendment 2, and the owner chose to relax it: NFR Amendment 4 (clean-account lines recorded as not verified; Part 1 step 7 of the checklist optional). Wrote `code/code-summary.md` and `code/traceability.json` (50 requirements: 35 OK, 6 PARTIAL, 7 DEFERRED, 2 N/A; format taken from the Unit 15 and Infrastructure Design files and the AI-DLC reference). Plan steps 32 to 34 ticked; step 31 (full gate) remains and needs a clean tracked tree. Nothing is committed. The alpha stays blocked by #87.
+**Context**: Construction, Code Generation Part 2 (Unit 16)

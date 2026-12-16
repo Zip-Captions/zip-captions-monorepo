@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 # Pre-release test validation for Zip Captions (#76).
 #
-# Usage: tool/prerelease_tests.sh android|ios
+# Usage: tool/prerelease_tests.sh android|ios|macos
 #
 # Runs on the release Mac the checks that hosted CI cannot be relied on for:
 # GitHub often provides no Mac runner, and the Android emulator job fails at
 # random. It builds, signs and uploads nothing. Releases stay the manual steps
 # in docs/RELEASING.md.
+#
+# The macos mode (Zip Broadcast, Unit 16) runs analyze and unit tests, the
+# guard tests, GUARD-01 --debug-only, the macOS integration test, then GUARD-01
+# in full. It never runs `flutter build macos` or `flutter run`, and it refuses
+# to start when any ZB_GUARD_* test seam is set in the environment.
 #
 # Steps, stopping at the first failure (no retry, no skip):
 #   1. preconditions: no modified tracked files (opencode.json aside), the
@@ -18,15 +23,22 @@ set -euo pipefail
 
 platform=${1:-}
 case $platform in
-  android | ios) ;;
+  android | ios | macos) ;;
   *)
-    echo "usage: $0 android|ios" >&2
+    echo "usage: $0 android|ios|macos" >&2
     exit 64
     ;;
 esac
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
+if [[ $platform == macos ]]; then
+  seams=$(env | sed -nE 's/^(ZB_GUARD_[A-Za-z0-9_]*)=.*/\1/p' || true)
+  if [[ -n $seams ]]; then
+    printf 'STOPPED: test seam variables are set (the guards would not run for real):\n%s\n' "$seams" >&2
+    exit 1
+  fi
+fi
 export PATROL_ANALYTICS_ENABLED=false
 sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}
 tmp=${TMPDIR:-/tmp}
@@ -62,10 +74,13 @@ flutter_have=$(flutter --version --machine 2>/dev/null |
 [[ $flutter_have == "$flutter_pin" ]] ||
   fail "Flutter $flutter_have; CI pins $flutter_pin (.github/workflows/ci.yml)"
 
-patrol_pin=$(sed -nE 's/^ *PATROL_CLI_VERSION: *"([^"]+)".*/\1/p' .github/workflows/mobile-tests.yml)
-patrol_have=$(patrol --version 2>/dev/null | sed -nE 's/^patrol_cli v([^ ]+).*/\1/p' | head -1 || true)
-[[ $patrol_have == "$patrol_pin" ]] ||
-  fail "patrol_cli '${patrol_have:-not found}'; CI pins $patrol_pin. Run: dart pub global activate patrol_cli $patrol_pin"
+patrol_have="not used"
+if [[ $platform != macos ]]; then
+  patrol_pin=$(sed -nE 's/^ *PATROL_CLI_VERSION: *"([^"]+)".*/\1/p' .github/workflows/mobile-tests.yml)
+  patrol_have=$(patrol --version 2>/dev/null | sed -nE 's/^patrol_cli v([^ ]+).*/\1/p' | head -1 || true)
+  [[ $patrol_have == "$patrol_pin" ]] ||
+    fail "patrol_cli '${patrol_have:-not found}'; CI pins $patrol_pin. Run: dart pub global activate patrol_cli $patrol_pin"
+fi
 
 branch=$(git branch --show-current)
 commit=$(git rev-parse --short HEAD)
@@ -165,6 +180,36 @@ for runtime, devices in data["devices"].items():
             raise SystemExit' "$udid")
 }
 
+run_macos() {
+  local pass_debug='GUARD-01 debug-only passed (2 checks)' pass_full='GUARD-01 passed (14 checks)' out
+
+  step "Guard tests"
+  bash tool/test/check_macos_release_test.sh 2>&1 | tee "$logs/guard-tests.log" || fail "guard tests"
+  guard_tests=$(tail -n 1 "$logs/guard-tests.log")
+
+  step "GUARD-01 --debug-only (before any integration test run)"
+  out=$(bash tool/check_macos_release_source.sh --debug-only) || {
+    printf '%s\n' "$out"
+    fail "GUARD-01 --debug-only"
+  }
+  printf '%s\n' "$out"
+  [[ $(printf '%s\n' "$out" | tail -n 1) == "$pass_debug" ]] || fail "GUARD-01 --debug-only did not print its exact pass line"
+
+  step "App tests (macOS, ad-hoc Debug build)"
+  (cd packages/zip_broadcast && flutter test integration_test/app_test.dart -d macos 2>&1 | tee "$logs/app-tests.log") ||
+    fail "app tests on macOS"
+  device_summary="macOS desktop ($(sw_vers -productVersion))"
+
+  step "GUARD-01"
+  out=$(bash tool/check_macos_release_source.sh) || {
+    printf '%s\n' "$out"
+    fail "GUARD-01"
+  }
+  printf '%s\n' "$out"
+  [[ $(printf '%s\n' "$out" | tail -n 1) == "$pass_full" ]] || fail "GUARD-01 did not print its exact pass line"
+  guard_lines="$pass_debug; $pass_full; guard tests $guard_tests"
+}
+
 "run_$platform"
 
 # --- Result ------------------------------------------------------------------
@@ -173,7 +218,8 @@ step "Passed ($platform)"
 cat <<EOF
 For the release-log.md Gates column:
   branch $branch, commit $commit, Flutter $flutter_have
-  analyze clean; unit tests ${unit_summary:-passed}; app tests passed on $device_summary
+  analyze clean; unit tests ${unit_summary:-passed}; app tests passed on $device_summary${guard_lines:+
+  $guard_lines}
   (tool/prerelease_tests.sh $platform, $(date -u +%Y-%m-%dT%H:%MZ))
 Next: build, check and upload by hand (docs/RELEASING.md).
 EOF

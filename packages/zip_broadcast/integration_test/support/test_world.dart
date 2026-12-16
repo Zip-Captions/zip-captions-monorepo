@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zip_broadcast/src/app.dart';
 import 'package:zip_broadcast/src/l10n/zip_broadcast_localizations_en.dart';
+import 'package:zip_broadcast/src/providers/backend_available_provider.dart';
 import 'package:zip_broadcast/src/providers/broadcast_captioning_starter.dart';
 import 'package:zip_broadcast/src/providers/obs_connection_notifier.dart';
 import 'package:zip_broadcast/src/providers/overlay_window_controller_provider.dart';
@@ -130,6 +131,9 @@ class TestWorld {
         retry: noProviderRetry,
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
+          // The flows exercise sign-in and go-live against fakes. The alpha
+          // build has no backend (Unit 16); Unit 12 removes this override.
+          backendAvailableProvider.overrideWithValue(true),
           deviceSecuredProvider.overrideWith((ref) async => deviceSecured),
           authServiceProvider.overrideWithValue(auth),
           captioningStarterProvider.overrideWith(

@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zip_broadcast/src/l10n/zip_broadcast_localizations.dart';
+import 'package:zip_broadcast/src/providers/backend_available_provider.dart';
 import 'package:zip_broadcast/src/screens/account_section.dart';
 import 'package:zip_broadcast/src/shell/zb_app_shell.dart';
 import 'package:zip_core/zip_core.dart';
@@ -34,6 +35,9 @@ Widget _wrap(
   Future<void> Function()? requestSignOut,
 }) => ProviderScope(
   overrides: [
+    // These tests cover live sign-in; the alpha notice has its own tests
+    // (`alpha_notice_test.dart`).
+    backendAvailableProvider.overrideWithValue(true),
     authNotifierProvider.overrideWith(() => notifier),
   ],
   child: MaterialApp(

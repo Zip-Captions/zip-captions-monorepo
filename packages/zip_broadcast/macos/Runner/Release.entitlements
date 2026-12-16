@@ -10,8 +10,19 @@
 	<!-- connect at all. -->
 	<key>com.apple.security.network.client</key>
 	<true/>
+	<!-- Unit 16 (ENT-01): the browser source server accepts OBS's      -->
+	<!-- connection on the loopback address. -->
+	<key>com.apple.security.network.server</key>
+	<true/>
 	<!-- Unit 15 (BR12.5): captioning records the microphone. -->
 	<key>com.apple.security.device.audio-input</key>
 	<true/>
+	<!-- ENT-04 (Unit 16): the keychain holds the OBS password and the sign-in
+	     session. The signed build could not read its keychain without this
+	     group; it is the app's own group and nothing else. -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)app.zipcaptions.broadcast</string>
+	</array>
 </dict>
 </plist>

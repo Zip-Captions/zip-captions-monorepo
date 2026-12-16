@@ -21,6 +21,12 @@ on:
       - "melos.yaml"
       - ".github/workflows/build-verify.yml"
       - "tool/ci_apt_install.sh"
+      - "tool/check_macos_*.sh"
+      - "tool/macos_release_policy.sh"
+      - "tool/test/**"
+
+permissions:
+  contents: read
 
 concurrency:
   group: build-${{ github.ref }}
@@ -99,7 +105,7 @@ jobs:
         working-directory: packages/zip_captions
 
   build-macos:
-    name: macOS (${{ matrix.package }})
+    name: macOS debug (${{ matrix.package }})
     runs-on: macos-26
     timeout-minutes: 20
     strategy:
@@ -129,9 +135,21 @@ jobs:
         run: flutter pub get
         working-directory: packages/${{ matrix.package }}
 
-      - name: Build macOS
-        run: flutter build macos
+      # Debug stays team-free and unsigned by any identity (Unit 16, SIGN-04).
+      # The release build and signing happen only on the owner's Mac.
+      - name: Build macOS (debug)
+        run: flutter build macos --debug
         working-directory: packages/${{ matrix.package }}
+
+      # Advisory: a red result is recorded, never a gate (the local gate is
+      # authoritative). No secrets, team or identity are used here.
+      - name: Release guard tests (advisory)
+        continue-on-error: true
+        run: bash tool/test/check_macos_release_test.sh
+
+      - name: Release source guard (advisory)
+        continue-on-error: true
+        run: bash tool/check_macos_release_source.sh
 
   build-linux:
     name: Linux (${{ matrix.package }})

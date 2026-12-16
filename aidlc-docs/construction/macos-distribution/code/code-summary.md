@@ -1,0 +1,81 @@
+# Code Summary: Unit 16, macOS Distribution (Zip Broadcast alpha, S-22 continued)
+
+Branch `feature/macos-distribution`, written 2026-12-15. **Nothing is committed.**
+Plan: `construction/plans/macos-distribution-code-generation-plan.md` (steps 1 to 30, 32 and 33 done; 31 and 34 below). Evidence: `release-build-audit.md`, `export-compliance-audit.md`, `minimum-macos-measurement.md`, `browser-source-hardening.md`. Rule and test mapping: `traceability.json` (50 requirements: 35 OK, 6 PARTIAL, 7 DEFERRED to Build and Test, 2 N/A).
+
+## Status in one line
+
+The packaging work is done and the trial export passes GUARD-02. **The Zip Broadcast macOS alpha is blocked by #87** (no session history screen; S-05 gap), so no upload or alpha declaration happens in this unit.
+
+## What was built
+
+- **Project settings** (`packages/zip_broadcast/macos`): bundle IDs `app.zipcaptions.broadcast` (and `.RunnerTests`), deployment target 13.0 (measured: two bundled libraries need 13.0), Release-only team and the generic `Apple Development` identity with automatic signing, category `public.app-category.productivity`, `ITSAppUsesNonExemptEncryption` false, Podfile target 13.0.
+- **Entitlements** (`Release.entitlements`): `app-sandbox`, `network.client`, `network.server`, `device.audio-input`, plus `keychain-access-groups` limited to the app's own group (ENT-04, added after the signed build lost the OBS password on relaunch).
+- **Browser source hardening** (`browser_source_server.dart`, BSRC-01 to 04): Host allow-list (`localhost`, `127.0.0.1`, `[::1]` with the port, ASCII case folding, fail closed), per-response nonce and CSP, `X-Frame-Options`, `Referrer-Policy`, `Cache-Control: no-store`, `nosniff` on every response, request logging, and a fail-open fix for a missing token.
+- **Alpha notice**: Account and Go live show "Not available in this alpha" and call no backend (`alpha_not_available_notice.dart`, `backend_available_provider.dart`); a stored session counts as signed out while no backend is available (NET-01). `main.dart` still initialises Supabase because the call makes no request without a stored session (NET-02, evidence test).
+- **Download wording**: the shared offer's phone wording replaced for Zip Broadcast (`app_en.arb` and regenerated localisations).
+- **Guards**: `tool/check_macos_release_source.sh` (GUARD-01, 14 checks, `--debug-only` mode with 2), `tool/check_macos_signed_app.sh` (GUARD-02, 9 checks), `tool/macos_release_policy.sh`, `tool/test/check_macos_release_test.sh` with fixtures (83 tests).
+- **Gate**: `tool/prerelease_tests.sh macos` (guard tests, GUARD-01 debug-only, the macOS integration test, GUARD-01 in full; refuses any `ZB_GUARD_*` variable and never builds or runs the app).
+- **CI and ignore rules**: `.github/workflows/build-verify.yml` (macOS debug build, advisory guard steps, `contents: read`), `.gitignore` (`*.pkg`, `*.xcarchive`, `*.provisionprofile`, `*.mobileprovision`, `*.cer`, export plists and log), `release-log.md` retitled for both apps.
+- **Docs**: NFR Amendments 3 (export determination) and 4 (clean-account test not a blocker); two plan files; Infrastructure Design records.
+
+No dependency was added. No `docs/` file was touched.
+
+## Departures from the design
+
+| Departure | Reason |
+|---|---|
+| GUARD-01 S13 reads only `Pods-Runner` and `Pods-RunnerTests` xcconfigs, not every Pods file | CocoaPods puts an empty `CODE_SIGN_IDENTITY` in each pod target's own files; they never reach the Runner target, so scanning them failed on the real tree |
+| ENT-04 applied (keychain group) | The signed build lost the OBS password after relaunch; the NFR decided the remedy in advance. ENT-03 evidence row recorded |
+| Guard S7 and policy now include `keychain-access-groups` | Follows ENT-04; tests Red first (12 failed) |
+| The GUARD-02 tests were written together with the script | Their Red was not shown separately. GUARD-01's Red was shown (0 passed, 47 failed with the guard absent) |
+| Named identity replaced by the generic `Apple Development` | A named identity conflicts with automatic signing (F7); also keeps a certificate name out of the project file. An earlier statement of mine that a named identity was fine was wrong |
+| The owner ran `xcodebuild -allowProvisioningUpdates -allowProvisioningDeviceRegistration` | `flutter build macos` cannot create a profile for a restricted entitlement; the build Mac was registered in the developer account (the owner's decision) |
+| Trial export saved at the repository root, `.pkg` not `.app` | Xcode's default folder; the export is an installer package, expanded with `pkgutil --expand-full` to run GUARD-02. Git ignores the files |
+| NFR Amendment 4: no clean-account gate | Owner decision 2026-12-15 |
+| Release `get-task-allow` on dev-signed builds | Expected for development signing; absent from the distribution export (verified) |
+
+## Gates (2026-12-14 and 2026-12-15, local)
+
+| Gate | Result |
+|---|---|
+| `bash tool/test/check_macos_release_test.sh` | 83 passed, 0 failed |
+| `bash tool/check_macos_release_source.sh` | `GUARD-01 passed (14 checks)` |
+| `bash tool/check_macos_release_source.sh --debug-only` | `GUARD-01 debug-only passed (2 checks)` |
+| `tool/check_macos_signed_app.sh` on the exported app | `GUARD-02 passed (9 checks)` |
+| `zip_broadcast` unit tests | 296 passed |
+| `zip_broadcast` coverage | 81.1 percent of 3172 lines, generated and localisation files left out (80.2 percent at the end of Unit 15); `browser_source_server.dart` 90.5 percent; the notice files 100 percent |
+| `dart analyze --fatal-infos lib test` (`zip_broadcast`) | clean |
+| macOS integration test (`flutter test integration_test/app_test.dart -d macos`, ad-hoc Debug, after the debug-only guard) | 45 of 45 |
+| Signed build, owner-run audit | see `release-build-audit.md` |
+| Trial export, no upload | pass (`release-build-audit.md`, step 32) |
+
+## Findings
+
+1. **Resolved: keychain.** The first signed build did not keep the OBS password after relaunch. ENT-04 added `keychain-access-groups`, with a provisioning profile; the password then persisted.
+2. **Resolved: download wording.** The shared offer showed phone wording on the Mac. Fixed for Zip Broadcast only; not seen on screen.
+3. **Blocking the alpha: #87.** Zip Broadcast's `/history` is a placeholder (since PR #15), so a saved transcript cannot be opened. The database itself is created and written inside the sandbox.
+4. **Observation.** The browser source's event-stream response carries `X-Frame-Options: SAMEORIGIN` and `no-cache`, not the page's stricter set. It is reachable only from loopback.
+5. **Observation, outside the unit.** A stale gitignored `zip_captions/patrol_test/test_bundle.dart` breaks `melos run analyze` (pre-existing).
+
+## Not verified
+
+- The test-sentence Console search (OBS-01); needs a captioning session and Go live is blocked by the alpha notice. The OBS password search found 0 hits.
+- Safari rendering and live captions in the browser source.
+- The new download wording on screen.
+- The first-run microphone prompt and a launch with no container (NFR Amendment 4; recorded as not verified).
+- The TestFlight clean-install gate (GATE-01 to 05): no build has been uploaded, because the alpha is blocked.
+- Tests written but not run: none.
+
+## Open items
+
+- **Step 31, full gate**: `tool/prerelease_tests.sh macos` needs a clean tracked tree, so it runs after your pre-PR commit.
+- **#87** must be resolved before the alpha is declared. No upload happens in this unit.
+- Before the PR: commit, then the full gate; the PR targets `develop` and carries the `oh-review` label.
+
+## Documentation Refinement items (listed, not applied)
+
+- Runbook: say to choose the export folder in the save dialog (Xcode defaults to the repository root), and that the export is a `.pkg`.
+- Runbook and checklist: `flutter build macos` needs a profile once; the first `xcodebuild -allowProvisioningUpdates` (My Mac destination, with device registration) creates it.
+- Checklist: Part 1 step 7 is optional (Amendment 4).
+- `docs/`: the macOS distribution and Zip Broadcast alpha pages, to follow #87.

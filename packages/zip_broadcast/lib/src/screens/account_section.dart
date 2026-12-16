@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zip_broadcast/src/auth/auth_provider_config.dart';
 import 'package:zip_broadcast/src/l10n/zip_broadcast_localizations.dart';
+import 'package:zip_broadcast/src/providers/backend_available_provider.dart';
 import 'package:zip_broadcast/src/shell/zb_app_shell.dart';
+import 'package:zip_broadcast/src/widgets/alpha_not_available_notice.dart';
 import 'package:zip_core/zip_core.dart';
 
 /// The Zip Broadcast sign-in view (S-15), matching Proto-10
@@ -18,23 +20,35 @@ class AccountSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(authNotifierProvider);
     final l10n = ZipBroadcastLocalizations.of(context)!;
+    // Unit 16: no backend in the alpha, so sign-in is shown but inert.
+    final available = ref.watch(backendAvailableProvider);
 
     return switch (state) {
-      SignedOutState() => _SignInCard(l10n: l10n),
-      SigningInState(:final providerId) =>
-        _SignInCard(l10n: l10n, signingInProviderId: providerId),
-      SignedInState(:final userId) =>
-        _SignedInCard(l10n: l10n, userId: userId),
-      AuthFailedState(:final providerId) =>
-        _AuthFailureCard(l10n: l10n, providerId: providerId),
+      SignedOutState() => _SignInCard(l10n: l10n, available: available),
+      SigningInState(:final providerId) => _SignInCard(
+        l10n: l10n,
+        available: available,
+        signingInProviderId: providerId,
+      ),
+      SignedInState(:final userId) => _SignedInCard(l10n: l10n, userId: userId),
+      AuthFailedState(:final providerId) => _AuthFailureCard(
+        l10n: l10n,
+        available: available,
+        providerId: providerId,
+      ),
     };
   }
 }
 
 class _SignInCard extends ConsumerWidget {
-  const _SignInCard({required this.l10n, this.signingInProviderId});
+  const _SignInCard({
+    required this.l10n,
+    required this.available,
+    this.signingInProviderId,
+  });
 
   final ZipBroadcastLocalizations l10n;
+  final bool available;
   final String? signingInProviderId;
 
   @override
@@ -48,7 +62,10 @@ class _SignInCard extends ConsumerWidget {
           children: [
             const Icon(Icons.podcasts, size: 40),
             const SizedBox(height: 12),
-            Text(l10n.signInTitle, style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              l10n.signInTitle,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             const SizedBox(height: 8),
             Text(
               l10n.signInCopy,
@@ -62,10 +79,11 @@ class _SignInCard extends ConsumerWidget {
                 child: _ProviderButton(
                   option: option,
                   isBusy: signingInProviderId == option.id,
-                  isDisabled: signingInProviderId != null,
+                  isDisabled: signingInProviderId != null || !available,
                   l10n: l10n,
                 ),
               ),
+            if (!available) AlphaNotAvailableNotice(l10n: l10n),
           ],
         ),
       ),
@@ -94,8 +112,7 @@ class _ProviderButton extends ConsumerWidget {
         key: Key('sign-in-provider-${option.id}-button'),
         onPressed: isDisabled
             ? null
-            : () =>
-                ref.read(authNotifierProvider.notifier).signIn(option.id),
+            : () => ref.read(authNotifierProvider.notifier).signIn(option.id),
         child: isBusy
             ? const SizedBox(
                 width: 16,
@@ -135,10 +152,9 @@ class _SignedInCard extends ConsumerWidget {
             Text(
               l10n.signInAccountStatus,
               key: const Key('sign-in-signed-in-status'),
-              style: Theme.of(context)
-                  .textTheme
-                  .labelMedium
-                  ?.copyWith(color: Colors.green),
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(color: Colors.green),
             ),
             const SizedBox(height: 8),
             Text(
@@ -163,9 +179,14 @@ class _SignedInCard extends ConsumerWidget {
 }
 
 class _AuthFailureCard extends ConsumerWidget {
-  const _AuthFailureCard({required this.l10n, required this.providerId});
+  const _AuthFailureCard({
+    required this.l10n,
+    required this.available,
+    required this.providerId,
+  });
 
   final ZipBroadcastLocalizations l10n;
+  final bool available;
   final String providerId;
 
   @override
@@ -179,7 +200,10 @@ class _AuthFailureCard extends ConsumerWidget {
           children: [
             const Icon(Icons.podcasts, size: 40),
             const SizedBox(height: 12),
-            Text(l10n.signInTitle, style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              l10n.signInTitle,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             const SizedBox(height: 8),
             Text(
               l10n.signInCopy,
@@ -217,11 +241,15 @@ class _AuthFailureCard extends ConsumerWidget {
               width: double.infinity,
               child: OutlinedButton(
                 key: const Key('sign-in-retry-button'),
-                onPressed: () =>
-                    ref.read(authNotifierProvider.notifier).signIn(providerId),
+                onPressed: available
+                    ? () => ref
+                          .read(authNotifierProvider.notifier)
+                          .signIn(providerId)
+                    : null,
                 child: Text(l10n.signInRetry),
               ),
             ),
+            if (!available) AlphaNotAvailableNotice(l10n: l10n),
           ],
         ),
       ),

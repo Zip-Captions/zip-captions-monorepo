@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zip_broadcast/src/l10n/zip_broadcast_localizations.dart';
 import 'package:zip_broadcast/src/providers/audio_input_config_notifier.dart';
+import 'package:zip_broadcast/src/providers/backend_available_provider.dart';
 import 'package:zip_broadcast/src/providers/broadcast_recording_notifier.dart';
 import 'package:zip_broadcast/src/screens/broadcast_screen.dart';
 import 'package:zip_core/zip_core.dart';
@@ -87,6 +88,9 @@ Future<void> _pump(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
+        // These tests cover the live behaviour; the alpha notice has its own
+        // tests (`alpha_notice_test.dart`).
+        backendAvailableProvider.overrideWithValue(true),
         authNotifierProvider.overrideWith(() => _FakeAuthNotifier(authState)),
         broadcastSessionNotifierProvider.overrideWith(
           () => _FakeBroadcastSessionNotifier(sessionState),

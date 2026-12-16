@@ -1,0 +1,111 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+		PRJ1 = {
+			isa = PBXProject;
+			buildConfigurationList = PL1;
+			targets = (RT1, TT1);
+		};
+		PL1 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (PD1, PR1, PP1);
+		};
+		PD1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+			};
+			name = Debug;
+		};
+		PR1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+			};
+			name = Release;
+		};
+		PP1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+			};
+			name = Profile;
+		};
+		RT1 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = RL1;
+			name = Runner;
+		};
+		RL1 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (RD1, RR1, RP1);
+		};
+		RD1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Runner/DebugProfile.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+			};
+			name = Debug;
+		};
+		RR1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Runner/Release.entitlements;
+				CODE_SIGN_IDENTITY = "Fake Identity Name";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = FAKETEAM01;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+			};
+			name = Release;
+		};
+		RP1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Runner/DebugProfile.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+			};
+			name = Profile;
+		};
+		TT1 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = TL1;
+			name = RunnerTests;
+		};
+		TL1 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (TD1, TR1, TP1);
+		};
+		TD1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = app.zipcaptions.broadcast.RunnerTests;
+			};
+			name = Debug;
+		};
+		TR1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = app.zipcaptions.broadcast.RunnerTests;
+			};
+			name = Release;
+		};
+		TP1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = app.zipcaptions.broadcast.RunnerTests;
+			};
+			name = Profile;
+		};
+	};
+	rootObject = PRJ1;
+}
