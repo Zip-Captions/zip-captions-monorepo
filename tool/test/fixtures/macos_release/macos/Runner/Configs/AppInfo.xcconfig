@@ -1,0 +1,2 @@
+PRODUCT_NAME = fixture
+PRODUCT_BUNDLE_IDENTIFIER = app.zipcaptions.broadcast

@@ -302,6 +302,9 @@ class ZipBroadcastLocalizationsEn extends ZipBroadcastLocalizations {
       'Signing in is only needed to broadcast to remote viewers over the internet. Local captioning, on-screen display and your other output targets all work fully signed out.';
 
   @override
+  String get alphaNotAvailable => 'Not available in this alpha';
+
+  @override
   String signInContinueWith(String providerLabel) {
     return 'Continue with $providerLabel';
   }
@@ -561,11 +564,12 @@ class ZipBroadcastLocalizationsEn extends ZipBroadcastLocalizations {
   }
 
   @override
-  String get modelOfferWifiAdvice => 'Wi-Fi is recommended.';
+  String get modelOfferWifiAdvice =>
+      'A wired or Wi-Fi connection is recommended.';
 
   @override
   String get modelOfferConnectionWarning =>
-      'This app cannot tell whether you are on Wi-Fi or mobile data. Mobile data charges may apply.';
+      'This is a large download. If your connection is metered, for example a phone hotspot, data charges may apply.';
 
   @override
   String modelLicenceLine(String licenceName) {

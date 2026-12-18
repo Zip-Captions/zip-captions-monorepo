@@ -10,7 +10,9 @@ import 'package:zip_broadcast/src/models/broadcast_session_state.dart'
     as recording;
 import 'package:zip_broadcast/src/providers/audio_input_config_notifier.dart';
 import 'package:zip_broadcast/src/providers/audio_level_provider.dart';
+import 'package:zip_broadcast/src/providers/backend_available_provider.dart';
 import 'package:zip_broadcast/src/providers/broadcast_recording_notifier.dart';
+import 'package:zip_broadcast/src/widgets/alpha_not_available_notice.dart';
 import 'package:zip_broadcast/src/widgets/output_targets_panel.dart';
 import 'package:zip_broadcast/src/widgets/zb_engine_section.dart';
 import 'package:zip_core/zip_core.dart'
@@ -94,7 +96,10 @@ class _SetupViewState extends ConsumerState<_SetupView> {
     final settings = ref.watch(broadcastSettingsNotifierProvider);
     final authState = ref.watch(authNotifierProvider);
     final sessionState = ref.watch(broadcastSessionNotifierProvider);
-    final signedIn = authState is SignedInState;
+    // Unit 16: with no backend (the alpha) a stored session is ignored, so the
+    // screen is signed out, fetches no broadcast ID and cannot go live.
+    final available = ref.watch(backendAvailableProvider);
+    final signedIn = available && authState is SignedInState;
     _maybeFetchId(signedIn);
 
     ref.listen<BroadcastSettings>(broadcastSettingsNotifierProvider, (
@@ -205,7 +210,7 @@ class _SetupViewState extends ConsumerState<_SetupView> {
               ),
             ),
           ),
-          if (!signedIn) _SignedOutOverlay(l10n: l10n),
+          if (!signedIn) _SignedOutOverlay(l10n: l10n, available: available),
         ],
       ),
     );
@@ -284,9 +289,10 @@ class _BroadcastUrlRow extends StatelessWidget {
 }
 
 class _SignedOutOverlay extends StatelessWidget {
-  const _SignedOutOverlay({required this.l10n});
+  const _SignedOutOverlay({required this.l10n, required this.available});
 
   final ZipBroadcastLocalizations l10n;
+  final bool available;
 
   @override
   Widget build(BuildContext context) {
@@ -307,10 +313,13 @@ class _SignedOutOverlay extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    l10n.broadcastSignedOutCopy,
-                    textAlign: TextAlign.center,
-                  ),
+                  if (available)
+                    Text(
+                      l10n.broadcastSignedOutCopy,
+                      textAlign: TextAlign.center,
+                    )
+                  else
+                    AlphaNotAvailableNotice(l10n: l10n),
                 ],
               ),
             ),

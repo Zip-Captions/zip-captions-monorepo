@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
@@ -21,6 +22,12 @@ import 'package:zip_broadcast/src/models/browser_source_start_exception.dart';
 /// **Security (SEC-U3.3)**: Remote clients must supply the UUID token via
 /// `?token=<value>`. Localhost clients bypass token auth.
 ///
+/// **Security (Unit 16, BSRC-01 to 04)**: every route rejects a request whose
+/// `Host` header is not this server on loopback (DNS rebinding); a request
+/// without connection information is treated as remote; the page carries a
+/// nonce-based Content-Security-Policy and the other response headers; and
+/// request logging never writes a query string, so the token stays out of logs.
+///
 /// **Reliability (REL-U3.2)**: At most 5 simultaneous SSE clients. A 503 is
 /// returned when the cap is reached.
 class BrowserSourceServer {
@@ -30,7 +37,7 @@ class BrowserSourceServer {
   /// localhost detection so tests can simulate remote-address requests.
   BrowserSourceServer({
     @visibleForTesting bool Function(Request)? isLocalhost,
-  }) : _isLocalhost = isLocalhost ?? _defaultIsLocalhost;
+  }) : _isLocalhost = isLocalhost ?? isLocalhostRequest;
 
   final bool Function(Request) _isLocalhost;
 
@@ -44,6 +51,7 @@ class BrowserSourceServer {
 
   static const _maxClients = 5;
   static const _uuid = Uuid();
+  static final _random = Random.secure();
   static final _log = Logger('zip_broadcast.BrowserSourceServer');
 
   /// The port the server is listening on, or `null` if not started.
@@ -70,21 +78,34 @@ class BrowserSourceServer {
     _token = _uuid.v4();
     _log.fine('starting on port $p; token generated');
 
-    final router = Router()
-      ..get('/', _handleIndex)
-      ..get('/captions', _handleCaptions);
-
-    final handler = const Pipeline().addMiddleware(logRequests()).addHandler(
-          router.call,
-        );
-
     try {
-      _server = await shelf_io.serve(handler, InternetAddress.loopbackIPv4, p);
+      _server = await shelf_io.serve(
+        buildHandler(),
+        InternetAddress.loopbackIPv4,
+        p,
+      );
       _log.fine('listening on port ${_server!.port}');
     } on SocketException {
       _token = null;
       throw BrowserSourceStartException.portInUse;
     }
+  }
+
+  /// The full request pipeline: logging, then the routes.
+  ///
+  /// [port] is the port a request's `Host` header must name; when it is null
+  /// the live port of the running server is used. Exposed so tests can drive
+  /// the handler without a socket.
+  @visibleForTesting
+  Handler buildHandler({int? port}) {
+    final router = Router()
+      ..get('/', _handleIndex)
+      ..get('/captions', _handleCaptions);
+    return const Pipeline()
+        .addMiddleware(requestLogger(_log))
+        .addMiddleware(_noSniff)
+        .addMiddleware(_hostGuard(port))
+        .addHandler(router.call);
   }
 
   /// Stops the server and disconnects all SSE clients.
@@ -133,18 +154,33 @@ class BrowserSourceServer {
   // ---------------------------------------------------------------------------
 
   Response _handleIndex(Request request) {
-    final t = _token ?? '';
-    final html = _buildHtml(t);
+    final nonce = _newNonce();
+    final html = _buildHtml(_token ?? '', nonce);
     return Response.ok(
       html,
-      headers: {'content-type': 'text/html; charset=utf-8'},
+      headers: {
+        'content-type': 'text/html; charset=utf-8',
+        'content-security-policy':
+            "default-src 'none'; "
+            "script-src 'nonce-$nonce'; "
+            "style-src 'nonce-$nonce'; "
+            "connect-src 'self'; "
+            "frame-ancestors 'none'; "
+            "base-uri 'none'; "
+            "form-action 'none'",
+        'x-frame-options': 'DENY',
+        'referrer-policy': 'strict-origin-when-cross-origin',
+        // The page embeds the per-session token.
+        'cache-control': 'no-store',
+      },
     );
   }
 
   Future<Response> _handleCaptions(Request request) async {
     if (!_isLocalhost(request)) {
       final supplied = request.url.queryParameters['token'];
-      if (supplied != _token) {
+      // Fail closed: with no token generated, nothing is authorised.
+      if (_token == null || supplied != _token) {
         _log.warning('captions: rejected unauthorized request');
         return Response(401, body: 'Unauthorized');
       }
@@ -208,25 +244,50 @@ class BrowserSourceServer {
     }
   }
 
-  static bool _defaultIsLocalhost(Request request) {
+  /// Whether [request] came from the loopback address.
+  @visibleForTesting
+  static bool isLocalhostRequest(Request request) {
     final context = request.context['shelf.io.connection_info'];
     if (context is HttpConnectionInfo) {
       final addr = context.remoteAddress.address;
-      return addr == '127.0.0.1' ||
-          addr == '::1' ||
-          addr == 'localhost';
+      return addr == '127.0.0.1' || addr == '::1' || addr == 'localhost';
     }
-    // Default to localhost-safe when connection info is unavailable.
-    return true;
+    // Fail closed (BSRC-02): without connection information the request is
+    // treated as remote, so the token is required.
+    return false;
   }
 
-  String _buildHtml(String token) => '''
+  /// Sets `X-Content-Type-Options: nosniff` on every response.
+  static Handler _noSniff(Handler inner) => (request) async {
+    final response = await inner(request);
+    return response.change(headers: {'x-content-type-options': 'nosniff'});
+  };
+
+  /// Rejects, with an empty 403, any request whose `Host` header is not this
+  /// server on loopback (BSRC-01). [fixedPort] is for tests; otherwise the
+  /// live port is read at request time, and a stopped server rejects all.
+  Middleware _hostGuard(int? fixedPort) =>
+      (inner) => (request) {
+        final port = fixedPort ?? _server?.port;
+        if (port == null || !isAllowedHost(request.headers['host'], port)) {
+          // The route only: never the header, the query or a token.
+          _log.warning('host rejected: ${request.method} ${_logPath(request)}');
+          return Response.forbidden('');
+        }
+        return inner(request);
+      };
+
+  static String _newNonce() =>
+      base64Url.encode(List.generate(16, (_) => _random.nextInt(256)));
+
+  String _buildHtml(String token, String nonce) =>
+      '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>Zip Captions Browser Source</title>
-<style>
+<style nonce="$nonce">
   body { margin: 0; background: transparent; }
   #captions {
     font-family: sans-serif; font-size: 2em;
@@ -237,7 +298,7 @@ class BrowserSourceServer {
 </head>
 <body>
 <div id="captions"></div>
-<script>
+<script nonce="$nonce">
 (function () {
   var token = '$token';
   var url = '/captions?token=' + encodeURIComponent(token);
@@ -267,3 +328,54 @@ class BrowserSourceServer {
 </html>
 ''';
 }
+
+/// Whether [host] (a `Host` header value) names this server on loopback at
+/// [port].
+///
+/// Exactly three forms are accepted: `localhost:<port>`, `127.0.0.1:<port>`
+/// and `[::1]:<port>`. The host part is compared with ASCII case folding; the
+/// port must be the exact decimal string. A missing header, no port, a
+/// trailing dot, user information or any other character is rejected.
+bool isAllowedHost(String? host, int port) {
+  if (host == null) return false;
+  final lower = String.fromCharCodes([
+    for (final c in host.codeUnits)
+      if (c >= 0x41 && c <= 0x5a) c + 32 else c,
+  ]);
+  return lower == 'localhost:$port' ||
+      lower == '127.0.0.1:$port' ||
+      lower == '[::1]:$port';
+}
+
+const _maxLoggedPath = 120;
+
+String _logPath(Request request) {
+  final path = request.requestedUri.path;
+  return path.length <= _maxLoggedPath
+      ? path
+      : '${path.substring(0, _maxLoggedPath)}...';
+}
+
+/// Request logging that never writes a query string, header or error detail.
+///
+/// It logs the method, a truncated path and the status, and for a failure only
+/// the error's type. A hijack passes through untouched.
+@visibleForTesting
+Middleware requestLogger(Logger log) =>
+    (inner) => (request) async {
+      try {
+        final response = await inner(request);
+        log.fine(
+          '${request.method} ${_logPath(request)} -> ${response.statusCode}',
+        );
+        return response;
+      } on HijackException {
+        rethrow;
+      } on Object catch (error) {
+        log.warning(
+          '${request.method} ${_logPath(request)} failed: '
+          '${error.runtimeType}',
+        );
+        rethrow;
+      }
+    };

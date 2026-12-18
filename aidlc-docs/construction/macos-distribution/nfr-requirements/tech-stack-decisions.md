@@ -1,0 +1,20 @@
+# Tech Stack Decisions: Unit 16, macOS Distribution (Zip Broadcast Alpha)
+
+**Date**: 2026-12-13. No new dependencies (NFR-U16-P-05). Flutter stays pinned at 3.47.9.
+
+| Area | Decision | Rejected | Why |
+|---|---|---|---|
+| Distribution channel | TestFlight for macOS, internal group only | Developer ID with notarisation and a DMG; Mac App Store release | Definition Q2 A. Developer ID and notarisation move to a later unit, before any public download. |
+| Signing | Xcode automatic signing; team `6RFWZWPM8H` committed as `DEVELOPMENT_TEAM`; Apple Distribution identity; the Mac App Store profile fetched by Xcode on archive | Manual signing with a named profile; signing in CI | Q2 A: the Flutter default and Unit 11's iOS precedent. A named profile breaks when it renews. CI stays unsigned (SIGN-04). |
+| Build and upload | `flutter build macos --build-name 0.1.0 --build-number N`, then Xcode Product > Archive, Validate App, Distribute App, run by James Petersen | `productbuild`/`productsign` with `codemagic-cli-tools` and an App Store Connect API key; Transporter | Q2 A. Xcode handles the installer certificate and the package. No new dependency or API key (P-05, SECURITY-12). |
+| Custody of signing material | James Petersen's login keychain and Xcode only; AI sessions read only non-secret inspection output from the built app | AI sessions running any signing build | Q1 A (Q1 B not chosen) |
+| Versioning | Zip Broadcast's own build-number sequence from 1, in the shared `release-log.md` with the app named in each row | Continuing the shared sequence (next 4) | C3 A. A separate app record and bundle ID, so numbers cannot collide (P1). |
+| Entitlements | Exact allow-list: `app-sandbox`, `network.client`, `network.server`, `device.audio-input`, plus the profile's identifiers; additions only with evidence and approval | An allow-list on the source file only | Q3 A. The signed app is what ships, so it is checked too. |
+| Keychain remedy | `keychain-access-groups` limited to the app's own group, only if the audit shows a failure | `useDataProtectionKeyChain: false`; deciding later | Q4 A. No change to security-critical storage code; keeps the data-protection keychain's isolation. |
+| Minimum macOS | The highest `minos` of any Mach-O in the bundle, measured with `vtool` on both slices | Keeping 12.0; raising to 13.0 without measuring | Q9 A. Plugin metadata can be wrong; the binaries decide. |
+| Release guards | A source guard in the local gate and a signed-app guard on the build Mac; both fail by naming, never by value | A signed-app guard only, run by hand; the source guard as a CI gate | Q7 A, amended 2026-12-13. Shape and file names at Infrastructure Design. |
+| Gating | Local gates on the development machine are authoritative (analyze, tests, the macOS integration test, the source guard), recorded in the PR and the release log; CI is advisory and never signs | CI as the gate for macOS | James Petersen, 2026-12-13: hosted runners have proven unreliable for mobile; the same applies to desktop. Mobile precedent: `tool/prerelease_tests.sh`. |
+| Export compliance | Unit 11's ratified classifications carried over; new items and native frameworks classified with sources; `strings`/`nm` on the native binaries | Re-ratifying from scratch; copying the Zip Captions answer | Q6 A; definition Q8 A |
+| Gate measurements | External: QuickTime screen and audio recording for delay, Activity Monitor or `ps` for memory | An in-app measurement report | Q10 A. A report would be new code and a new surface in a packaging unit. |
+| Alpha notice | One ARB string through `flutter gen-l10n`, shown by sign-in and broadcasting with no network call | Hiding the features; letting them fail against `localhost` | Definition Q5 A; Q8 A |
+| Browser source hardening | `Host` allow-list, fail-closed localhost check and security headers with a per-response CSP nonce, in the existing `shelf` server (Option A, James Petersen, 2026-12-13; BSRC-01 to 03) | A documented exception (B); dropping `network.server` (C) | Security Baseline F1 to F3. No new dependency: `shelf` sets headers and reads `Host` directly. |

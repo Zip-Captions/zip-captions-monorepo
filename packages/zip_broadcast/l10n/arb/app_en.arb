@@ -386,6 +386,10 @@
   "@signInCopy": {
     "description": "Explanatory copy on the sign-in card (signed-out and auth-failure states)"
   },
+  "alphaNotAvailable": "Not available in this alpha",
+  "@alphaNotAvailable": {
+    "description": "Notice shown wherever sign-in or broadcasting is offered but the build has no backend (Unit 16; removed by Unit 12)"
+  },
   "signInContinueWith": "Continue with {providerLabel}",
   "@signInContinueWith": {
     "description": "Provider sign-in button label",
@@ -712,9 +716,9 @@
   "@modelOfferBody": {"description": "Body of the speech model offer", "placeholders": {"size": {"type": "String"}}},
   "modelOfferRequirements": "Needs {storage} of free space while installing and about {memory} of memory.",
   "@modelOfferRequirements": {"description": "Space and memory the speech model needs", "placeholders": {"storage": {"type": "String"}, "memory": {"type": "String"}}},
-  "modelOfferWifiAdvice": "Wi-Fi is recommended.",
+  "modelOfferWifiAdvice": "A wired or Wi-Fi connection is recommended.",
   "@modelOfferWifiAdvice": {"description": "Advice in the speech model offer"},
-  "modelOfferConnectionWarning": "This app cannot tell whether you are on Wi-Fi or mobile data. Mobile data charges may apply.",
+  "modelOfferConnectionWarning": "This is a large download. If your connection is metered, for example a phone hotspot, data charges may apply.",
   "@modelOfferConnectionWarning": {"description": "Prominent warning before a large download (BR4.2)"},
   "modelLicenceLine": "Licence: {licenceName}",
   "@modelLicenceLine": {"description": "Names the licence of the speech model; opens it", "placeholders": {"licenceName": {"type": "String"}}},

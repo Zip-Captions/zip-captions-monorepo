@@ -1,0 +1,309 @@
+{
+  "stage": "code-generation",
+  "unit": "macos-distribution",
+  "note": "Written by hand: no sensor is installed (AI-DLC engine not adopted). Upstream set: every requirement of construction/macos-distribution/nfr-requirements/nfr-requirements.md, with Amendments 1 to 4. OK means an automated test, a guard or an owner-run audit recorded in this unit's evidence exercised it. PARTIAL names what is not yet shown. DEFERRED belongs to Build and Test, which cannot start the alpha gate until issue #87 is resolved. N/A is a constraint with nothing built, or a step that has not been triggered. Test targets are repository paths; tool/test/check_macos_release_test.sh lists the guard cases by id (G1, G2, S1-S14, A1-A9).",
+  "upstream_ids": [
+    "NFR-U16-P-01",
+    "NFR-U16-P-02",
+    "NFR-U16-P-03",
+    "NFR-U16-P-04",
+    "NFR-U16-P-05",
+    "NFR-U16-P-06",
+    "NFR-U16-P-07",
+    "NFR-U16-P-08",
+    "NFR-U16-SIGN-01",
+    "NFR-U16-SIGN-02",
+    "NFR-U16-SIGN-03",
+    "NFR-U16-SIGN-04",
+    "NFR-U16-SIGN-05",
+    "NFR-U16-SIGN-06",
+    "NFR-U16-ENT-01",
+    "NFR-U16-ENT-02",
+    "NFR-U16-ENT-03",
+    "NFR-U16-ENT-04",
+    "NFR-U16-ENT-05",
+    "NFR-U16-ENT-06",
+    "NFR-U16-PLIST-01",
+    "NFR-U16-PLIST-02",
+    "NFR-U16-PLIST-03",
+    "NFR-U16-PLIST-04",
+    "NFR-U16-EXP-01",
+    "NFR-U16-EXP-02",
+    "NFR-U16-EXP-03",
+    "NFR-U16-EXP-04",
+    "NFR-U16-EXP-05",
+    "NFR-U16-NET-01",
+    "NFR-U16-NET-02",
+    "NFR-U16-NET-03",
+    "NFR-U16-GUARD-01",
+    "NFR-U16-GUARD-02",
+    "NFR-U16-GUARD-03",
+    "NFR-U16-GATE-01",
+    "NFR-U16-GATE-02",
+    "NFR-U16-GATE-03",
+    "NFR-U16-GATE-04",
+    "NFR-U16-GATE-05",
+    "NFR-U16-REL-01",
+    "NFR-U16-REL-02",
+    "NFR-U16-REL-03",
+    "NFR-U16-OBS-01",
+    "NFR-U16-SUP-01",
+    "NFR-U16-TEST-01",
+    "NFR-U16-TEST-02",
+    "NFR-U16-BSRC-01",
+    "NFR-U16-BSRC-02",
+    "NFR-U16-BSRC-03"
+  ],
+  "coverage": [
+    {
+      "id": "NFR-U16-P-01",
+      "status": "OK",
+      "target": "aidlc-docs/construction/macos-distribution/code/release-build-audit.md (documentation cited per step); minimum-macos-measurement.md"
+    },
+    {
+      "id": "NFR-U16-P-02",
+      "status": "OK",
+      "target": ".gitignore (*.pkg, *.xcarchive, *.provisionprofile, *.mobileprovision, *.cer, export plists, Packaging.log); the trial export at the repository root is ignored by git"
+    },
+    {
+      "id": "NFR-U16-P-03",
+      "status": "OK",
+      "target": "followed throughout and recorded in aidlc-docs/construction/macos-distribution/code/release-build-audit.md: no AI-run signing build, secrets never read, the profile never opened, owner-run builds, masked reads, GUARD-02 run on a package expanded into the scratchpad"
+    },
+    {
+      "id": "NFR-U16-P-04",
+      "status": "N/A",
+      "target": "constraint on the distribution step; nothing is uploaded in this unit"
+    },
+    {
+      "id": "NFR-U16-P-05",
+      "status": "OK",
+      "target": "no pubspec or lock file changed in this unit; no tool added"
+    },
+    {
+      "id": "NFR-U16-P-06",
+      "status": "PARTIAL",
+      "target": "entitlement ENT-04 and the export key were each approved by the owner before being written (ENT-04 decided in the NFR, export key 'Yes, all exempt, add the false key'); nothing is committed yet, so the commit-time approval is the pre-PR commit"
+    },
+    {
+      "id": "NFR-U16-P-07",
+      "status": "DEFERRED",
+      "target": "the gate on the TestFlight install belongs to Build and Test after the alpha blocker (#87) is resolved"
+    },
+    {
+      "id": "NFR-U16-P-08",
+      "status": "PARTIAL",
+      "target": "tool/test/check_macos_release_test.sh, tool/check_macos_release_source.sh (--debug-only and full), the macOS integration test (45 of 45) run by hand; `tool/prerelease_tests.sh macos` needs a clean tracked tree and runs after the pre-PR commit; .github/workflows/build-verify.yml steps are advisory"
+    },
+    {
+      "id": "NFR-U16-SIGN-01",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (S1, S2); tool/check_macos_release_source.sh; packages/zip_broadcast/macos/Runner/Configs/AppInfo.xcconfig and project.pbxproj"
+    },
+    {
+      "id": "NFR-U16-SIGN-02",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (S3-S5, S13, A1); aidlc-docs/construction/macos-distribution/code/release-build-audit.md (F7 observations, trial export step 32)"
+    },
+    {
+      "id": "NFR-U16-SIGN-03",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (A6); aidlc-docs/construction/internal-alpha-distribution/infrastructure-design/release-log.md (App column); trial export built as 0.1.0 (1)"
+    },
+    {
+      "id": "NFR-U16-SIGN-04",
+      "status": "OK",
+      "target": ".github/workflows/build-verify.yml (macOS debug build, permissions: contents: read, advisory guard steps, no signing material)"
+    },
+    {
+      "id": "NFR-U16-SIGN-05",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (A8); aidlc-docs/construction/macos-distribution/code/release-build-audit.md step 32 (every Mach-O in the export is universal); minimum-macos-measurement.md"
+    },
+    {
+      "id": "NFR-U16-SIGN-06",
+      "status": "PARTIAL",
+      "target": "nothing built (no Developer ID, hardened runtime, notarisation or DMG); Validate App runs in the owner's runbook and is recorded at Build and Test"
+    },
+    {
+      "id": "NFR-U16-ENT-01",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (S6, S7, S8); packages/zip_broadcast/macos/Runner/Release.entitlements"
+    },
+    {
+      "id": "NFR-U16-ENT-02",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (A2-A4); aidlc-docs/construction/macos-distribution/code/release-build-audit.md step 32 (distribution key set read from names, get-task-allow absent)"
+    },
+    {
+      "id": "NFR-U16-ENT-03",
+      "status": "OK",
+      "target": "aidlc-docs/construction/macos-distribution/code/release-build-audit.md (evidence row for keychain-access-groups)"
+    },
+    {
+      "id": "NFR-U16-ENT-04",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (S7 keychain cases, A2 keychain cases); aidlc-docs/construction/macos-distribution/code/release-build-audit.md (fail, remedy, pass after rebuild)"
+    },
+    {
+      "id": "NFR-U16-ENT-05",
+      "status": "OK",
+      "target": "exact allow-list in S7 and A2 (tool/test/check_macos_release_test.sh); the export carries no camera key (aidlc-docs/construction/macos-distribution/code/release-build-audit.md step 32)"
+    },
+    {
+      "id": "NFR-U16-ENT-06",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (S8: cs.allow-jit in Release fails); DebugProfile.entitlements unchanged apart from network.server"
+    },
+    {
+      "id": "NFR-U16-PLIST-01",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (S10, A7); packages/zip_broadcast/macos/Runner/Info.plist"
+    },
+    {
+      "id": "NFR-U16-PLIST-02",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (S11, A7); aidlc-docs/construction/macos-distribution/code/export-compliance-audit.md; nfr-requirements.md Amendment 3; ITSAppUsesNonExemptEncryption false after the owner's determination"
+    },
+    {
+      "id": "NFR-U16-PLIST-03",
+      "status": "N/A",
+      "target": "only if Validate App asks for a usage string; Validate has not been run (no upload in this unit)"
+    },
+    {
+      "id": "NFR-U16-PLIST-04",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (S12, A9); minimum-macos-measurement.md; deployment target 13.0 in project.pbxproj and Podfile; export reads LSMinimumSystemVersion 13.0"
+    },
+    {
+      "id": "NFR-U16-EXP-01",
+      "status": "OK",
+      "target": "aidlc-docs/construction/macos-distribution/code/export-compliance-audit.md"
+    },
+    {
+      "id": "NFR-U16-EXP-02",
+      "status": "OK",
+      "target": "aidlc-docs/construction/macos-distribution/code/export-compliance-audit.md"
+    },
+    {
+      "id": "NFR-U16-EXP-03",
+      "status": "OK",
+      "target": "aidlc-docs/construction/macos-distribution/code/export-compliance-audit.md"
+    },
+    {
+      "id": "NFR-U16-EXP-04",
+      "status": "OK",
+      "target": "aidlc-docs/construction/macos-distribution/code/export-compliance-audit.md"
+    },
+    {
+      "id": "NFR-U16-EXP-05",
+      "status": "OK",
+      "target": "nfr-requirements.md Amendment 3 and the export-compliance audit"
+    },
+    {
+      "id": "NFR-U16-NET-01",
+      "status": "OK",
+      "target": "packages/zip_broadcast/test/screens/alpha_notice_test.dart; packages/zip_broadcast/test/widgets/account_section_test.dart; packages/zip_broadcast/test/screens/broadcast_screen_test.dart"
+    },
+    {
+      "id": "NFR-U16-NET-02",
+      "status": "OK",
+      "target": "packages/zip_broadcast/test/supabase_initialize_network_test.dart; aidlc-docs/construction/macos-distribution/code/release-build-audit.md (decision: no change to main.dart; signed-build launch observed)"
+    },
+    {
+      "id": "NFR-U16-NET-03",
+      "status": "OK",
+      "target": "packages/zip_broadcast/l10n/arb/app_en.arb (alphaNotAvailable); packages/zip_broadcast/test/screens/alpha_notice_test.dart"
+    },
+    {
+      "id": "NFR-U16-GUARD-01",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (G1, S1-S14); tool/check_macos_release_source.sh"
+    },
+    {
+      "id": "NFR-U16-GUARD-02",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (G2, A1-A9); tool/check_macos_signed_app.sh; GUARD-02 passed (9 checks) on the trial export"
+    },
+    {
+      "id": "NFR-U16-GUARD-03",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (every FAIL case names a key and never prints a value; sentinel tests)"
+    },
+    {
+      "id": "NFR-U16-GATE-01",
+      "status": "DEFERRED",
+      "target": "Build and Test, on the TestFlight install; blocked until #87 is resolved"
+    },
+    {
+      "id": "NFR-U16-GATE-02",
+      "status": "DEFERRED",
+      "target": "Build and Test; blocked until #87 is resolved"
+    },
+    {
+      "id": "NFR-U16-GATE-03",
+      "status": "DEFERRED",
+      "target": "Build and Test; blocked until #87 is resolved"
+    },
+    {
+      "id": "NFR-U16-GATE-04",
+      "status": "DEFERRED",
+      "target": "Build and Test; optional line, recorded as not verified if not run"
+    },
+    {
+      "id": "NFR-U16-GATE-05",
+      "status": "DEFERRED",
+      "target": "Build and Test; the saved-transcript line cannot pass until #87 is resolved (aidlc-docs/construction/macos-distribution/code/release-build-audit.md records the fail). The browser source, OBS, pop-out and external display lines already passed in the signed Release build"
+    },
+    {
+      "id": "NFR-U16-REL-01",
+      "status": "OK",
+      "target": "tool/test/check_macos_release_test.sh (S3-S5, A1-A4)"
+    },
+    {
+      "id": "NFR-U16-REL-02",
+      "status": "DEFERRED",
+      "target": "Build and Test; nfr-requirements.md Amendment 4 records the clean-account lines as not verified"
+    },
+    {
+      "id": "NFR-U16-REL-03",
+      "status": "PARTIAL",
+      "target": "aidlc-docs/construction/macos-distribution/code/release-build-audit.md: every sandboxed feature passed in the signed build except opening a saved transcript, which fails against issue #87 (storage itself works)"
+    },
+    {
+      "id": "NFR-U16-OBS-01",
+      "status": "PARTIAL",
+      "target": "aidlc-docs/construction/macos-distribution/code/release-build-audit.md: the OBS password search of the Console log found 0 hits; the test-sentence search is not verified (it needs a captioning session and Go live is blocked by the alpha notice)"
+    },
+    {
+      "id": "NFR-U16-SUP-01",
+      "status": "PARTIAL",
+      "target": "no dependency changed (pubspec.lock untouched); the per-upload supply-chain check belongs to the runbook at the first upload"
+    },
+    {
+      "id": "NFR-U16-TEST-01",
+      "status": "OK",
+      "target": "packages/zip_broadcast/test/screens/alpha_notice_test.dart (recording network double); packages/zip_broadcast/test/supabase_initialize_network_test.dart; tool/test/check_macos_release_test.sh (83 cases, each guard against a passing fixture and one failing case per check)"
+    },
+    {
+      "id": "NFR-U16-TEST-02",
+      "status": "OK",
+      "target": "packages/zip_broadcast/test/output/browser_source_properties_test.dart; packages/zip_broadcast/test/helpers/host_header_generators.dart; packages/zip_broadcast/test/helpers/pbt_report.dart"
+    },
+    {
+      "id": "NFR-U16-BSRC-01",
+      "status": "OK",
+      "target": "packages/zip_broadcast/test/output/browser_source_server_test.dart; packages/zip_broadcast/test/output/browser_source_properties_test.dart"
+    },
+    {
+      "id": "NFR-U16-BSRC-02",
+      "status": "OK",
+      "target": "packages/zip_broadcast/test/output/browser_source_server_test.dart (a request without connection info needs the token; no token rejects); browser-source-hardening.md"
+    },
+    {
+      "id": "NFR-U16-BSRC-03",
+      "status": "OK",
+      "target": "packages/zip_broadcast/test/output/browser_source_server_test.dart; browser-source-hardening.md; signed-build probe in aidlc-docs/construction/macos-distribution/code/release-build-audit.md"
+    }
+  ]
+}

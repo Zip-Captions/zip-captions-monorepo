@@ -50,6 +50,16 @@ coverage/
 *.aab
 *.ipa
 *.app
+# macOS distribution (Unit 16): a second barrier for an export saved inside
+# the working tree. Signing material and App Store export products.
+*.pkg
+*.xcarchive
+*.provisionprofile
+*.mobileprovision
+*.cer
+ExportOptions.plist
+DistributionSummary.plist
+Packaging.log
 *.exe
 *.dmg
 *.AppImage

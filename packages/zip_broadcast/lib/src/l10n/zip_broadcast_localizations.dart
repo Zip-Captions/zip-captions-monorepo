@@ -619,6 +619,12 @@ abstract class ZipBroadcastLocalizations {
   /// **'Signing in is only needed to broadcast to remote viewers over the internet. Local captioning, on-screen display and your other output targets all work fully signed out.'**
   String get signInCopy;
 
+  /// Notice shown wherever sign-in or broadcasting is offered but the build has no backend (Unit 16; removed by Unit 12)
+  ///
+  /// In en, this message translates to:
+  /// **'Not available in this alpha'**
+  String get alphaNotAvailable;
+
   /// Provider sign-in button label
   ///
   /// In en, this message translates to:
@@ -1078,13 +1084,13 @@ abstract class ZipBroadcastLocalizations {
   /// Advice in the speech model offer
   ///
   /// In en, this message translates to:
-  /// **'Wi-Fi is recommended.'**
+  /// **'A wired or Wi-Fi connection is recommended.'**
   String get modelOfferWifiAdvice;
 
   /// Prominent warning before a large download (BR4.2)
   ///
   /// In en, this message translates to:
-  /// **'This app cannot tell whether you are on Wi-Fi or mobile data. Mobile data charges may apply.'**
+  /// **'This is a large download. If your connection is metered, for example a phone hotspot, data charges may apply.'**
   String get modelOfferConnectionWarning;
 
   /// Names the licence of the speech model; opens it
